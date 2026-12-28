@@ -1,12 +1,12 @@
 # Monty: sandbox de Python en Linux
 
-Prueba realizada el 28 de diciembre de 2026 para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026 para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-Monty 1.7.0 ejecutó tres scripts cortos más rápido que un subproceso nuevo de CPython cuando reutilizó el worker. Con una sesión nueva en un pool ya abierto, las medianas fueron **0,584 ms**, **0,527 ms** y **0,453 ms**, frente a **11,981 ms**, **19,432 ms** y **11,335 ms** de `python3 -c`.
+Monty 1.7.0 ejecutó tres scripts cortos más rápido que un subproceso nuevo de CPython cuando reutilizó el worker. Un sandbox, aquí, es un entorno aislado para correr código. Con una sesión nueva en un pool ya abierto, las medianas fueron **0,584 ms**, **0,527 ms** y **0,453 ms**, frente a **11,981 ms**, **19,432 ms** y **11,335 ms** de `python3 -c`.
 
-En estos scripts, Monty usó más memoria que CPython. El aislamiento bloqueó archivos, red y subprocesos en las pruebas realizadas, siempre que se configuraron límites. Docker no estaba disponible en esta máquina; no hay medición local de contenedores.
+En estos scripts, Monty usó más memoria que CPython. El aislamiento bloqueó archivos, red y subprocesos en las pruebas realizadas, siempre que se configuraron límites. Docker no estaba disponible en esta máquina de pruebas; no hay medición local de contenedores.
 
 ![Gráfica Monty](monty-chart.png)
 
@@ -43,7 +43,7 @@ Valores exactos en [`results/summary.json`](results/summary.json): sesión nueva
 
 La comparación justa para código independiente es la sesión nueva en un pool ya abierto. La misma sesión reutiliza estado y no equivale a un sandbox nuevo para cada usuario.
 
-«Frío» significa proceso nuevo. No se vaciaron las cachés del sistema.
+«Frío» significa proceso nuevo. No vaciamos las cachés del sistema.
 
 ### Prueba mínima `1 + 1`
 
@@ -52,13 +52,13 @@ La comparación justa para código independiente es la sesión nueva en un pool 
 
 ## Docker y la cifra publicada
 
-Docker, Podman, nerdctl, ctr y runc no estaban disponibles. No se midió ningún contenedor.
+Docker, Podman, nerdctl, ctr y runc no estaban disponibles. No medimos ningún contenedor.
 
 La [documentación de v1.7.0](https://github.com/pydantic/monty/blob/v1.7.0/docs/index.md) publica 1,20 ms para Monty y unos 900 ms para Docker. Esas cifras suman la creación de un sandbox y diez comandos, con supuestos concretos de pool y de `docker exec`. Esta prueba no las reproduce ni las contradice con una medición local de Docker.
 
 ## Memoria
 
-Mediana de 5 ejecuciones con `/usr/bin/time -v`. Valores en MiB.
+Mediana de 5 ejecuciones con `/usr/bin/time -v`. Valores en MiB. RSS es la memoria residente del proceso. PSS reparte la memoria compartida entre procesos.
 
 | Modo | Fibonacci | JSON y listas | Análisis de texto |
 |---|---:|---:|---:|
@@ -104,6 +104,8 @@ cd benchmarks
 cd benchmarks/monty
 bash scripts/run_all.sh
 ```
+
+`scripts/run_all.sh` llama a `scripts/report.py`. Ese script escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 

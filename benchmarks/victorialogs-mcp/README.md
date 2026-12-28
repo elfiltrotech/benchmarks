@@ -1,14 +1,14 @@
 # VictoriaLogs MCP y Agent Skills: tokens en un incidente simulado
 
-Prueba realizada el 28 de diciembre de 2026 para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)). Referencia: [docs.victoriametrics.com/ai-tools](https://docs.victoriametrics.com/ai-tools/).
+Corrimos esta prueba el 28 de diciembre de 2026 para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)). Referencia: [docs.victoriametrics.com/ai-tools](https://docs.victoriametrics.com/ai-tools/).
 
 ## Resumen
 
-Sobre un **incidente simulado** de 10 minutos, 11 consultas dirigidas devolvieron **1.295 tokens**. Con las herramientas MCP, las instrucciones del servidor, la skill `victorialogs-query` y las llamadas, el total fue **10.191 tokens**, frente a **1.318.153** de los logs de la ventana del incidente: **−99,23 %**.
+Sobre un **incidente simulado** de 10 minutos, 11 consultas dirigidas devolvieron **1.295 tokens**. Un token es la unidad con la que se parte el texto para medirlo. Con las herramientas MCP, las instrucciones del servidor, la skill `victorialogs-query` y las llamadas, el total fue **10.191 tokens**, frente a **1.318.153** de los logs de la ventana del incidente: **−99,23 %**. MCP es el protocolo con el que un agente llama herramientas.
 
-En modo de 5 herramientas (`MCP_DISABLED_TOOLS`) el total fue **7.575 tokens** (**−99,43 %**). La causa raíz plantada, `payments v2.4.1`, quedó diagnosticada en las 1.295 tokens de respuesta: el pool de PostgreSQL pasó de 50 a 5 conexiones, con 2.112 errores de agotamiento en payments.
+En modo de 5 herramientas (`MCP_DISABLED_TOOLS`) el total fue **7.575 tokens** (**−99,43 %**). La causa raíz plantada, `payments v2.4.1`, quedó diagnosticada en los 1.295 tokens de respuesta: el pool de PostgreSQL pasó de 50 a 5 conexiones, con 2.112 errores de agotamiento en payments.
 
-El ahorro viene de filtrar y agregar en VictoriaLogs. No se ejecutó un modelo de lenguaje: no se midieron costos facturados ni calidad de respuestas.
+El ahorro sale de filtrar y agregar en VictoriaLogs. Agregar, aquí, significa agrupar y contar, no añadir líneas. No corrimos un modelo de lenguaje, así que no medimos ni la factura ni la calidad de las respuestas.
 
 ![Gráfica VictoriaLogs MCP](victorialogs-mcp-chart.png)
 
@@ -24,7 +24,7 @@ El ahorro viene de filtrar y agregar en VictoriaLogs. No se ejecutó un modelo d
 
 Commits: mcp-victorialogs `5fa859b5ee9f4055a0341d559232dd63e817624c`, mcp-victoriametrics `e8003cb922dccdc81b0aa6c1ad2fec10aa05215f`, skills `e8b8e13b00b425036b74272f6906a5c3cd823991`.
 
-`mcp-victoriametrics` solo se inicializó para medir sus herramientas. No se consultaron métricas.
+`mcp-victoriametrics` solo se inicializó para medir sus herramientas. No consultamos métricas.
 
 ## Entorno
 
@@ -47,7 +47,7 @@ Las consultas recuperaron el despliegue, 2.112 errores de agotamiento del pool e
 
 ## Método de conteo
 
-Tokenización con tiktoken `o200k_base` (principal) y `cl100k_base` (secundario). Cada contenido se tokeniza por separado.
+Tokenizamos con tiktoken `o200k_base` (principal) y `cl100k_base` (secundario). Cada contenido se tokeniza por separado.
 
 El **total de contexto estimado** suma definiciones de herramientas, instrucciones del servidor, archivos de skills, texto de las respuestas y nombre y argumentos de cada llamada.
 
@@ -109,9 +109,9 @@ MCP no garantiza ahorro por sí solo. La consulta predeterminada devolvió 1.000
 - Un solo incidente simulado, con mensajes repetitivos y una causa raíz clara.
 - Consultas programadas siguiendo las skills. No hubo comparación A/B entre agentes autónomos.
 - Los baselines crudos cuentan solo el contenido, sin prompts comunes ni instrucciones del sistema.
-- Agregar pierde detalles individuales; por eso el flujo también recupera una muestra y una traza.
+- Agrupar los logs en conteos oculta el detalle de cada línea. Por eso el flujo también recupera el primer error de payments y los cuatro logs de esa misma petición.
 - Los tiempos de esta corrida no son un benchmark de latencia.
-- No se probaron métricas, trazas distribuidas ni VictoriaMetrics Cloud.
+- No probamos métricas, trazas distribuidas ni VictoriaMetrics Cloud.
 - Claude, Gemini y otros modelos pueden usar tokenizadores distintos de tiktoken.
 
 ## Reproducir
@@ -126,7 +126,7 @@ bash scripts/setup.sh
 .venv/bin/python scripts/render_chart.py
 ```
 
-`setup.sh` verifica los checksums de los binarios y fija los commits. El dataset se regenera con `scripts/generate_data.py` y debe coincidir con el SHA-256 publicado.
+`setup.sh` verifica los checksums de los binarios y fija los commits. El dataset se regenera con `scripts/generate_data.py` y debe coincidir con el SHA-256 publicado. `scripts/write_report.py` escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 

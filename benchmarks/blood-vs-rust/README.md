@@ -1,10 +1,10 @@
 # Blood vs Rust: búsqueda y compilación en Linux
 
-Prueba realizada el 27 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 27 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-Blood 0.0.25 y su buscador bgrep 0.1.9 se midieron frente a Rust 1.101.0 y ripgrep 16.0.0 en el entorno Linux x86_64 de Filtro Digital. Todas las búsquedas devolvieron las mismas coincidencias. El ganador depende del caso: bgrep fue más rápido al arrancar y al buscar en un solo archivo grande con hilos predeterminados; ripgrep 16 fue más rápido con un hilo y al buscar en directorios.
+Medimos Blood 0.0.25 y su buscador bgrep 0.1.9 frente a Rust 1.101.0 y ripgrep 16.0.0 en el entorno Linux x86_64 de Filtro Digital. Todas las búsquedas devolvieron las mismas coincidencias. El ganador depende del caso: bgrep fue más rápido al arrancar y al buscar en un solo archivo grande con hilos predeterminados; ripgrep 16 fue más rápido con un hilo y al buscar en directorios.
 
 En compilación, Blood ganó `check` en frío y en caliente. Rust ganó la compilación `release` en frío. Tras editar una línea, Blood recompiló `release` en 1002,74 ms; Rust con `CARGO_INCREMENTAL=1` lo hizo en 861,01 ms.
 
@@ -49,7 +49,7 @@ Compilación: proyecto de un solo paquete, 10 módulos y 2.500 funciones, sin de
 ## Método
 
 - Búsqueda: 2 calentamientos y 9 mediciones por herramienta y prueba, orden alternado. Caché de bgrep desactivada (`BGREP_NO_CACHE=1`).
-- En un único archivo, ripgrep busca con un solo hilo. Por eso se añadieron pruebas sobre directorios con el mismo contenido dividido en archivos de 10 MB.
+- En un único archivo, ripgrep busca con un solo hilo. Por eso añadimos pruebas sobre directorios con el mismo contenido dividido en archivos de 10 MB.
 - Compilación: 5 repeticiones. Cada repetición limpia la caché, mide en frío, cambia una constante del módulo central y mide en caliente.
 - Blood parte de una caché vacía. Rust incluye su biblioteca estándar precompilada.
 - Los programas compilados produjeron la misma salida en Blood y en Rust en las 5 repeticiones.
@@ -93,7 +93,7 @@ Fuente: [`results/compile.json`](results/compile.json).
 - En un solo archivo, ripgrep no usa varios hilos. Comparar solo ese caso favorece a bgrep cuando bgrep sí paraleliza.
 - Blood y Rust no parten del mismo estado de caché: Blood empieza vacío; Rust trae la biblioteca estándar ya compilada.
 - El proyecto no tiene dependencias externas. No representa un workspace grande.
-- Máquina virtual compartida. Los tiempos pueden variar ligeramente.
+- Máquina virtual compartida. Los tiempos pueden variar un poco.
 
 ## Reproducir
 

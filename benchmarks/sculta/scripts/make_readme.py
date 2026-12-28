@@ -161,5 +161,5 @@ Si Blender está en otra ruta, define ~BLENDER_BIN=/ruta/a/blender~. El script d
 - ~sculta-terminal.png~: representación visual de una terminal con la salida real guardada en ~results/terminal-transcript.txt~. No es una captura de un emulador de terminal del sistema.
 - ~SHA256SUMS~: hashes de los archivos de la prueba.
 """
-(R/"README.md").write_text(text.replace("~",Q))
-print("README written")
+(R/"README.generated.md").write_text(text.replace("~",Q))
+print("README.generated.md written")

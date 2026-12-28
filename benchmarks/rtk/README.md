@@ -1,10 +1,10 @@
 # rtk: reducción de salida de comandos en Linux
 
-Prueba realizada el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-En cuatro comandos, rtk 1.4.0 redujo la salida de **3.050 a 994 tokens: −67,41 %** con tiktoken `o200k_base`. El total queda dentro del 60–90 % que se difunde, en la parte baja. Por comando, el ahorro fue de **57,07 % a 76,39 %**: `git status` quedó por debajo de 60 % y ninguno llegó a 90 %.
+En cuatro comandos, rtk 1.4.0 redujo la salida de **3.050 a 994 tokens: −67,41 %** con tiktoken `o200k_base`. Un token es la unidad con la que se parte el texto para medirlo. El total queda dentro del 60–90 % que se difunde, en la parte baja. Por comando, el ahorro fue de **57,07 % a 76,39 %**: `git status` quedó por debajo de 60 % y ninguno llegó a 90 %.
 
 rtk conservó los nombres de las pruebas fallidas y la línea del fallo. Recortó una de las dos diferencias de la aserción y 3 de los 5 niveles de la traza del `KeyError`.
 
@@ -20,7 +20,7 @@ rtk conservó los nombres de las pruebas fallidas y la línea del fallo. Recort�
 - Descarga: [rtk-x86_64-unknown-linux-musl.tar.gz](https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz)
 - SHA-256 del archivo: `de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9` (coincide con `checksums.txt` de la release)
 - Binario: 17.405.944 bytes. SHA-256: `4ee73ed576a0c1a5202d939aad45f80d03e2549f42a5151cbc3f68fd726ecb14`
-- Licencia: el CLI es **Apache-2.0**. El binario estándar incluye `rtk-engine` bajo **BUSL-1.1**. Existe `rtk-oss`, solo Apache-2.0; no se probó.
+- Licencia: el CLI es **Apache-2.0**. El binario estándar incluye `rtk-engine` bajo **BUSL-1.1**. Existe `rtk-oss`, solo Apache-2.0; no lo probamos.
 
 El README oficial de esta versión dice «up to 90% less command output» y aclara que reducir la salida de comandos no equivale a reducir en la misma proporción el costo total de un agente.
 
@@ -34,7 +34,7 @@ Carga **sintética**: repositorio Git local generado por `scripts/fixture.py`. S
 
 Suite real de pytest sobre ese repositorio: **14 pruebas, 12 correctas y 2 fallidas**.
 
-- Cada comando se ejecutó sin rtk y con `rtk`, mismos argumentos.
+- Ejecutamos cada comando sin rtk y con `rtk`, mismos argumentos.
 - Por variante: 1 ejecución inicial, 2 de calentamiento y **9 medidas**, orden alternado.
 - Tokenizadores: `o200k_base` (principal) y `cl100k_base`.
 - El porcentaje global se calcula sobre la suma de tokens, no como promedio de porcentajes.
@@ -96,15 +96,15 @@ Las opciones nativas sumaron 738 tokens, 75,80 % menos que las salidas predeterm
 
 ## Diferencia con `rtk gain`
 
-El informe interno `rtk gain` no coincidió con esta comparación directa. Acumuló 52 invocaciones y reportó 42,6 % de ahorro global. Para `git log -20` reportó 17,6 %, mientras que la comparación directa dio 49,94 % menos bytes. No se determinó la causa. Las cifras principales de este informe se calcularon sobre las salidas capturadas.
+El informe interno `rtk gain` no coincidió con esta comparación directa. Acumuló 52 invocaciones y reportó 42,6 % de ahorro global. Para `git log -20` reportó 17,6 %, mientras que la comparación directa dio 49,94 % menos bytes. No determinamos la causa. Las cifras principales de este informe se calcularon sobre las salidas capturadas.
 
 ## Limitaciones
 
 - Un único repositorio local creado para la prueba.
-- Solo se midió pytest en Python.
-- No se ejecutó un agente con un modelo de lenguaje.
+- Solo medimos pytest en Python.
+- No ejecutamos un agente con un modelo de lenguaje.
 - Las fechas relativas de `rtk git log` dependen del día de ejecución.
-- No se midió la latencia de un hook integrado en un agente.
+- No medimos la latencia de un hook integrado en un agente.
 - La imagen de consola es una recreación visual de comandos reales; la transcripción está en [`results/terminal-transcript.txt`](results/terminal-transcript.txt).
 
 ## Reproducir

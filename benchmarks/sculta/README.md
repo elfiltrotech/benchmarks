@@ -1,10 +1,10 @@
 # Sculta frente a Blender: modelado de una placa en Linux
 
-Prueba realizada el 28 de diciembre de 2026, entre las 12:14 y las 12:15 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026, entre las 12:14 y las 12:15 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-Sculta 0.5.1 tardó **6,200 ms** en iniciar un proceso nuevo, generar una placa con cinco agujeros y exportarla a GLB. Blender 5.3.0, con el solucionador MANIFOLD, tardó **675,239 ms**. La relación medida es **108,91×**. La RAM pico fue 5,26 MiB frente a 302,32 MiB.
+Sculta 0.5.1 tardó **6,200 ms** en iniciar un proceso nuevo, generar una placa con cinco agujeros y exportarla a GLB. GLB es un formato de malla 3D. Blender 5.3.0, con el solucionador MANIFOLD, tardó **675,239 ms**. La relación medida es **108,91×**. La RAM pico fue 5,26 MiB frente a 302,32 MiB.
 
 El CLI de Sculta ocupa **7,346 MB**. El anuncio viral habla de unos 1,2–5 MB. Sculta no sustituye el render fotorrealista, el esculpido orgánico ni la animación de Blender.
 
@@ -28,7 +28,7 @@ El CLI de Sculta ocupa **7,346 MB**. El anuncio viral habla de unos 1,2–5 MB. 
 | `sculta-mcp` | 7.104.552 | 7,105 | `c771a2962128d35d452a2ceef003aed8840d7ad2ab6606b237b83002280774d4` |
 | `sculta-server` | 6.830.056 | 6,830 | `98bceb8e4a5f3aafa445ae738e06ad2eacbc70f1b00d600180a88f70da8a8fce` |
 
-CLI + MCP: 14.450.736 bytes.
+CLI + MCP: 14.450.736 bytes. MCP es el protocolo con el que un agente llama herramientas.
 
 Blender **5.3.0**, build `02f0899d78e3`, distribución oficial portable Linux x86_64.
 
@@ -51,7 +51,7 @@ Segunda carga, solo en Sculta: brida con 73 agujeros, 4.928 vértices únicos y 
 - 11 ejecuciones medidas, 1 de calentamiento, orden intercalado
 - El tiempo incluye crear el proceso, generar la pieza y escribir el archivo
 - RAM en otras 11 ejecuciones con `/usr/bin/time -v`
-- No se vaciaron las cachés del sistema
+- No vaciamos las cachés del sistema
 - Todas las salidas repetidas de cada caso tuvieron el mismo SHA-256
 
 ## Resultados
@@ -97,7 +97,7 @@ Hashes de los archivos exportados en la corrida original (los binarios GLB/STL n
 | `blender-MANIFOLD.glb` | 28.452 | `b2995353444eda13a2ed9b5f835c3b12c526cda2dead81d612d7886feea6f33e` |
 | `flange-preview.png` | — | `1b6174846d103936737742059c718d5d5bf5883fbfc6ce524031ee4e960d4944` |
 
-Blender importó el GLB de Sculta con 0 aristas no manifold. El STEP contiene un sólido B-rep; solo se revisó su estructura.
+Blender importó el GLB de Sculta con 0 aristas no manifold. El STEP contiene un sólido B-rep; solo revisamos su estructura.
 
 ## MCP
 
@@ -105,12 +105,12 @@ Blender importó el GLB de Sculta con 0 aristas no manifold. El STEP contiene un
 
 ## Limitaciones
 
-- Una pieza sencilla y una brida. No se midieron escenas grandes ni renderizado final.
+- Una pieza sencilla y una brida. No medimos escenas grandes ni renderizado final.
 - Cada medición lanza un proceso nuevo. Reutilizar Blender reduce mucho su tiempo.
 - El tamaño del CLI (7,346 MB) supera el rango 1,2–5 MB del anuncio viral y también el rango 5,7–7,2 MB del README de v0.5.1.
 - Sculta no ofrece editor interactivo, Cycles, Eevee, esculpido, rigging ni animación.
 - Exportar `.blend` requiere Blender.
-- La brida de 73 agujeros no se midió en Blender.
+- La brida de 73 agujeros no la medimos en Blender.
 - La imagen de consola es una recreación visual de salidas reales.
 
 ## Reproducir
@@ -124,7 +124,7 @@ cd benchmarks/sculta
 bash scripts/reproduce.sh
 ```
 
-Si Blender está en otra ruta, define `BLENDER_BIN`.
+Si Blender está en otra ruta, define `BLENDER_BIN`. `scripts/reproduce.sh` llama a `scripts/make_readme.py`. Ese script escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 

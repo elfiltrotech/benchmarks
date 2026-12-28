@@ -1,10 +1,10 @@
 # TinyASR frente a faster-whisper en español
 
-Prueba realizada el 28 de diciembre de 2026, de 11:40 a 11:42 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026, de 11:40 a 11:42 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-En 5 audios en español (77,136 s, 182 palabras de referencia), TinyASR fue el modelo más pequeño, el más rápido, el de menor RAM pico y el de menor WER global: **6,59 %**, frente a 10,62 % de Whisper small, 13,92 % de Whisper base y 22,71 % de Whisper tiny. El tiempo total de TinyASR fue 1,95 s (RTF 0,0253; 39,6× tiempo real).
+En 5 audios en español (77,136 s, 182 palabras de referencia), TinyASR fue el modelo más pequeño, el más rápido, el de menor RAM pico y el de menor WER global: **6,59 %**, frente a 10,62 % de Whisper small, 13,92 % de Whisper base y 22,71 % de Whisper tiny. WER es el porcentaje de palabras mal transcritas. El tiempo total de TinyASR fue 1,95 s (RTF 0,0253; 39,6× tiempo real). RTF es el tiempo de proceso dividido por la duración del audio: por debajo de 1, va más rápido que el tiempo real.
 
 TinyASR acertó el español cotidiano limpio y la única muestra humana. Falló en varios términos técnicos en inglés y empeoró al combinar esos términos con ruido.
 
@@ -19,10 +19,10 @@ El [post de @alvarombt](https://x.com/alvarombt/status/2137294007839396209) del 
 - Código: [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr), crate **0.1.0**, API 10, commit **`39021c5372df3d311c9968583c60331e03ab097b`**. Licencia **GPL-3.0-or-later**.
 - Pesos: [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), revisión **`7a22af6ecb5b28aab96afb92be6b528b079a4d7d`**.
 - Paquete INT4 **en-es-it-pt**: inglés, español, italiano y portugués. Los 75 idiomas se distribuyen en varios paquetes.
-- TinyASR es una biblioteca sin CLI. Se compiló un ejecutable mínimo, `scripts/runner`, contra la API oficial de transcripción de archivos.
+- TinyASR es una biblioteca sin CLI. Compilamos un ejecutable mínimo, `scripts/runner`, contra la API oficial de transcripción de archivos.
 - Comparación: faster-whisper 1.2.1 / CTranslate2 4.9.5, modelos multilingües de Systran, inferencia **int8** en CPU.
 
-Los modelos opcionales tinylid y tinypar se descargaron y **no se usaron**.
+Descargamos los modelos opcionales tinylid y tinypar y **no los usamos**.
 
 ## Archivos de modelo
 
@@ -99,6 +99,8 @@ Valores exactos en [`results/summary.json`](results/summary.json): TinyASR `down
 | Whisper base | 1,59 % | 25,00 % | 17,07 % | 3,17 % | 30,08 % | 11,78 % | 16,47 % | 13,92 % | 5,61 % |
 | Whisper small | 1,59 % | 0,00 % | 18,70 % | 2,38 % | 24,39 % | 8,42 % | 13,25 % | 10,62 % | 3,34 % |
 
+CER es el porcentaje de caracteres mal transcritos. Lo publicamos junto al WER.
+
 ### Variación entre repeticiones
 
 | Modelo | WER repetición 1 | WER repetición 2 | WER repetición 3 |
@@ -115,10 +117,10 @@ Transcripciones literales: [`results/transcripts.md`](results/transcripts.md).
 - Muestra pequeña: tres textos, cinco audios y una sola grabación humana.
 - La mayoría del audio es sintético. La pronunciación de anglicismos por TTS puede perjudicar a todos los modelos.
 - El WER penaliza separaciones como «posgre SQL» u «Open Telemetry». El CER se incluye como medida complementaria.
-- No se probó Whisper Large v3. Esta prueba no confirma ni refuta esa comparación del post original.
+- No probamos Whisper Large v3. Esta prueba no confirma ni refuta esa comparación del post original.
 - TinyASR es Rust nativo y faster-whisper usa Python/CTranslate2. En audios cortos, cargar el modelo en cada proceso pesa mucho.
 - La RAM pico de TinyASR (76,9 MiB) mide el proceso completo, no solo los pesos.
-- No se probaron streaming, otros acentos, un solo hilo ni el sesgo de contexto.
+- No probamos streaming, otros acentos, un solo hilo ni el sesgo de contexto.
 - TinyASR requiere indicar el idioma o descargar tinylid. La licencia GPL-3.0-or-later importa si se integra en una aplicación distribuida.
 
 ## Reproducir
@@ -145,7 +147,7 @@ done
 bash scripts/run_benchmark.sh
 ```
 
-Los WAV de esta corrida deben coincidir con los SHA-256 de arriba. Regenerar la síntesis con edge-tts puede producir bytes distintos.
+Los WAV de esta corrida deben coincidir con los SHA-256 de arriba. Regenerar la síntesis con edge-tts puede producir bytes distintos. `scripts/make_readme.py`, que llama `run_benchmark.sh`, escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 

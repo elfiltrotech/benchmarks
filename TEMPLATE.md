@@ -1,8 +1,10 @@
-# Plantilla de prueba — Filtro Digital
+# Plantilla de prueba: Filtro Digital
 
 Copia esta plantilla a `benchmarks/<slug>/README.md` y completa cada sección con datos medidos. No publiques una cifra que no esté en `results/summary.json` o en un archivo de resultados citado.
 
 Sustituye los marcadores entre corchetes. Borra las notas en cursiva antes de publicar.
+
+Escribe en español directo, como si le explicaras la prueba a otro desarrollador. Usa primera persona del plural: probamos, corrimos, medimos. Explica la jerga la primera vez que aparezca. Conserva cada número, versión, hash, comando y limitación.
 
 ---
 
@@ -116,3 +118,5 @@ Hashes de artefactos externos:
 - [ ] No hay nombres internos de máquina, usuarios locales ni rutas `/workspace` o `/home/...` en el README.
 - [ ] `SHA256SUMS` cubre README, PNG, scripts y resultados publicados.
 - [ ] La gráfica y la consola están enlazadas con rutas relativas.
+- [ ] El README usa primera persona del plural y explica la jerga la primera vez.
+- [ ] Si un script genera el informe, escribe a un archivo aparte y no pisa este README.

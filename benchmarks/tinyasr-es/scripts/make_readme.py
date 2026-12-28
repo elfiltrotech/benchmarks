@@ -155,4 +155,4 @@ scripts/prepare_audio.py --regenerate vuelve a descargar o sintetizar las fuente
 
 tinyasr-spanish-chart.png (1600×1000), generada desde tinyasr-spanish-chart.html con Chrome headless mediante scripts/make_chart.py.
 """)
-(ROOT/"README.md").write_text("\n".join(L))
+(ROOT/"README.generated.md").write_text("\n".join(L))

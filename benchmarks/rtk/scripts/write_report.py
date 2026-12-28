@@ -177,5 +177,5 @@ El benchmark recrea únicamente `fixture/` y reemplaza las salidas anteriores. E
 - `sources/`: documentación, licencias y metadatos de la versión.
 - `SHA256SUMS`: hashes de los archivos del informe, resultados, scripts e imágenes.
 """
-(ROOT / "README.md").write_text(report, encoding="utf-8")
-print("README written")
+(ROOT / "README.generated.md").write_text(report, encoding="utf-8")
+print("README.generated.md written")

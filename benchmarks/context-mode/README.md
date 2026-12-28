@@ -1,10 +1,10 @@
 # context-mode: reducción de contexto y recuperación de errores
 
-Prueba realizada el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-En un log sintético de 5.000 líneas (161.243 tokens) con dos errores reales insertados, la búsqueda dirigida `["TS2322", "FAIL"]` devolvió **493 tokens** y recuperó **2 de 2** errores. Con el esquema MCP incluido, la reducción fue **98,60 %** de tokens.
+En un log sintético de 5.000 líneas (161.243 tokens) con dos errores reales insertados, la búsqueda dirigida `["TS2322", "FAIL"]` devolvió **493 tokens** y recuperó **2 de 2** errores. Un token es la unidad con la que se parte el texto para medirlo. Con el esquema MCP incluido, la reducción fue **98,60 %** de tokens. MCP es el protocolo con el que un agente llama herramientas.
 
 Una reducción alta no garantiza encontrar los errores. La búsqueda genérica `["error"]` devolvió 1.418 tokens y recuperó **0 de 2**. Recorrer las 22 páginas de esa búsqueda acumuló 30.658 tokens y tampoco mostró los dos errores.
 
@@ -65,7 +65,7 @@ Los identificadores como `build-test.log #30` son números de fragmento, no núm
 
 ## Tiempos
 
-Cada escenario se ejecutó 5 veces, con servidor nuevo y base vacía.
+Ejecutamos cada escenario 5 veces, con servidor nuevo y base vacía.
 
 | Escenario | Indexado, mediana ms | Primera búsqueda, mediana ms | Búsqueda repetida, mediana ms |
 |---|---:|---:|---:|
@@ -88,9 +88,9 @@ Mediana global de indexado en 25 sesiones: **53,81 ms**. Arranque + initialize: 
 ## Limitaciones
 
 - Un solo log. El 99,4 % del README del proyecto es la mediana de bytes ahorrados en 36 casos de su propio benchmark, con otra versión.
-- No se ejecutó un modelo de lenguaje. Las consultas se eligieron de antemano.
+- No ejecutamos un modelo de lenguaje. Las consultas se eligieron de antemano.
 - Las consultas dirigidas conocen códigos concretos, algo que un agente no siempre sabe antes de leer el log.
-- No se probaron hooks de Claude Code ni otros agentes.
+- No probamos hooks de Claude Code ni otros agentes.
 - Máquina compartida: los tiempos pueden variar.
 
 ## Reproducir

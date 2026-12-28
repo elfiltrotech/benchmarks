@@ -1,12 +1,12 @@
 # Kiri en Linux: arranque de contenedores y memoria
 
-Prueba realizada el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+Corrimos esta prueba el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
 
 ## Resumen
 
-Kiri 0.3.4 funciona en Linux x86_64 sin macOS, sin interfaz gráfica y sin KVM. En este entorno **no se reprodujeron los 2,5 ms** del titular. Con la red bridge predeterminada, el ciclo completo por API en caliente midió **60,600 ms**. Sin red, midió **5,604 ms**.
+Kiri 0.3.4 funciona en Linux x86_64 sin macOS, sin interfaz gráfica y sin KVM. KVM es la virtualización por hardware de Linux. En este entorno **no se reprodujeron los 2,5 ms** del titular. Con la red bridge predeterminada, el ciclo completo por API en caliente midió **60,600 ms**. Sin red, midió **5,604 ms**.
 
-El daemon solo ocupó 9,582 MiB RSS antes del primer contenedor. Tras la carga, daemon + agente sumaron **16,066 MiB**. Cuando el agente se detuvo, el daemon quedó en 12,738 MiB.
+El daemon solo ocupó 9,582 MiB RSS antes del primer contenedor. RSS es la memoria residente del proceso. Tras la carga, daemon + agente sumaron **16,066 MiB**. Cuando el agente se detuvo, el daemon quedó en 12,738 MiB.
 
 ![Gráfica Kiri](kiri-chart.png)
 
@@ -32,7 +32,7 @@ Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, cgroups 
 
 Imagen: Alpine 3.25.1, `alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`. La descarga inicial tardó 1.653 ms y no está incluida en las mediciones.
 
-Para los comandos CLI se añadió Docker CLI 29.10.2. No se ejecutó el daemon de Docker.
+Para los comandos CLI añadimos Docker CLI 29.10.2. No ejecutamos el daemon de Docker.
 
 Sin root, el daemon terminó con código 1 e indicó que en Linux necesita root.
 
@@ -57,7 +57,7 @@ Medianas. Datos individuales en [`results/benchmark-raw.json`](results/benchmark
 | Caliente: solo `POST /start`, bridge | 10 | 69,988 | 57,765–85,686 |
 | Diagnóstico: API, red host | 10 | 4,571 | 3,866–8,641 |
 
-«Frío» reinicia el daemon en cada ejecución, con la imagen ya descargada. No se vació la caché de páginas.
+«Frío» reinicia el daemon en cada ejecución, con la imagen ya descargada. No vaciamos la caché de páginas.
 
 En la API con bridge, la mayor parte del tiempo estuvo en `start` (mediana 58,539 ms). Sin red, esa llamada tuvo mediana 3,662 ms.
 
@@ -71,7 +71,7 @@ En la API con bridge, la mayor parte del tiempo estuvo en `start` (mediana 58,53
 | 10 s después de la carga | total | 16,066 | 16,059 |
 | Tras detenerse el agente | kiri | 12,738 | 12,734 |
 
-Los ~15 MB del README de Kiri se refieren al daemon de macOS cuando su VM está detenida.
+PSS reparte la memoria compartida entre procesos. Los ~15 MB del README de Kiri se refieren al daemon de macOS cuando su VM está detenida.
 
 ## Comparación con el titular
 
@@ -79,7 +79,7 @@ El README de Kiri 0.3.4 dice: «a container starts and exits in about 2.5 ms thr
 
 Según `src/kiri/bench/results.json` del proyecto, esas cifras son del 24 de octubre de 2026 en un Mac con Apple Silicon: Kiri 2,55 ms y Docker Desktop 213,4 ms por API con bridge.
 
-Esta prueba mide Linux x86_64. No se hizo una comparación local con Docker Engine ni con Docker Desktop.
+Esta prueba mide Linux x86_64. No hicimos una comparación local con Docker Engine ni con Docker Desktop.
 
 ## Funciones comprobadas
 
@@ -87,10 +87,10 @@ Funcionaron: descarga de Alpine, `echo ok`, código de salida 7, montaje bind de
 
 Fallaron o quedaron limitados:
 
-- Con la red bridge predeterminada, DNS y HTTP hacia Internet fallaron en este entorno. No se determinó si la causa es Kiri o la red de la máquina.
+- Con la red bridge predeterminada, DNS y HTTP hacia Internet fallaron en este entorno. No determinamos si la causa es Kiri o la red de la máquina de pruebas.
 - SELinux estaba activo sin la política de contenedores.
 - `kiri bench --help` no es compatible con esta versión de Linux.
-- No se probaron Compose, Kubernetes, GPU ni la interfaz gráfica.
+- No probamos Compose, Kubernetes, GPU ni la interfaz gráfica.
 
 ## Limitaciones
 
