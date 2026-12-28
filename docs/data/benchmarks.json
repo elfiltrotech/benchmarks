@@ -25,7 +25,7 @@
       "category": "Rendimiento y Sistemas",
       "metric": "51,71 ms vs 115,09 ms",
       "metricLabel": "búsqueda en 500 MB, hilos predeterminados",
-      "takeaway": "bgrep ganó en un archivo grande con varios hilos. ripgrep 16 ganó con un hilo y al buscar en directorios. Todas las búsquedas devolvieron las mismas coincidencias.",
+      "takeaway": "En un archivo grande con varios hilos ganó bgrep. Con un hilo, y al buscar en directorios, ganó ripgrep 16. Las dos herramientas devolvieron las mismas coincidencias.",
       "limitation": "Cargas sintéticas. En un solo archivo, ripgrep usa un hilo.",
       "chart": "assets/blood-vs-rust/blood-vs-rust-chart.png",
       "terminal": "assets/blood-vs-rust/blood-vs-rust-terminal.png",
@@ -45,9 +45,9 @@
         ["release tras editar, Blood / Rust incremental", "1.002,74 ms / 861,01 ms"]
       ],
       "limitations": [
-        "Logs y proyecto sintéticos, sin dependencias externas.",
-        "Blood parte de caché vacía; Rust incluye la biblioteca estándar precompilada.",
-        "Máquina virtual compartida."
+        "Los logs y el proyecto son sintéticos, sin dependencias externas.",
+        "Blood arranca con la caché vacía; Rust ya trae la biblioteca estándar compilada.",
+        "La máquina virtual es compartida, así que los tiempos pueden moverse un poco."
       ]
     },
     {
@@ -59,8 +59,8 @@
       "category": "Audio / 3D",
       "metric": "WER 6,59 %",
       "metricLabel": "5 audios · RTF 0,0253 · 76,9 MiB",
-      "takeaway": "En esta muestra, TinyASR fue el más pequeño, el más rápido y el de menor WER global. Falló en términos técnicos en inglés, sobre todo con ruido.",
-      "limitation": "77,136 s de audio, una sola grabación humana. No se probó Whisper Large.",
+      "takeaway": "En estos cinco audios TinyASR fue el más pequeño, el más rápido y el que menos palabras falló. Tropezó con términos técnicos en inglés, sobre todo cuando había ruido.",
+      "limitation": "77,136 s de audio y una sola grabación humana. No probamos Whisper Large.",
       "chart": "assets/tinyasr-es/tinyasr-es-chart.png",
       "terminal": "assets/tinyasr-es/tinyasr-es-terminal.png",
       "extraImages": [],
@@ -77,9 +77,9 @@
         ["Voz humana TinyASR / Whisper small", "0,00 % / 0,00 %"]
       ],
       "limitations": [
-        "Muestra pequeña y mayoritariamente sintética.",
-        "No se midió Whisper Large v3.",
-        "La RAM pico mide el proceso completo."
+        "La muestra es pequeña y casi toda sintética.",
+        "No medimos Whisper Large v3.",
+        "La RAM pico cubre el proceso entero, no solo los pesos del modelo."
       ]
     },
     {
@@ -91,8 +91,8 @@
       "category": "IA y Agentes",
       "metric": "−99,23 %",
       "metricLabel": "1.318.153 → 10.191 tokens",
-      "takeaway": "En un incidente simulado de 10 minutos, 11 consultas dirigidas diagnosticaron payments v2.4.1 en 1.295 tokens de respuesta. Con MCP y la skill, el total fue 10.191 tokens. En modo de 5 herramientas: 7.575 tokens (−99,43 %).",
-      "limitation": "Dataset sintético de 75.000 líneas. No se ejecutó un modelo de lenguaje.",
+      "takeaway": "En un incidente simulado de 10 minutos, 11 consultas dirigidas encontraron payments v2.4.1 con 1.295 tokens de respuesta. Con MCP y la skill, el contexto total quedó en 10.191 tokens. Si dejamos solo 5 herramientas, baja a 7.575 tokens (−99,43 %).",
+      "limitation": "Dataset sintético de 75.000 líneas. No corrimos un modelo de lenguaje.",
       "chart": "assets/victorialogs-mcp/victorialogs-mcp-chart.png",
       "terminal": "assets/victorialogs-mcp/victorialogs-mcp-terminal.png",
       "extraImages": [],
@@ -110,8 +110,8 @@
         ["SHA-256 del dataset", "33c37f1a0b356ee5a1c6566579d8972187cfcb564ca552ac8fd535b17ff22aa9"]
       ],
       "limitations": [
-        "Incidente simulado, con causa raíz plantada.",
-        "Consultas programadas; no hubo agentes autónomos.",
+        "El incidente es simulado y la causa raíz estaba plantada.",
+        "Las consultas iban programadas; no hubo agentes autónomos.",
         "La consulta MCP por defecto devolvió 148.590 tokens."
       ]
     },
@@ -124,8 +124,8 @@
       "category": "Compresión de Contexto",
       "metric": "−67,41 %",
       "metricLabel": "3.050 → 994 tokens",
-      "takeaway": "En cuatro comandos, rtk redujo la salida un 67,41 %. Conservó el archivo y la línea del fallo de pytest, y recortó parte de la aserción y de la traza.",
-      "limitation": "Un repositorio local preparado para la prueba. No se midió una sesión completa de agente.",
+      "takeaway": "En cuatro comandos, rtk dejó la salida en un 67,41 % menos de tokens. Guardó el archivo y la línea del fallo de pytest. Recortó parte de la aserción y de la traza.",
+      "limitation": "Un repositorio local armado para la prueba. No medimos una sesión completa de agente.",
       "chart": "assets/rtk/rtk-chart.png",
       "terminal": "assets/rtk/rtk-terminal.png",
       "extraImages": [],
@@ -142,9 +142,9 @@
         ["Opciones nativas compactas", "738 tokens"]
       ],
       "limitations": [
-        "git status quedó por debajo del 60 %.",
-        "rtk recall recupera detalles omitidos con otra llamada.",
-        "rtk gain no coincidió con la comparación directa."
+        "git status bajó menos del 60 %.",
+        "rtk recall recupera lo omitido, pero hace falta otra llamada.",
+        "El informe interno rtk gain no coincidió con la comparación directa."
       ]
     },
     {
@@ -156,8 +156,8 @@
       "category": "Compresión de Contexto",
       "metric": "2/2 errores",
       "metricLabel": "búsqueda dirigida · 493 tokens",
-      "takeaway": "La búsqueda dirigida recuperó los dos errores y redujo un 98,60 % de tokens con el esquema MCP. La búsqueda genérica de «error» recuperó 0 de 2.",
-      "limitation": "Un log sintético de 5.000 líneas. Menos tokens no garantiza encontrar todos los errores.",
+      "takeaway": "La búsqueda dirigida encontró los dos errores y, con el esquema MCP, bajó un 98,60 % de tokens. Pedir solo «error» no encontró ninguno de los dos.",
+      "limitation": "Un log sintético de 5.000 líneas. Bajar tokens no garantiza encontrar todos los errores.",
       "chart": "assets/context-mode/context-mode-chart.png",
       "terminal": "assets/context-mode/context-mode-terminal.png",
       "extraImages": [],
@@ -174,9 +174,9 @@
         ["Indexado, mediana", "53,81 ms"]
       ],
       "limitations": [
-        "Consultas elegidas de antemano, sin modelo de lenguaje.",
-        "ctx_execute corre en el host como el usuario.",
-        "En un archivo de 139 tokens, el esquema MCP aumentó el costo."
+        "Elegimos las consultas de antemano y no corrimos un modelo de lenguaje.",
+        "ctx_execute corre en el host con el mismo usuario.",
+        "En un archivo de 139 tokens, cargar el esquema MCP salió más caro."
       ]
     },
     {
@@ -188,8 +188,8 @@
       "category": "Sandboxes y Contenedores",
       "metric": "0,584 ms",
       "metricLabel": "sesión nueva · Fibonacci vs 11,981 ms de Python",
-      "takeaway": "Monty fue más rápido que un subproceso nuevo de CPython cuando reutilizó el worker. Usó más memoria. Docker no estaba disponible en esta máquina.",
-      "limitation": "Scripts de 9 a 14 líneas. Sin medición local de contenedores.",
+      "takeaway": "Cuando Monty reutilizó el worker, fue más rápido que abrir un proceso nuevo de CPython. También usó más memoria. En esta máquina de pruebas no había Docker.",
+      "limitation": "Scripts de 9 a 14 líneas. No hay medición local de contenedores.",
       "chart": "assets/monty/monty-chart.png",
       "terminal": "assets/monty/monty-terminal.png",
       "extraImages": [],
@@ -205,8 +205,8 @@
         ["Binario monty", "36.355.056 bytes"]
       ],
       "limitations": [
-        "CPython no aísla; Monty ejecuta un subconjunto de Python.",
-        "Sin límites configurados, un bucle infinito no se detiene solo.",
+        "CPython corre Python completo y, como proceso normal, no aísla el código. Monty corre un subconjunto.",
+        "Si no pones límites, un bucle infinito no se corta solo.",
         "numpy, requests y pydantic no estaban disponibles."
       ]
     },
@@ -219,8 +219,8 @@
       "category": "Audio / 3D",
       "metric": "108,91×",
       "metricLabel": "6,200 ms vs 675,239 ms",
-      "takeaway": "Sculta exportó una placa con cinco agujeros a GLB en 6,200 ms. Blender 5.3.0 tardó 675,239 ms. El CLI ocupa 7,346 MB.",
-      "limitation": "Una pieza sencilla. Sculta no sustituye el render, el esculpido ni la animación.",
+      "takeaway": "Sculta armó una placa con cinco agujeros y la exportó a GLB en 6,200 ms. Blender 5.3.0 tardó 675,239 ms. El CLI ocupa 7,346 MB.",
+      "limitation": "Una pieza sencilla. Sculta no cubre el render, el esculpido ni la animación de Blender.",
       "chart": "assets/sculta/sculta-chart.png",
       "terminal": "assets/sculta/sculta-terminal.png",
       "extraImages": [
@@ -239,9 +239,9 @@
         ["MCP persistente / Blender persistente", "1,406 ms / 68,600 ms"]
       ],
       "limitations": [
-        "El tamaño medido supera el anuncio de 1,2–5 MB.",
-        "La brida de 73 agujeros no se midió en Blender.",
-        "No se midió renderizado final."
+        "El CLI midió más que el anuncio de 1,2–5 MB.",
+        "La brida de 73 agujeros no la medimos en Blender.",
+        "No medimos el renderizado final."
       ]
     },
     {
@@ -253,8 +253,8 @@
       "category": "Sandboxes y Contenedores",
       "metric": "5,604 ms",
       "metricLabel": "API en caliente, sin red",
-      "takeaway": "Kiri funciona en Linux x86_64 sin KVM. En este entorno no se reprodujeron los 2,5 ms del titular. Con red bridge, el ciclo por API midió 60,600 ms.",
-      "limitation": "No se comparó localmente con Docker. La red bridge no tuvo salida a Internet aquí.",
+      "takeaway": "Kiri arranca contenedores en Linux x86_64 sin KVM. En este entorno no vimos los 2,5 ms del titular. Con la red bridge, el ciclo por API midió 60,600 ms.",
+      "limitation": "No lo comparamos aquí con Docker. En esta máquina la red bridge no salió a Internet.",
       "chart": "assets/kiri/kiri-chart.png",
       "terminal": "assets/kiri/kiri-terminal.png",
       "extraImages": [],
@@ -271,9 +271,9 @@
         ["Daemon tras detenerse el agente", "12,738 MiB RSS"]
       ],
       "limitations": [
-        "Requiere root en Linux.",
+        "En Linux hace falta root.",
         "Los contenedores comparten el kernel del host.",
-        "Sin comparación local con Docker Engine o Docker Desktop."
+        "No hubo comparación local con Docker Engine ni con Docker Desktop."
       ]
     }
   ]

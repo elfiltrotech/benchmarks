@@ -176,5 +176,5 @@ La ejecución registrada usó el entorno Python existente de otro benchmark, con
 - context-mode-chart.png y context-mode-terminal.png: imágenes de 1600 × 1000. La terminal es una recreación visual; los comandos y sus salidas exactas están en results/terminal-capture.json.
 """
 text = text.replace("~~~", chr(96) * 3).replace("~~", chr(96))
-(ROOT / "README.md").write_text(text, encoding="utf-8")
-print(ROOT / "README.md")
+(ROOT / "README.generated.md").write_text(text, encoding="utf-8")
+print(ROOT / "README.generated.md")

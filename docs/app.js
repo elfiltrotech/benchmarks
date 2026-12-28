@@ -61,7 +61,7 @@ function card(item) {
       <p class="takeaway">${item.takeaway}</p>
       <p class="limit"><strong>Limitación:</strong> ${item.limitation}</p>
       <div class="card-actions">
-        <button class="btn primary" type="button" data-open="${item.slug}">Ver detalle</button>
+        <button class="btn primary" type="button" data-open="${item.slug}">Ver la prueba</button>
         <a class="btn" href="${item.github}">Carpeta</a>
       </div>
     </div>
@@ -97,7 +97,7 @@ function openDetail(item) {
       <img src="${item.terminal}" alt="Consola de ${item.title}" data-full="${item.terminal}">
       ${extras}
     </div>
-    <h3>Métricas verificadas</h3>
+    <h3>Cifras medidas</h3>
     <div class="table-wrap"><table>${rows}</table></div>
     <h3>Limitaciones</h3>
     <ul>${limits}</ul>

@@ -1,18 +1,20 @@
 # Blood vs Rust: búsqueda y compilación en Linux
 
-Prueba realizada el 27 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+27 de diciembre de 2026, hora de Nueva York · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-Blood 0.0.25 y su buscador bgrep 0.1.9 se midieron frente a Rust 1.101.0 y ripgrep 16.0.0 en el entorno Linux x86_64 de Filtro Digital. Todas las búsquedas devolvieron las mismas coincidencias. El ganador depende del caso: bgrep fue más rápido al arrancar y al buscar en un solo archivo grande con hilos predeterminados; ripgrep 16 fue más rápido con un hilo y al buscar en directorios.
+Comparamos Blood 0.0.25 y su buscador bgrep 0.1.9 con Rust 1.101.0 y ripgrep 16.0.0, en el Linux x86_64 de Filtro Digital. Las búsquedas devolvieron las mismas coincidencias. Quién gana depende del caso: bgrep arrancó antes y fue más rápido en un solo archivo grande con los hilos por defecto; ripgrep 16 ganó con un hilo y al buscar en directorios.
 
-En compilación, Blood ganó `check` en frío y en caliente. Rust ganó la compilación `release` en frío. Tras editar una línea, Blood recompiló `release` en 1002,74 ms; Rust con `CARGO_INCREMENTAL=1` lo hizo en 861,01 ms.
+En compilación, Blood fue más rápido en `check`, tanto en frío como en caliente. Rust ganó el `release` en frío. Después de editar una línea, Blood recompiló `release` en 1002,74 ms; Rust con `CARGO_INCREMENTAL=1` lo hizo en 861,01 ms.
 
 ![Gráfica Blood vs Rust](blood-vs-rust-chart.png)
 
 ![Consola de búsqueda](blood-vs-rust-terminal.png)
 
 ![Consola de compilación](blood-vs-rust-terminal-compile.png)
+
+Las imágenes de consola recrean comandos y salidas reales. No son capturas del escritorio.
 
 ## Versiones
 
@@ -30,13 +32,13 @@ Fuentes: [Blood v0.0.25](https://github.com/anomalyco/blood/blob/v0.0.25/README.
 
 ## Entorno
 
-Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Detalle en [`results/environment.txt`](results/environment.txt).
+Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. El detalle está en [`results/environment.txt`](results/environment.txt).
 
 ## Cargas
 
 Todas las cargas de esta prueba son **sintéticas**.
 
-Búsqueda: logs que repiten un bloque determinista de 10.000 líneas; el 1 % coincide con el patrón `ERROR.*timeout=[0-9]{3,4}`.
+Para la búsqueda usamos logs que repiten un bloque fijo de 10.000 líneas. El 1 % coincide con el patrón `ERROR.*timeout=[0-9]{3,4}`.
 
 | Archivo | Bytes | Líneas | SHA-256 |
 |---|---:|---:|---|
@@ -44,15 +46,15 @@ Búsqueda: logs que repiten un bloque determinista de 10.000 líneas; el 1 % coi
 | `log_50mb.log` | 49.999.922 | 447.603 | `5748f24db2158a905e4e16a0c0f03f9ee97788c7f0e6de88192ae97ff002b1ac` |
 | `log_500mb.log` | 499.999.971 | 4.475.996 | `b6d19dffded0733d0040c3181846e2b2d24a47e91ed9c764535dc36e34d8d5e1` |
 
-Compilación: proyecto de un solo paquete, 10 módulos y 2.500 funciones, sin dependencias externas. Líneas: 50.088 en Blood y 50.077 en Rust.
+Para compilar armamos un proyecto de un solo paquete, 10 módulos y 2.500 funciones, sin dependencias externas. Blood tiene 50.088 líneas; Rust, 50.077.
 
 ## Método
 
-- Búsqueda: 2 calentamientos y 9 mediciones por herramienta y prueba, orden alternado. Caché de bgrep desactivada (`BGREP_NO_CACHE=1`).
-- En un único archivo, ripgrep busca con un solo hilo. Por eso se añadieron pruebas sobre directorios con el mismo contenido dividido en archivos de 10 MB.
-- Compilación: 5 repeticiones. Cada repetición limpia la caché, mide en frío, cambia una constante del módulo central y mide en caliente.
-- Blood parte de una caché vacía. Rust incluye su biblioteca estándar precompilada.
-- Los programas compilados produjeron la misma salida en Blood y en Rust en las 5 repeticiones.
+- Búsqueda: 2 calentamientos y 9 mediciones por herramienta y prueba, en orden alternado. Apagamos la caché de bgrep (`BGREP_NO_CACHE=1`).
+- En un único archivo, ripgrep busca con un solo hilo. Por eso repetimos la búsqueda sobre directorios con el mismo contenido partido en archivos de 10 MB.
+- Compilación: 5 repeticiones. En cada una limpiamos la caché, medimos en frío, cambiamos una constante del módulo central y medimos en caliente.
+- Blood parte de una caché vacía. Rust ya trae su biblioteca estándar compilada.
+- Los programas compilados imprimieron la misma salida en Blood y en Rust en las 5 repeticiones.
 
 ## Búsqueda (ms): mediana (mínimo–máximo)
 
@@ -68,7 +70,7 @@ Compilación: proyecto de un solo paquete, 10 módulos y 2.500 funciones, sin de
 | dir_500mb_1t | 130,64 (128,81–137,63) | 123,65 (122,39–133,72) | 127,05 (122,79–129,98) | ripgrep 16 1,06× | 44.760 | OK |
 | dir_500mb_default | 84,76 (83,63–91,94) | 24,94 (23,07–25,91) | 23,82 (22,66–25,96) | ripgrep 16 3,40× | 44.760 | OK |
 
-Fuente: [`results/search.json`](results/search.json) y [`results/summary.md`](results/summary.md). [`results/summary.json`](results/summary.json) consolida esos archivos sin mediciones nuevas.
+Fuente: [`results/search.json`](results/search.json) y [`results/summary.md`](results/summary.md). [`results/summary.json`](results/summary.json) junta esos archivos; no añade mediciones nuevas.
 
 ## Compilación (ms): mediana (mínimo–máximo)
 
@@ -89,11 +91,11 @@ Fuente: [`results/compile.json`](results/compile.json).
 
 ## Limitaciones
 
-- Logs y proyecto sintéticos. Un repositorio real, con dependencias o con otro patrón, puede cambiar el orden.
-- En un solo archivo, ripgrep no usa varios hilos. Comparar solo ese caso favorece a bgrep cuando bgrep sí paraleliza.
-- Blood y Rust no parten del mismo estado de caché: Blood empieza vacío; Rust trae la biblioteca estándar ya compilada.
+- Los logs y el proyecto son sintéticos. Un repositorio real, con dependencias o con otro patrón, puede cambiar el orden.
+- En un solo archivo, ripgrep no usa varios hilos. Si solo miras ese caso, bgrep sale favorecido cuando sí paraleliza.
+- Blood y Rust no parten de la misma caché: Blood empieza vacío; Rust trae la biblioteca estándar ya compilada.
 - El proyecto no tiene dependencias externas. No representa un workspace grande.
-- Máquina virtual compartida. Los tiempos pueden variar ligeramente.
+- La máquina virtual es compartida. Los tiempos pueden moverse un poco.
 
 ## Reproducir
 

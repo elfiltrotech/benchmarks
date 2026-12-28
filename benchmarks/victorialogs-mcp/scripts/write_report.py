@@ -219,7 +219,7 @@ Reglas concretas:
 - Un solo incidente sintético, con mensajes repetitivos y una causa raíz clara.
 - Consultas programadas siguiendo las skills; no hubo una comparación A/B entre agentes autónomos con y sin skills.
 - Los baselines crudos cuentan solo el contenido, sin prompts comunes ni instrucciones del sistema.
-- Agregar pierde detalles individuales; por eso el flujo también recupera una muestra y una traza.
+- Agrupar los logs en conteos oculta el detalle de cada línea. Por eso el flujo también recupera el primer error de payments y los cuatro logs de esa misma petición.
 - Los tiempos registrados corresponden a una sola ejecución local y no son un benchmark de latencia.
 - No se probaron datos de métricas, trazas distribuidas ni VictoriaMetrics Cloud.
 
@@ -239,5 +239,5 @@ Reglas concretas:
 for k,v in d["calls"].items():
     add(f"**{k}** — `{v['tool']}`\n\n```\n{json.dumps(v['arguments'],ensure_ascii=False)}\n```")
 
-(ROOT/"README.md").write_text("\n\n".join(parts)+"\n",encoding="utf-8")
-print(ROOT/"README.md")
+(ROOT/"README.generated.md").write_text("\n\n".join(parts)+"\n",encoding="utf-8")
+print(ROOT/"README.generated.md")

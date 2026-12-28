@@ -1,12 +1,12 @@
 # Monty: sandbox de Python en Linux
 
-Prueba realizada el 28 de diciembre de 2026 para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+28 de diciembre de 2026 · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-Monty 1.7.0 ejecutó tres scripts cortos más rápido que un subproceso nuevo de CPython cuando reutilizó el worker. Con una sesión nueva en un pool ya abierto, las medianas fueron **0,584 ms**, **0,527 ms** y **0,453 ms**, frente a **11,981 ms**, **19,432 ms** y **11,335 ms** de `python3 -c`.
+Monty 1.7.0 corrió tres scripts cortos más rápido que abrir un proceso nuevo de CPython, siempre que reutilizara el worker. Con una sesión nueva en un pool ya abierto, las medianas fueron **0,584 ms**, **0,527 ms** y **0,453 ms**. `python3 -c` midió **11,981 ms**, **19,432 ms** y **11,335 ms**.
 
-En estos scripts, Monty usó más memoria que CPython. El aislamiento bloqueó archivos, red y subprocesos en las pruebas realizadas, siempre que se configuraron límites. Docker no estaba disponible en esta máquina; no hay medición local de contenedores.
+En estos scripts Monty usó más memoria que CPython. Con límites puestos, el aislamiento bloqueó archivos, red y subprocesos en las pruebas que hicimos. En esta máquina de pruebas no había Docker, así que no hay una medición local de contenedores.
 
 ![Gráfica Monty](monty-chart.png)
 
@@ -23,11 +23,11 @@ En estos scripts, Monty usó más memoria que CPython. El aislamiento bloqueó a
 
 ## Entorno
 
-Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Python 3.13.5. Detalle en [`results/environment.txt`](results/environment.txt).
+Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Python 3.13.5. El detalle está en [`results/environment.txt`](results/environment.txt).
 
 ## Tiempos
 
-Cargas **sintéticas**: Fibonacci (9 líneas), JSON y listas (12) y análisis de texto (14). Cada ejecución comprobó que la salida coincidiera con CPython. **30 mediciones** por modo y script, tras 3 calentamientos. Medianas en milisegundos.
+Las cargas son **sintéticas**: Fibonacci (9 líneas), JSON y listas (12) y análisis de texto (14). En cada ejecución comprobamos que la salida coincidiera con CPython. Hicimos **30 mediciones** por modo y script, después de 3 calentamientos. Las medianas van en milisegundos.
 
 | Modo | Fibonacci | JSON y listas | Análisis de texto |
 |---|---:|---:|---:|
@@ -41,9 +41,9 @@ Cargas **sintéticas**: Fibonacci (9 líneas), JSON y listas (12) y análisis de
 
 Valores exactos en [`results/summary.json`](results/summary.json): sesión nueva Fibonacci `0.583677` ms; Python Fibonacci `11.981478` ms.
 
-La comparación justa para código independiente es la sesión nueva en un pool ya abierto. La misma sesión reutiliza estado y no equivale a un sandbox nuevo para cada usuario.
+Para código independiente, la comparación justa es la sesión nueva en un pool ya abierto. Reusar la misma sesión arrastra estado y no equivale a un sandbox nuevo para cada usuario.
 
-«Frío» significa proceso nuevo. No se vaciaron las cachés del sistema.
+«Frío», aquí, quiere decir proceso nuevo. No vaciamos las cachés del sistema.
 
 ### Prueba mínima `1 + 1`
 
@@ -52,13 +52,13 @@ La comparación justa para código independiente es la sesión nueva en un pool 
 
 ## Docker y la cifra publicada
 
-Docker, Podman, nerdctl, ctr y runc no estaban disponibles. No se midió ningún contenedor.
+Docker, Podman, nerdctl, ctr y runc no estaban disponibles. No medimos ningún contenedor.
 
-La [documentación de v1.7.0](https://github.com/pydantic/monty/blob/v1.7.0/docs/index.md) publica 1,20 ms para Monty y unos 900 ms para Docker. Esas cifras suman la creación de un sandbox y diez comandos, con supuestos concretos de pool y de `docker exec`. Esta prueba no las reproduce ni las contradice con una medición local de Docker.
+La [documentación de v1.7.0](https://github.com/pydantic/monty/blob/v1.7.0/docs/index.md) publica 1,20 ms para Monty y unos 900 ms para Docker. Esas cifras suman crear un sandbox y diez comandos, con supuestos concretos de pool y de `docker exec`. Esta prueba no las reproduce, y tampoco las contradice con una medición local de Docker.
 
 ## Memoria
 
-Mediana de 5 ejecuciones con `/usr/bin/time -v`. Valores en MiB.
+Mediana de 5 ejecuciones con `/usr/bin/time -v`. Valores en MiB. En la tabla, RSS es la memoria que el proceso tiene residente; PSS reparte la memoria compartida.
 
 | Modo | Fibonacci | JSON y listas | Análisis de texto |
 |---|---:|---:|---:|
@@ -72,15 +72,15 @@ Mediana de 5 ejecuciones con `/usr/bin/time -v`. Valores en MiB.
 
 Configuración: 16 MiB de heap, 0,5 s por ejecución, profundidad de recursión 100, sin montajes ni funciones del host.
 
-En las pruebas, Monty rechazó leer `/etc/passwd`, listar `/etc`, escribir un archivo temporal, importar `socket`/`urllib`/`subprocess` y usar `os.system`. Un bucle infinito terminó por timeout. Una asignación grande terminó por `MemoryError`. El host registró 0 conexiones desde el sandbox.
+En las pruebas, Monty se negó a leer `/etc/passwd`, listar `/etc`, escribir un archivo temporal, importar `socket`/`urllib`/`subprocess` y usar `os.system`. Un bucle infinito se cortó por timeout. Una asignación grande terminó en `MemoryError`. El host registró 0 conexiones desde el sandbox.
 
-**Sin límites configurados**, un bucle infinito siguió hasta que un supervisor externo lo detuvo a los 8 segundos. Hay que fijar tiempo y memoria de forma explícita.
+**Sin límites configurados**, un bucle infinito siguió hasta que un supervisor externo lo paró a los 8 segundos. Hay que fijar tiempo y memoria a mano.
 
-Monty es un sandbox a nivel de lenguaje: no usa contenedor, seccomp ni máquina virtual. Estas pruebas no son una auditoría exhaustiva.
+Monty aísla a nivel de lenguaje: no usa contenedor, seccomp ni máquina virtual. Estas pruebas no son una auditoría completa.
 
 ## Bibliotecas
 
-Importan y funcionan en las operaciones básicas probadas: `json`, `math`, `re`, `datetime`, `collections`, `itertools`, `typing`, `sys`.
+Importan y funcionan en las operaciones básicas que probamos: `json`, `math`, `re`, `datetime`, `collections`, `itertools`, `typing`, `sys`.
 
 Importan con acceso restringido o parcial: `os` y `pathlib`.
 
@@ -90,11 +90,11 @@ Monty 1.7.0 implementa un subconjunto de Python y se identifica como `3.14.0 (Mo
 
 ## Limitaciones
 
-- Scripts muy cortos. El resultado está dominado por el arranque.
-- CPython ejecuta Python completo y, como subproceso normal, no aísla el código. Monty ejecuta un subconjunto aislado.
-- Máquina compartida. Carga media de 1 minuto: 1,84 al inicio y 2,17 al final.
+- Los scripts son muy cortos. Casi todo el tiempo se va en el arranque.
+- CPython corre Python completo y, como proceso normal, no aísla el código. Monty corre un subconjunto aislado.
+- La máquina es compartida. La carga media de 1 minuto fue 1,84 al inicio y 2,17 al final.
 - Los tiempos incluyen una comprobación de la salida.
-- La imagen de consola es una recreación visual de comandos reales.
+- La imagen de consola recrea comandos reales; no es una captura del escritorio.
 
 ## Reproducir
 
@@ -104,6 +104,8 @@ cd benchmarks
 cd benchmarks/monty
 bash scripts/run_all.sh
 ```
+
+`scripts/run_all.sh` llama a `scripts/report.py`. Ese script escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 
