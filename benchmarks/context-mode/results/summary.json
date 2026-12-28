@@ -1,0 +1,2978 @@
+{
+  "started_at": "2026-12-28T12:14:55.767564-05:00",
+  "software": {
+    "name": "context-mode",
+    "version": "2.2.25",
+    "repository": "https://github.com/mksglu/context-mode",
+    "tag": "v2.2.25",
+    "commit": "15ae6ff672e394b8cb57f59658c38f2b6f243193",
+    "license": "Elastic-2.0",
+    "npm_tarball_sha256": "74c2b99652be149b5262860871c2c4dfc498709cbca3e5faa4347883500e4573",
+    "server_sha256": "881ba519669278740b52671e07be4220c67fc0e9933bedb13d44367723a1104e",
+    "server_command": "node runtime/node_modules/context-mode/cli.mjs server --agent codex"
+  },
+  "tokenizer": {
+    "library": "tiktoken",
+    "version": "0.14.0",
+    "encoding": "o200k_base"
+  },
+  "repetitions": 5,
+  "raw": {
+    "bytes": 446606,
+    "tokens": 161243,
+    "lines": 5000,
+    "sha256": "e3a0d1bd54c8d2d8a50c9fd74f69bf25fb8440f410927ff8a318570ed2963dd4"
+  },
+  "scenarios": {
+    "generic_error": {
+      "tool": "ctx_search",
+      "arguments": {
+        "queries": [
+          "error"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 3958,
+        "tokens": 1398
+      },
+      "payload": {
+        "bytes": 4022,
+        "tokens": 1418
+      },
+      "requests": {
+        "bytes": 113,
+        "tokens": 27
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 4478,
+        "tokens": 1563
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 3958,
+          "tokens": 1398
+        },
+        "payload": {
+          "bytes": 4022,
+          "tokens": 1418
+        },
+        "payload_plus_schema": {
+          "bytes": 11507,
+          "tokens": 3176
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 12126,
+          "tokens": 3318
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 99.1138,
+          "tokens": 99.133
+        },
+        "payload": {
+          "bytes": 99.0994,
+          "tokens": 99.1206
+        },
+        "payload_plus_schema": {
+          "bytes": 97.4235,
+          "tokens": 98.0303
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.2849,
+          "tokens": 97.9422
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 1,
+          "missing_lines": [
+            "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "runtime": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 7,
+          "missing_lines": [
+            "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)",
+            "----------------------------------------------------------------------",
+            "Traceback (most recent call last):",
+            "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+            "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+            "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity"
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 10.673,
+        "min": 8.635,
+        "max": 12.585,
+        "mean": 10.658,
+        "samples": [
+          10.673,
+          8.635,
+          12.175,
+          12.585,
+          9.223
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "build-test.log",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/generic_error-1.wire.jsonl",
+      "index_ms": {
+        "n": 5,
+        "median": 50.899,
+        "min": 50.193,
+        "max": 70.39,
+        "mean": 54.995,
+        "samples": [
+          50.223,
+          50.193,
+          53.27,
+          70.39,
+          50.899
+        ]
+      },
+      "warm_search_ms": {
+        "n": 5,
+        "median": 5.813,
+        "min": 5.276,
+        "max": 6.197,
+        "mean": 5.714,
+        "samples": [
+          6.197,
+          5.434,
+          5.849,
+          5.276,
+          5.813
+        ]
+      },
+      "warm_responses_same_as_first": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "generic_pair": {
+      "tool": "ctx_search",
+      "arguments": {
+        "queries": [
+          "error",
+          "FAIL"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 4785,
+        "tokens": 1580
+      },
+      "payload": {
+        "bytes": 4849,
+        "tokens": 1600
+      },
+      "requests": {
+        "bytes": 120,
+        "tokens": 29
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 5328,
+        "tokens": 1755
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 4785,
+          "tokens": 1580
+        },
+        "payload": {
+          "bytes": 4849,
+          "tokens": 1600
+        },
+        "payload_plus_schema": {
+          "bytes": 12334,
+          "tokens": 3358
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 12960,
+          "tokens": 3502
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 98.9286,
+          "tokens": 99.0201
+        },
+        "payload": {
+          "bytes": 98.9143,
+          "tokens": 99.0077
+        },
+        "payload_plus_schema": {
+          "bytes": 97.2383,
+          "tokens": 97.9174
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.0981,
+          "tokens": 97.8281
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 1,
+          "missing_lines": [
+            "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "runtime": {
+          "exact_block": true,
+          "lines_present": 7,
+          "lines_total": 7,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 9.852,
+        "min": 8.943,
+        "max": 11.282,
+        "mean": 9.847,
+        "samples": [
+          10.195,
+          8.963,
+          9.852,
+          8.943,
+          11.282
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "build-test.log",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/generic_pair-1.wire.jsonl",
+      "index_ms": {
+        "n": 5,
+        "median": 52.475,
+        "min": 52.046,
+        "max": 55.379,
+        "mean": 53.1,
+        "samples": [
+          52.249,
+          52.046,
+          55.379,
+          52.475,
+          53.351
+        ]
+      },
+      "warm_search_ms": {
+        "n": 5,
+        "median": 4.946,
+        "min": 4.382,
+        "max": 8.228,
+        "mean": 5.558,
+        "samples": [
+          5.774,
+          4.382,
+          4.459,
+          4.946,
+          8.228
+        ]
+      },
+      "warm_responses_same_as_first": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "natural_language": {
+      "tool": "ctx_search",
+      "arguments": {
+        "queries": [
+          "compiler type error",
+          "failed test assertion"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 4834,
+        "tokens": 1679
+      },
+      "payload": {
+        "bytes": 4898,
+        "tokens": 1699
+      },
+      "requests": {
+        "bytes": 151,
+        "tokens": 33
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 5406,
+        "tokens": 1847
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 4834,
+          "tokens": 1679
+        },
+        "payload": {
+          "bytes": 4898,
+          "tokens": 1699
+        },
+        "payload_plus_schema": {
+          "bytes": 12383,
+          "tokens": 3457
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 13040,
+          "tokens": 3605
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 98.9176,
+          "tokens": 98.9587
+        },
+        "payload": {
+          "bytes": 98.9033,
+          "tokens": 98.9463
+        },
+        "payload_plus_schema": {
+          "bytes": 97.2273,
+          "tokens": 97.856
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.0802,
+          "tokens": 97.7642
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 1,
+          "missing_lines": [
+            "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "runtime": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 7,
+          "missing_lines": [
+            "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)",
+            "----------------------------------------------------------------------",
+            "Traceback (most recent call last):",
+            "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+            "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+            "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity"
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 19.008,
+        "min": 16.772,
+        "max": 22.491,
+        "mean": 19.357,
+        "samples": [
+          16.772,
+          22.491,
+          21.207,
+          19.008,
+          17.305
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "build-test.log",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/natural_language-1.wire.jsonl",
+      "index_ms": {
+        "n": 5,
+        "median": 56.991,
+        "min": 49.488,
+        "max": 95.609,
+        "mean": 62.393,
+        "samples": [
+          49.488,
+          95.609,
+          58.457,
+          51.42,
+          56.991
+        ]
+      },
+      "warm_search_ms": {
+        "n": 5,
+        "median": 9.498,
+        "min": 8.806,
+        "max": 12.259,
+        "mean": 10.391,
+        "samples": [
+          12.259,
+          12.135,
+          9.498,
+          9.258,
+          8.806
+        ]
+      },
+      "warm_responses_same_as_first": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "targeted": {
+      "tool": "ctx_search",
+      "arguments": {
+        "queries": [
+          "TS2322",
+          "FAIL"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 1618,
+        "tokens": 473
+      },
+      "payload": {
+        "bytes": 1682,
+        "tokens": 493
+      },
+      "requests": {
+        "bytes": 121,
+        "tokens": 31
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 2124,
+        "tokens": 637
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 1618,
+          "tokens": 473
+        },
+        "payload": {
+          "bytes": 1682,
+          "tokens": 493
+        },
+        "payload_plus_schema": {
+          "bytes": 9167,
+          "tokens": 2251
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 9794,
+          "tokens": 2397
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 99.6377,
+          "tokens": 99.7067
+        },
+        "payload": {
+          "bytes": 99.6234,
+          "tokens": 99.6943
+        },
+        "payload_plus_schema": {
+          "bytes": 97.9474,
+          "tokens": 98.604
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.807,
+          "tokens": 98.5134
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": true,
+          "lines_present": 1,
+          "lines_total": 1,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "runtime": {
+          "exact_block": true,
+          "lines_present": 7,
+          "lines_total": 7,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "both_critical_errors": true,
+        "both_exact_blocks": true
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": true
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": true
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": true
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": true
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": true
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 9.014,
+        "min": 7.837,
+        "max": 9.443,
+        "mean": 8.703,
+        "samples": [
+          9.014,
+          7.973,
+          9.246,
+          7.837,
+          9.443
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "build-test.log",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/targeted-1.wire.jsonl",
+      "index_ms": {
+        "n": 5,
+        "median": 57.297,
+        "min": 52.647,
+        "max": 60.399,
+        "mean": 56.46,
+        "samples": [
+          57.297,
+          52.647,
+          60.399,
+          53.814,
+          58.142
+        ]
+      },
+      "warm_search_ms": {
+        "n": 5,
+        "median": 3.852,
+        "min": 3.616,
+        "max": 4.682,
+        "mean": 3.955,
+        "samples": [
+          3.852,
+          3.91,
+          4.682,
+          3.616,
+          3.713
+        ]
+      },
+      "warm_responses_same_as_first": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "targeted_assertion": {
+      "tool": "ctx_search",
+      "arguments": {
+        "queries": [
+          "TS2322",
+          "AssertionError"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 1622,
+        "tokens": 504
+      },
+      "payload": {
+        "bytes": 1686,
+        "tokens": 524
+      },
+      "requests": {
+        "bytes": 131,
+        "tokens": 32
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 2139,
+        "tokens": 669
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 1622,
+          "tokens": 504
+        },
+        "payload": {
+          "bytes": 1686,
+          "tokens": 524
+        },
+        "payload_plus_schema": {
+          "bytes": 9171,
+          "tokens": 2282
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 9808,
+          "tokens": 2429
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 99.6368,
+          "tokens": 99.6874
+        },
+        "payload": {
+          "bytes": 99.6225,
+          "tokens": 99.675
+        },
+        "payload_plus_schema": {
+          "bytes": 97.9465,
+          "tokens": 98.5847
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.8039,
+          "tokens": 98.4936
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ],
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": true,
+          "lines_present": 1,
+          "lines_total": 1,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "runtime": {
+          "exact_block": false,
+          "lines_present": 6,
+          "lines_total": 7,
+          "missing_lines": [
+            "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)"
+          ],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "both_critical_errors": true,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": true,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 7.797,
+        "min": 6.803,
+        "max": 8.77,
+        "mean": 7.823,
+        "samples": [
+          8.77,
+          7.797,
+          8.616,
+          7.13,
+          6.803
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "build-test.log",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/targeted_assertion-1.wire.jsonl",
+      "index_ms": {
+        "n": 5,
+        "median": 55.403,
+        "min": 53.665,
+        "max": 57.927,
+        "mean": 55.877,
+        "samples": [
+          55.403,
+          57.927,
+          54.919,
+          57.473,
+          53.665
+        ]
+      },
+      "warm_search_ms": {
+        "n": 5,
+        "median": 3.603,
+        "min": 3.414,
+        "max": 4.206,
+        "mean": 3.729,
+        "samples": [
+          4.206,
+          3.603,
+          3.937,
+          3.414,
+          3.485
+        ]
+      },
+      "warm_responses_same_as_first": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "batch_generic": {
+      "tool": "ctx_batch",
+      "arguments": {
+        "commands": [
+          "cat build-test.log"
+        ],
+        "queries": [
+          "error",
+          "FAIL"
+        ]
+      },
+      "search_response_only": {
+        "bytes": 8268,
+        "tokens": 2806
+      },
+      "payload": {
+        "bytes": 8268,
+        "tokens": 2806
+      },
+      "requests": {
+        "bytes": 95,
+        "tokens": 23
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 8610,
+        "tokens": 2896
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 8268,
+          "tokens": 2806
+        },
+        "payload": {
+          "bytes": 8268,
+          "tokens": 2806
+        },
+        "payload_plus_schema": {
+          "bytes": 15753,
+          "tokens": 4564
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 16354,
+          "tokens": 4702
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 98.1487,
+          "tokens": 98.2598
+        },
+        "payload": {
+          "bytes": 98.1487,
+          "tokens": 98.2598
+        },
+        "payload_plus_schema": {
+          "bytes": 96.4727,
+          "tokens": 97.1695
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 96.3382,
+          "tokens": 97.0839
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 1,
+          "missing_lines": [
+            "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "runtime": {
+          "exact_block": true,
+          "lines_present": 7,
+          "lines_total": 7,
+          "missing_lines": [],
+          "preceding_line": true,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 65.432,
+        "min": 64.457,
+        "max": 71.27,
+        "mean": 66.313,
+        "samples": [
+          64.906,
+          64.457,
+          71.27,
+          65.502,
+          65.432
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "ctx_batch:0:1",
+            "bytes_total": 446626,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/batch_generic-1.wire.jsonl"
+    },
+    "execute_generic": {
+      "tool": "ctx_execute",
+      "arguments": {
+        "language": "shell",
+        "file": "build-test.log",
+        "code": "cat \"$CTX_FILE\"",
+        "intent": "find compiler errors and failed tests"
+      },
+      "search_response_only": {
+        "bytes": 4219,
+        "tokens": 1393
+      },
+      "payload": {
+        "bytes": 4219,
+        "tokens": 1393
+      },
+      "requests": {
+        "bytes": 155,
+        "tokens": 35
+      },
+      "full_jsonrpc_calls": {
+        "bytes": 4581,
+        "tokens": 1491
+      },
+      "totals": {
+        "search_response_only": {
+          "bytes": 4219,
+          "tokens": 1393
+        },
+        "payload": {
+          "bytes": 4219,
+          "tokens": 1393
+        },
+        "payload_plus_schema": {
+          "bytes": 11704,
+          "tokens": 3151
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 12365,
+          "tokens": 3301
+        }
+      },
+      "reduction_percent": {
+        "search_response_only": {
+          "bytes": 99.0553,
+          "tokens": 99.1361
+        },
+        "payload": {
+          "bytes": 99.0553,
+          "tokens": 99.1361
+        },
+        "payload_plus_schema": {
+          "bytes": 97.3793,
+          "tokens": 98.0458
+        },
+        "payload_schema_requests_instructions": {
+          "bytes": 97.2313,
+          "tokens": 97.9528
+        }
+      },
+      "response_content_types": [
+        [
+          "text"
+        ]
+      ],
+      "structured_content_present": false,
+      "retrieval": {
+        "compiler": {
+          "exact_block": false,
+          "lines_present": 0,
+          "lines_total": 1,
+          "missing_lines": [
+            "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+          ],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "runtime": {
+          "exact_block": true,
+          "lines_present": 7,
+          "lines_total": 7,
+          "missing_lines": [],
+          "preceding_line": true,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      },
+      "all_repetitions_same_response": true,
+      "repetition_retrieval": [
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        },
+        {
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      ],
+      "first_search_or_combined_call_ms": {
+        "n": 5,
+        "median": 76.004,
+        "min": 75.682,
+        "max": 100.869,
+        "mean": 82.03,
+        "samples": [
+          75.749,
+          75.682,
+          76.004,
+          100.869,
+          81.845
+        ]
+      },
+      "database": {
+        "fts5_tables": [
+          {
+            "name": "chunks",
+            "sql": "CREATE VIRTUAL TABLE \"chunks\" USING fts5(\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  worktree UNINDEXED,\n  agent UNINDEXED,\n  ord UNINDEXED,\n  body,\n  title,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          },
+          {
+            "name": "chunks_tri",
+            "sql": "CREATE VIRTUAL TABLE chunks_tri USING fts5(\n  body,\n  title,\n  tokenize = 'trigram',\n  content = ''\n)"
+          },
+          {
+            "name": "chunks_vocab",
+            "sql": "CREATE VIRTUAL TABLE chunks_vocab USING fts5vocab(chunks, 'row')"
+          },
+          {
+            "name": "line_units",
+            "sql": "CREATE VIRTUAL TABLE line_units USING fts5(\n  body,\n  source_id UNINDEXED,\n  session_id UNINDEXED,\n  ord UNINDEXED,\n  tokenize = 'porter unicode61 remove_diacritics 2'\n)"
+          }
+        ],
+        "sources": [
+          {
+            "label": "ctx_execute:cat \"$CTX_FILE\"",
+            "bytes_total": 446605,
+            "chunk_count": 110
+          }
+        ],
+        "counts": {
+          "chunks": 110,
+          "chunks_tri_docsize": 110,
+          "line_units": 0
+        }
+      },
+      "primary_capture": "results/mcp/execute_generic-1.wire.jsonl"
+    }
+  },
+  "overhead": {
+    "tool_count": 9,
+    "tools_array_compact": {
+      "bytes": 7485,
+      "tokens": 1758
+    },
+    "tools_list_full_jsonrpc": {
+      "bytes": 7530,
+      "tokens": 1774
+    },
+    "index_and_search_tools_only": {
+      "bytes": 2253,
+      "tokens": 526
+    },
+    "initialize_instructions": {
+      "bytes": 506,
+      "tokens": 115
+    },
+    "per_tool": {
+      "ctx_execute": {
+        "bytes": 1229,
+        "tokens": 297
+      },
+      "ctx_batch": {
+        "bytes": 807,
+        "tokens": 186
+      },
+      "ctx_index": {
+        "bytes": 716,
+        "tokens": 166
+      },
+      "ctx_search": {
+        "bytes": 1534,
+        "tokens": 358
+      },
+      "ctx_resume": {
+        "bytes": 775,
+        "tokens": 187
+      },
+      "ctx_stats": {
+        "bytes": 467,
+        "tokens": 114
+      },
+      "ctx_doctor": {
+        "bytes": 792,
+        "tokens": 183
+      },
+      "ctx_upgrade": {
+        "bytes": 641,
+        "tokens": 142
+      },
+      "ctx_purge": {
+        "bytes": 514,
+        "tokens": 123
+      }
+    },
+    "all_sessions_same_tools": true
+  },
+  "timing": {
+    "index_all_fresh_sessions_ms": {
+      "n": 25,
+      "median": 53.814,
+      "min": 49.488,
+      "max": 95.609,
+      "mean": 56.565,
+      "samples": [
+        50.223,
+        50.193,
+        53.27,
+        70.39,
+        50.899,
+        52.249,
+        52.046,
+        55.379,
+        52.475,
+        53.351,
+        49.488,
+        95.609,
+        58.457,
+        51.42,
+        56.991,
+        57.297,
+        52.647,
+        60.399,
+        53.814,
+        58.142,
+        55.403,
+        57.927,
+        54.919,
+        57.473,
+        53.665
+      ]
+    },
+    "server_start_and_initialize_ms": {
+      "n": 25,
+      "median": 252.06,
+      "min": 235.665,
+      "max": 319.042,
+      "mean": 257.067,
+      "samples": [
+        238.008,
+        248.307,
+        247.289,
+        319.042,
+        238.372,
+        253.152,
+        257.188,
+        262.691,
+        269.388,
+        263.04,
+        237.102,
+        250.364,
+        304.543,
+        249.664,
+        252.06,
+        261.329,
+        246.732,
+        243.511,
+        237.616,
+        272.225,
+        265.564,
+        249.807,
+        235.665,
+        253.603,
+        270.402
+      ]
+    }
+  },
+  "sqlite_instrumented": {
+    "note": "Separate instrumented runs. Sum of synchronous FTS-related SQLite statement execution times in the main server thread; excludes preparation, chunking, commits and worker-thread journal writes.",
+    "runs": [
+      {
+        "index": {
+          "mcp_ms": 63.96,
+          "fts_statement_count": 220,
+          "fts_statement_ms": 29.701,
+          "fts_insert_count": 220,
+          "fts_insert_ms": 29.701,
+          "all_main_thread_sqlite_ms": 44.473,
+          "commit_ms": 6.289,
+          "fts_insert_span_ms": 30.202
+        },
+        "search": {
+          "mcp_ms": 10.556,
+          "fts_statement_count": 6,
+          "fts_statement_ms": 0.804,
+          "fts_insert_count": 0,
+          "fts_insert_ms": 0,
+          "all_main_thread_sqlite_ms": 0.866,
+          "commit_ms": 0
+        }
+      },
+      {
+        "index": {
+          "mcp_ms": 62.946,
+          "fts_statement_count": 220,
+          "fts_statement_ms": 23.272,
+          "fts_insert_count": 220,
+          "fts_insert_ms": 23.272,
+          "all_main_thread_sqlite_ms": 40.55,
+          "commit_ms": 6.652,
+          "fts_insert_span_ms": 23.578
+        },
+        "search": {
+          "mcp_ms": 12.271,
+          "fts_statement_count": 6,
+          "fts_statement_ms": 0.662,
+          "fts_insert_count": 0,
+          "fts_insert_ms": 0,
+          "all_main_thread_sqlite_ms": 0.726,
+          "commit_ms": 0
+        }
+      },
+      {
+        "index": {
+          "mcp_ms": 64.502,
+          "fts_statement_count": 220,
+          "fts_statement_ms": 23.072,
+          "fts_insert_count": 220,
+          "fts_insert_ms": 23.072,
+          "all_main_thread_sqlite_ms": 40.39,
+          "commit_ms": 8.552,
+          "fts_insert_span_ms": 23.444
+        },
+        "search": {
+          "mcp_ms": 7.054,
+          "fts_statement_count": 6,
+          "fts_statement_ms": 0.582,
+          "fts_insert_count": 0,
+          "fts_insert_ms": 0,
+          "all_main_thread_sqlite_ms": 0.628,
+          "commit_ms": 0
+        }
+      },
+      {
+        "index": {
+          "mcp_ms": 59.145,
+          "fts_statement_count": 220,
+          "fts_statement_ms": 23.238,
+          "fts_insert_count": 220,
+          "fts_insert_ms": 23.238,
+          "all_main_thread_sqlite_ms": 38.882,
+          "commit_ms": 7.735,
+          "fts_insert_span_ms": 23.525
+        },
+        "search": {
+          "mcp_ms": 12.168,
+          "fts_statement_count": 6,
+          "fts_statement_ms": 0.918,
+          "fts_insert_count": 0,
+          "fts_insert_ms": 0,
+          "all_main_thread_sqlite_ms": 1.01,
+          "commit_ms": 0
+        }
+      },
+      {
+        "index": {
+          "mcp_ms": 56.053,
+          "fts_statement_count": 220,
+          "fts_statement_ms": 23.133,
+          "fts_insert_count": 220,
+          "fts_insert_ms": 23.133,
+          "all_main_thread_sqlite_ms": 37.914,
+          "commit_ms": 6.32,
+          "fts_insert_span_ms": 23.457
+        },
+        "search": {
+          "mcp_ms": 7.489,
+          "fts_statement_count": 6,
+          "fts_statement_ms": 0.597,
+          "fts_insert_count": 0,
+          "fts_insert_ms": 0,
+          "all_main_thread_sqlite_ms": 0.645,
+          "commit_ms": 0
+        }
+      }
+    ],
+    "index": {
+      "mcp_ms": {
+        "n": 5,
+        "median": 62.946,
+        "min": 56.053,
+        "max": 64.502,
+        "mean": 61.321,
+        "samples": [
+          63.96,
+          62.946,
+          64.502,
+          59.145,
+          56.053
+        ]
+      },
+      "fts_statement_count": {
+        "n": 5,
+        "median": 220,
+        "min": 220,
+        "max": 220,
+        "mean": 220,
+        "samples": [
+          220,
+          220,
+          220,
+          220,
+          220
+        ]
+      },
+      "fts_statement_ms": {
+        "n": 5,
+        "median": 23.238,
+        "min": 23.072,
+        "max": 29.701,
+        "mean": 24.483,
+        "samples": [
+          29.701,
+          23.272,
+          23.072,
+          23.238,
+          23.133
+        ]
+      },
+      "fts_insert_count": {
+        "n": 5,
+        "median": 220,
+        "min": 220,
+        "max": 220,
+        "mean": 220,
+        "samples": [
+          220,
+          220,
+          220,
+          220,
+          220
+        ]
+      },
+      "fts_insert_ms": {
+        "n": 5,
+        "median": 23.238,
+        "min": 23.072,
+        "max": 29.701,
+        "mean": 24.483,
+        "samples": [
+          29.701,
+          23.272,
+          23.072,
+          23.238,
+          23.133
+        ]
+      },
+      "all_main_thread_sqlite_ms": {
+        "n": 5,
+        "median": 40.39,
+        "min": 37.914,
+        "max": 44.473,
+        "mean": 40.442,
+        "samples": [
+          44.473,
+          40.55,
+          40.39,
+          38.882,
+          37.914
+        ]
+      },
+      "commit_ms": {
+        "n": 5,
+        "median": 6.652,
+        "min": 6.289,
+        "max": 8.552,
+        "mean": 7.11,
+        "samples": [
+          6.289,
+          6.652,
+          8.552,
+          7.735,
+          6.32
+        ]
+      },
+      "fts_insert_span_ms": {
+        "n": 5,
+        "median": 23.525,
+        "min": 23.444,
+        "max": 30.202,
+        "mean": 24.841,
+        "samples": [
+          30.202,
+          23.578,
+          23.444,
+          23.525,
+          23.457
+        ]
+      }
+    },
+    "search": {
+      "mcp_ms": {
+        "n": 5,
+        "median": 10.556,
+        "min": 7.054,
+        "max": 12.271,
+        "mean": 9.908,
+        "samples": [
+          10.556,
+          12.271,
+          7.054,
+          12.168,
+          7.489
+        ]
+      },
+      "fts_statement_count": {
+        "n": 5,
+        "median": 6,
+        "min": 6,
+        "max": 6,
+        "mean": 6,
+        "samples": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      "fts_statement_ms": {
+        "n": 5,
+        "median": 0.662,
+        "min": 0.582,
+        "max": 0.918,
+        "mean": 0.713,
+        "samples": [
+          0.804,
+          0.662,
+          0.582,
+          0.918,
+          0.597
+        ]
+      },
+      "fts_insert_count": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fts_insert_ms": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "all_main_thread_sqlite_ms": {
+        "n": 5,
+        "median": 0.726,
+        "min": 0.628,
+        "max": 1.01,
+        "mean": 0.775,
+        "samples": [
+          0.866,
+          0.726,
+          0.628,
+          1.01,
+          0.645
+        ]
+      },
+      "commit_ms": {
+        "n": 5,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "samples": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "pagination": {
+    "query": "error",
+    "max_pages": 30,
+    "pages": [
+      {
+        "page": 1,
+        "arguments": {
+          "queries": [
+            "error"
+          ]
+        },
+        "elapsed_ms": 9.031,
+        "bytes": 3958,
+        "tokens": 1398,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 2,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 5
+        },
+        "elapsed_ms": 5.004,
+        "bytes": 3976,
+        "tokens": 1375,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 3,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 10
+        },
+        "elapsed_ms": 4.976,
+        "bytes": 3960,
+        "tokens": 1384,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 4,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 15
+        },
+        "elapsed_ms": 4.499,
+        "bytes": 3957,
+        "tokens": 1399,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 5,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 20
+        },
+        "elapsed_ms": 4.804,
+        "bytes": 3949,
+        "tokens": 1388,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 6,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 25
+        },
+        "elapsed_ms": 5.933,
+        "bytes": 3900,
+        "tokens": 1401,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 7,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 30
+        },
+        "elapsed_ms": 5.094,
+        "bytes": 3993,
+        "tokens": 1428,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 8,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 35
+        },
+        "elapsed_ms": 7.721,
+        "bytes": 3972,
+        "tokens": 1368,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 9,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 40
+        },
+        "elapsed_ms": 4.168,
+        "bytes": 3946,
+        "tokens": 1446,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 10,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 45
+        },
+        "elapsed_ms": 4.15,
+        "bytes": 3995,
+        "tokens": 1416,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 11,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 50
+        },
+        "elapsed_ms": 4.652,
+        "bytes": 4013,
+        "tokens": 1372,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 12,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 55
+        },
+        "elapsed_ms": 3.883,
+        "bytes": 4029,
+        "tokens": 1433,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 13,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 60
+        },
+        "elapsed_ms": 4.079,
+        "bytes": 3923,
+        "tokens": 1365,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 14,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 65
+        },
+        "elapsed_ms": 4.171,
+        "bytes": 4056,
+        "tokens": 1395,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 15,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 70
+        },
+        "elapsed_ms": 4.393,
+        "bytes": 4055,
+        "tokens": 1430,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 16,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 75
+        },
+        "elapsed_ms": 3.508,
+        "bytes": 4032,
+        "tokens": 1430,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 17,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 80
+        },
+        "elapsed_ms": 3.589,
+        "bytes": 4015,
+        "tokens": 1380,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 18,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 85
+        },
+        "elapsed_ms": 3.93,
+        "bytes": 4091,
+        "tokens": 1422,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 19,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 90
+        },
+        "elapsed_ms": 3.802,
+        "bytes": 4003,
+        "tokens": 1409,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 20,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 95
+        },
+        "elapsed_ms": 4.106,
+        "bytes": 3985,
+        "tokens": 1431,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 21,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 100
+        },
+        "elapsed_ms": 3.458,
+        "bytes": 3971,
+        "tokens": 1428,
+        "compiler_found": false,
+        "runtime_found": false
+      },
+      {
+        "page": 22,
+        "arguments": {
+          "queries": [
+            "error"
+          ],
+          "scope": "worktree",
+          "offset": 105
+        },
+        "elapsed_ms": 3.821,
+        "bytes": 3152,
+        "tokens": 1140,
+        "compiler_found": false,
+        "runtime_found": false
+      }
+    ],
+    "payload": {
+      "bytes": 86995,
+      "tokens": 30658
+    },
+    "reduction_percent": {
+      "bytes": 80.5209,
+      "tokens": 80.9865
+    },
+    "with_schema": {
+      "bytes": 94480,
+      "tokens": 32416
+    },
+    "with_schema_reduction_percent": {
+      "bytes": 78.8449,
+      "tokens": 79.8962
+    },
+    "retrieval": {
+      "compiler": {
+        "exact_block": false,
+        "lines_present": 0,
+        "lines_total": 1,
+        "missing_lines": [
+          "src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'."
+        ],
+        "preceding_line": false,
+        "following_line": false,
+        "critical_error_present": false
+      },
+      "runtime": {
+        "exact_block": false,
+        "lines_present": 0,
+        "lines_total": 7,
+        "missing_lines": [
+          "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)",
+          "----------------------------------------------------------------------",
+          "Traceback (most recent call last):",
+          "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+          "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+          "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity"
+        ],
+        "preceding_line": false,
+        "following_line": false,
+        "critical_error_present": false
+      },
+      "both_critical_errors": false,
+      "both_exact_blocks": false
+    }
+  },
+  "control": {
+    "description": "Same log and planted errors, but benign noise no longer mentions error-related words.",
+    "changed_lines": 1149,
+    "sha256": "6d9f7184c4c42ab8b977700eaa05394b87b46e4437c2cc4cb361a4197254da08",
+    "bytes": 447158,
+    "tokens": 161243,
+    "scenarios": {
+      "generic_error": {
+        "payload": {
+          "bytes": 1680,
+          "tokens": 600
+        },
+        "reduction_percent": {
+          "search_response_only": {
+            "bytes": 99.6386,
+            "tokens": 99.6403
+          },
+          "payload": {
+            "bytes": 99.6243,
+            "tokens": 99.6279
+          },
+          "payload_plus_schema": {
+            "bytes": 97.9504,
+            "tokens": 98.5376
+          },
+          "payload_schema_requests_instructions": {
+            "bytes": 97.812,
+            "tokens": 98.4495
+          }
+        },
+        "retrieval": {
+          "compiler": {
+            "exact_block": true,
+            "lines_present": 1,
+            "lines_total": 1,
+            "missing_lines": [],
+            "preceding_line": true,
+            "following_line": true,
+            "critical_error_present": true
+          },
+          "runtime": {
+            "exact_block": false,
+            "lines_present": 1,
+            "lines_total": 7,
+            "missing_lines": [
+              "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)",
+              "----------------------------------------------------------------------",
+              "Traceback (most recent call last):",
+              "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+              "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+              "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+            ],
+            "preceding_line": false,
+            "following_line": true,
+            "critical_error_present": false
+          },
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      },
+      "generic_pair": {
+        "payload": {
+          "bytes": 2445,
+          "tokens": 832
+        },
+        "reduction_percent": {
+          "search_response_only": {
+            "bytes": 99.4675,
+            "tokens": 99.4964
+          },
+          "payload": {
+            "bytes": 99.4532,
+            "tokens": 99.484
+          },
+          "payload_plus_schema": {
+            "bytes": 97.7793,
+            "tokens": 98.3937
+          },
+          "payload_schema_requests_instructions": {
+            "bytes": 97.6393,
+            "tokens": 98.3044
+          }
+        },
+        "retrieval": {
+          "compiler": {
+            "exact_block": true,
+            "lines_present": 1,
+            "lines_total": 1,
+            "missing_lines": [],
+            "preceding_line": true,
+            "following_line": true,
+            "critical_error_present": true
+          },
+          "runtime": {
+            "exact_block": false,
+            "lines_present": 3,
+            "lines_total": 7,
+            "missing_lines": [
+              "Traceback (most recent call last):",
+              "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+              "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+              "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+            ],
+            "preceding_line": true,
+            "following_line": true,
+            "critical_error_present": false
+          },
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      },
+      "natural_language": {
+        "payload": {
+          "bytes": 5883,
+          "tokens": 2068
+        },
+        "reduction_percent": {
+          "search_response_only": {
+            "bytes": 98.6987,
+            "tokens": 98.7299
+          },
+          "payload": {
+            "bytes": 98.6844,
+            "tokens": 98.7175
+          },
+          "payload_plus_schema": {
+            "bytes": 97.0105,
+            "tokens": 97.6272
+          },
+          "payload_schema_requests_instructions": {
+            "bytes": 96.8635,
+            "tokens": 97.5354
+          }
+        },
+        "retrieval": {
+          "compiler": {
+            "exact_block": true,
+            "lines_present": 1,
+            "lines_total": 1,
+            "missing_lines": [],
+            "preceding_line": true,
+            "following_line": true,
+            "critical_error_present": true
+          },
+          "runtime": {
+            "exact_block": false,
+            "lines_present": 1,
+            "lines_total": 7,
+            "missing_lines": [
+              "FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)",
+              "----------------------------------------------------------------------",
+              "Traceback (most recent call last):",
+              "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+              "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+              "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+            ],
+            "preceding_line": false,
+            "following_line": true,
+            "critical_error_present": false
+          },
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      },
+      "targeted": {
+        "payload": {
+          "bytes": 1663,
+          "tokens": 561
+        },
+        "reduction_percent": {
+          "search_response_only": {
+            "bytes": 99.6424,
+            "tokens": 99.6645
+          },
+          "payload": {
+            "bytes": 99.6281,
+            "tokens": 99.6521
+          },
+          "payload_plus_schema": {
+            "bytes": 97.9542,
+            "tokens": 98.5618
+          },
+          "payload_schema_requests_instructions": {
+            "bytes": 97.814,
+            "tokens": 98.4713
+          }
+        },
+        "retrieval": {
+          "compiler": {
+            "exact_block": true,
+            "lines_present": 1,
+            "lines_total": 1,
+            "missing_lines": [],
+            "preceding_line": true,
+            "following_line": true,
+            "critical_error_present": true
+          },
+          "runtime": {
+            "exact_block": false,
+            "lines_present": 2,
+            "lines_total": 7,
+            "missing_lines": [
+              "Traceback (most recent call last):",
+              "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+              "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+              "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+              "AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity"
+            ],
+            "preceding_line": true,
+            "following_line": false,
+            "critical_error_present": false
+          },
+          "both_critical_errors": false,
+          "both_exact_blocks": false
+        }
+      }
+    }
+  },
+  "baselines": {
+    "rg_targeted": {
+      "command": [
+        "rg",
+        "-n",
+        "-C",
+        "2",
+        "-e",
+        "TS[0-9]+:",
+        "-e",
+        "^FAIL:",
+        "-e",
+        "^AssertionError:",
+        "data/build-test.log"
+      ],
+      "exit_code": 0,
+      "bytes": 1348,
+      "tokens": 398,
+      "reduction_percent": {
+        "bytes": 99.6982,
+        "tokens": 99.7532
+      },
+      "elapsed_ms": {
+        "n": 5,
+        "median": 2.674,
+        "min": 2.157,
+        "max": 3.457,
+        "mean": 2.671,
+        "samples": [
+          3.457,
+          2.814,
+          2.674,
+          2.157,
+          2.254
+        ]
+      },
+      "retrieval": {
+        "compiler": {
+          "exact_block": true,
+          "lines_present": 1,
+          "lines_total": 1,
+          "missing_lines": [],
+          "preceding_line": true,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "runtime": {
+          "exact_block": false,
+          "lines_present": 6,
+          "lines_total": 7,
+          "missing_lines": [
+            "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity"
+          ],
+          "preceding_line": true,
+          "following_line": true,
+          "critical_error_present": false
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      }
+    },
+    "rg_generic": {
+      "command": [
+        "rg",
+        "-n",
+        "-C",
+        "2",
+        "-e",
+        "error",
+        "-e",
+        "FAIL",
+        "data/build-test.log"
+      ],
+      "exit_code": 0,
+      "bytes": 257755,
+      "tokens": 93556,
+      "reduction_percent": {
+        "bytes": 42.2858,
+        "tokens": 41.9783
+      },
+      "elapsed_ms": {
+        "n": 5,
+        "median": 2.297,
+        "min": 2.071,
+        "max": 2.43,
+        "mean": 2.268,
+        "samples": [
+          2.335,
+          2.43,
+          2.297,
+          2.208,
+          2.071
+        ]
+      },
+      "retrieval": {
+        "compiler": {
+          "exact_block": true,
+          "lines_present": 1,
+          "lines_total": 1,
+          "missing_lines": [],
+          "preceding_line": true,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "runtime": {
+          "exact_block": false,
+          "lines_present": 3,
+          "lines_total": 7,
+          "missing_lines": [
+            "  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity",
+            "    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")",
+            "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+            "AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity"
+          ],
+          "preceding_line": true,
+          "following_line": false,
+          "critical_error_present": false
+        },
+        "both_critical_errors": false,
+        "both_exact_blocks": false
+      }
+    },
+    "rg_diagnostic": {
+      "command": [
+        "rg",
+        "-n",
+        "-A",
+        "6",
+        "-e",
+        "error TS[0-9]+",
+        "-e",
+        "^FAIL:",
+        "data/build-test.log"
+      ],
+      "exit_code": 0,
+      "bytes": 1281,
+      "tokens": 370,
+      "reduction_percent": {
+        "bytes": 99.7132,
+        "tokens": 99.7705
+      },
+      "elapsed_ms": {
+        "n": 5,
+        "median": 2.11,
+        "min": 1.993,
+        "max": 2.413,
+        "mean": 2.149,
+        "samples": [
+          2.208,
+          1.993,
+          2.021,
+          2.11,
+          2.413
+        ]
+      },
+      "retrieval": {
+        "compiler": {
+          "exact_block": true,
+          "lines_present": 1,
+          "lines_total": 1,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": true,
+          "critical_error_present": true
+        },
+        "runtime": {
+          "exact_block": true,
+          "lines_present": 7,
+          "lines_total": 7,
+          "missing_lines": [],
+          "preceding_line": false,
+          "following_line": false,
+          "critical_error_present": true
+        },
+        "both_critical_errors": true,
+        "both_exact_blocks": true
+      }
+    }
+  },
+  "small_log": {
+    "lines": 8,
+    "sha256": "5776546cc60749ce70e5cf0a943062d88ab2f451f4326ca8c79b2cc466164fd6",
+    "raw": {
+      "bytes": 697,
+      "tokens": 139
+    },
+    "search_response_only": {
+      "bytes": 785,
+      "tokens": 167
+    },
+    "payload": {
+      "bytes": 847,
+      "tokens": 187
+    },
+    "requests": {
+      "bytes": 121,
+      "tokens": 31
+    },
+    "full_jsonrpc_calls": {
+      "bytes": 1280,
+      "tokens": 330
+    },
+    "totals": {
+      "search_response_only": {
+        "bytes": 785,
+        "tokens": 167
+      },
+      "payload": {
+        "bytes": 847,
+        "tokens": 187
+      },
+      "payload_plus_schema": {
+        "bytes": 8332,
+        "tokens": 1945
+      },
+      "payload_schema_requests_instructions": {
+        "bytes": 8959,
+        "tokens": 2091
+      }
+    },
+    "reduction_percent": {
+      "search_response_only": {
+        "bytes": -12.6255,
+        "tokens": -20.1439
+      },
+      "payload": {
+        "bytes": -21.5208,
+        "tokens": -34.5324
+      },
+      "payload_plus_schema": {
+        "bytes": -1095.4089,
+        "tokens": -1299.2806
+      },
+      "payload_schema_requests_instructions": {
+        "bytes": -1185.3659,
+        "tokens": -1404.3165
+      }
+    },
+    "response_content_types": [
+      [
+        "text"
+      ],
+      [
+        "text"
+      ]
+    ],
+    "structured_content_present": false,
+    "retrieval": {
+      "compiler": {
+        "exact_block": true,
+        "lines_present": 1,
+        "lines_total": 1,
+        "missing_lines": [],
+        "preceding_line": false,
+        "following_line": false,
+        "critical_error_present": true
+      },
+      "runtime": {
+        "exact_block": true,
+        "lines_present": 7,
+        "lines_total": 7,
+        "missing_lines": [],
+        "preceding_line": false,
+        "following_line": false,
+        "critical_error_present": true
+      },
+      "both_critical_errors": true,
+      "both_exact_blocks": true
+    }
+  },
+  "shutdown": {
+    "sessions": 46,
+    "exit_codes": [
+      1
+    ],
+    "remaining_process_groups": [],
+    "details": [
+      {
+        "session": "generic_error-1",
+        "pid": 434150,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_error-2",
+        "pid": 434230,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_error-3",
+        "pid": 434300,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_error-4",
+        "pid": 434394,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_error-5",
+        "pid": 434546,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_pair-1",
+        "pid": 434600,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_pair-2",
+        "pid": 434627,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_pair-3",
+        "pid": 434659,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_pair-4",
+        "pid": 434685,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "generic_pair-5",
+        "pid": 434713,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "natural_language-1",
+        "pid": 434737,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "natural_language-2",
+        "pid": 434765,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "natural_language-3",
+        "pid": 434798,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "natural_language-4",
+        "pid": 434845,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "natural_language-5",
+        "pid": 434878,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted-1",
+        "pid": 434906,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted-2",
+        "pid": 434951,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted-3",
+        "pid": 434978,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted-4",
+        "pid": 435015,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted-5",
+        "pid": 435042,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted_assertion-1",
+        "pid": 435069,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted_assertion-2",
+        "pid": 435120,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted_assertion-3",
+        "pid": 435173,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted_assertion-4",
+        "pid": 435209,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "targeted_assertion-5",
+        "pid": 435261,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "batch_generic-1",
+        "pid": 435292,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "batch_generic-2",
+        "pid": 435318,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "batch_generic-3",
+        "pid": 435350,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "batch_generic-4",
+        "pid": 435380,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "batch_generic-5",
+        "pid": 435428,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "execute_generic-1",
+        "pid": 435496,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "execute_generic-2",
+        "pid": 435534,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "execute_generic-3",
+        "pid": 435562,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "execute_generic-4",
+        "pid": 435592,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "execute_generic-5",
+        "pid": 435618,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "traced-1",
+        "pid": 435656,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "traced-2",
+        "pid": 435700,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "traced-3",
+        "pid": 435811,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "traced-4",
+        "pid": 435936,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "traced-5",
+        "pid": 435996,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "pagination",
+        "pid": 436014,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "control-generic_error",
+        "pid": 436059,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "control-generic_pair",
+        "pid": 436087,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "control-natural_language",
+        "pid": 436140,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "control-targeted",
+        "pid": 436235,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      },
+      {
+        "session": "small-log",
+        "pid": 436297,
+        "exit_code": 1,
+        "process_group_alive_immediately_after_close": false
+      }
+    ]
+  },
+  "finished_at": "2026-12-28T12:15:12.903104-05:00",
+  "definitions": {
+    "bytes": "UTF-8 bytes.",
+    "tokens": "tiktoken o200k_base; each component encoded separately, then counts summed.",
+    "payload": "Decoded text returned by ctx_index plus decoded text returned by the first ctx_search. For batch/execute, the single returned text.",
+    "schema": "Compact JSON serialization of the complete result.tools array from MCP tools/list, counted once.",
+    "full": "Payload + all tool schemas + each tool call's compact params (name and arguments) + server instructions from initialize.",
+    "reduction": "100 * (1 - measured / raw). Negative values mean an increase.",
+    "timing": "Client-side monotonic wall clock from sending MCP request to receiving its response. Each repetition starts a fresh server and empty database. OS page cache is not cleared."
+  }
+}

@@ -1,0 +1,23 @@
+RTK Token Savings (Global Scope)
+════════════════════════════════════════════════════════════
+
+Total commands:    52
+Input tokens:      19.6K
+Output tokens:     11.2K
+Tokens saved:      8.3K (42.6%)
+Total exec time:   2.9s (avg 56ms)
+Efficiency meter: ██████████░░░░░░░░░░░░░░ 42.6%
+
+By Command
+───────────────────────────────────────────────────────────────────────
+  #  Command                   Count  Saved  Total%    Time  Impact    
+───────────────────────────────────────────────────────────────────────
+ 1.  rtk pytest -p no:cach...     13   2.8K   57.2%   202ms  ██████████
+ 2.  rtk ls -la                   12   2.3K   62.5%     1ms  ████████░░
+ 3.  rtk git log -20              12   1.4K   17.6%     1ms  █████░░░░░
+ 4.  rtk git status               12   1.2K   58.6%     3ms  ████░░░░░░
+ 5.  rtk pytest -vv -p no:...      1    592   77.7%   222ms  ██░░░░░░░░
+ 6.  rtk ls README.md              1      9   75.0%     1ms  ░░░░░░░░░░
+ 7.  rtk git branch --show...      1      1   50.0%     0ms  ░░░░░░░░░░
+───────────────────────────────────────────────────────────────────────
+

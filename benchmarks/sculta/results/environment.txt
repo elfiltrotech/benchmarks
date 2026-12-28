@@ -1,0 +1,31 @@
+2026-12-28 12:15:46 EST
+Linux grok-bot-vm-350974100 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 10:58:39 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+Architecture:                            x86_64
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+Hypervisor vendor:                       KVM
+               total        used        free      shared  buff/cache   available
+Mem:     16779681792  1851293696  2026369024    22097920 13345640448 14928388096
+Swap:              0           0           0
+Python 3.13.5
+time (GNU Time) UNKNOWN
+Google Chrome 157.0.8103.78 
+sculta 0.5.1
+Sculta tag: v0.5.1
+Sculta commit: 6b63c235f32a2a57ebeb0b914f04cd6b4e669208
+Blender 5.3.0
+	build date: 2026-11-10
+	build time: 01:31:18
+	build commit date: 2026-11-09
+	build commit time: 22:11
+	build hash: 02f0899d78e3
+binaries/sculta:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=57f5bd803fe89d4c5143deccb1aaff763f4be822, stripped
+binaries/sculta-mcp:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=79a54862c6f4be61818c4ca14a4d93f01dd4b3a4, stripped
+binaries/sculta-server: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=79b9a453e310eb3d95292e32a57fb74454aedbe0, stripped
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdb       ext4  125G   13G  107G  11% /workspace
+/dev/vdc       ext4  128G   11G  117G   9% /
+Other benchmark agents share this VM; no CPU affinity was set.

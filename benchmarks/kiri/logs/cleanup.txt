@@ -1,0 +1,10 @@
+no kiri processes
+no kiri mounts
+ls: cannot access '/var/lib/kiri': No such file or directory
+ls: cannot access '/run/kiri': No such file or directory
+ls: cannot access '/sys/fs/cgroup/kiri': No such file or directory
+ls: cannot access '/run/docker.sock': No such file or directory
+ls: cannot access '/home/box/.kiri': No such file or directory
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             82:2b:38:3d:bc:d0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           c2:45:0a:50:9b:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 

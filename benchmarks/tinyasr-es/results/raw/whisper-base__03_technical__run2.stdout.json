@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con open telemetric las métricas, y usamos Recrep para buscar errores en los registros. El módulo de hueva assembly funciona sin conexión, antes de instalarlo, verifica el Hust-San 256.", "load_s": 0.34199216900015017, "transcribe_s": 0.6048566050012596}

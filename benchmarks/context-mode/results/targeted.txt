@@ -1,0 +1,20 @@
+Query "TS2322":
+build-test.log #30: src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.
+2026-12-28T14:00:50.838Z INFO  [build] type check finished; continuing other CI jobs
+2026-12-28T14:00:50.875Z INFO  [build] compiling src/catalog/catalog-52.ts (6 ms)
+2026-12-28T14:00:50.912Z DEBUG [cache] hit key=payments:0915 size=34513 bytes
+2026-12-28T14:00:50.949Z INFO  [build] src/payments/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:50.986Z DEBUG [deps] resolved package @fixture/auth-utils@1.19.5
+2026-12-28T14:00:51.023Z DEBUG [cache] hit key=notifications:0787 size=31531 bytes
+2026-12-28T14:00:51.060Z DEBUG [cache] hit key=notifications:0718 size=66412 bytes
+2026-12-28T14:00:51.097Z DEBUG [cache] hit key=search:0327 size=79860 bytes
+Query "FAIL":
+build-test.log #83: FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_inventory.py", line 7, in test_reserve_stock_decrements_exact_quantity
+    self.assertEqual(remaining, 7, "stock reservation must subtract only the requested quantity")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity
+2026-12-28T14:02:21.414Z INFO  [test] inventory worker finished; remaining workers continue
+2026-12-28T14:02:21.451Z INFO  [test] notifications case 664: assertions passed in 392 ms

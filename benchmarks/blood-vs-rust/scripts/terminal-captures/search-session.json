@@ -1,0 +1,27 @@
+[
+  {
+    "command": "export PATH=\"$PWD/tools/bin:$HOME/.blood/bin:$HOME/.cargo/bin:$PATH\" BGREP_NO_CACHE=1",
+    "output": "",
+    "status": "0:0"
+  },
+  {
+    "command": "blood --version; bgrep --version; rustc --version; rg --version | sed -n 1p; uname -sr; nproc",
+    "output": "blood 0.0.25 (store vintage #e480e909)\nbgrep 0.1.9\nrustc 1.101.0 (4fe83d837 2026-12-22)\nripgrep 16.0.0 (rev 669cb4c755)\nLinux 6.12.115+\n8\n",
+    "status": "1:0"
+  },
+  {
+    "command": "python3 show_results.py search",
+    "output": "\u001b[38;2;147;153;178mresults/search.json — 9 mediciones por herramienta, 2 de calentamiento\u001b[0m\n\u001b[38;2;147;153;178mPatrón: 'ERROR.*timeout=[0-9]{3,4}'\u001b[0m\n\n\u001b[1m500 MB en un archivo (data/log_500mb.log), -j 1\u001b[0m\n\u001b[38;2;147;153;178m  herramienta                              mediana        media          mín          máx\u001b[0m\n  bgrep 0.1.9                        \u001b[38;2;249;226;175m    135.50 ms\u001b[0m\u001b[38;2;137;220;235m    136.43 ms\u001b[0m\u001b[38;2;137;220;235m    133.01 ms\u001b[0m\u001b[38;2;137;220;235m    147.16 ms\u001b[0m\n\u001b[38;2;166;227;161m  ripgrep 16.0.0                     \u001b[0m\u001b[38;2;166;227;161m    116.69 ms\u001b[0m\u001b[38;2;166;227;161m    118.54 ms\u001b[0m\u001b[38;2;166;227;161m    115.49 ms\u001b[0m\u001b[38;2;166;227;161m    126.29 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> ripgrep 16.0.0 es 1.16x más rápido\u001b[0m\u001b[38;2;147;153;178m  |  paridad SHA-256: \u001b[0m\u001b[38;2;166;227;161mOK\u001b[0m\n\n\u001b[1m500 MB en un archivo (data/log_500mb.log), hilos predeterminados\u001b[0m\n\u001b[38;2;147;153;178m  herramienta                              mediana        media          mín          máx\u001b[0m\n\u001b[38;2;166;227;161m  bgrep 0.1.9                        \u001b[0m\u001b[38;2;166;227;161m     51.71 ms\u001b[0m\u001b[38;2;166;227;161m     52.06 ms\u001b[0m\u001b[38;2;166;227;161m     46.16 ms\u001b[0m\u001b[38;2;166;227;161m     59.88 ms\u001b[0m\n  ripgrep 16.0.0                     \u001b[38;2;249;226;175m    115.09 ms\u001b[0m\u001b[38;2;137;220;235m    119.60 ms\u001b[0m\u001b[38;2;137;220;235m    113.14 ms\u001b[0m\u001b[38;2;137;220;235m    148.25 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> bgrep 0.1.9 es 2.23x más rápido\u001b[0m\u001b[38;2;147;153;178m  |  paridad SHA-256: \u001b[0m\u001b[38;2;166;227;161mOK\u001b[0m\n\u001b[38;2;147;153;178m     Con un solo archivo, ripgrep busca con un hilo; bgrep reparte el trabajo entre hilos.\u001b[0m\n\n\u001b[1m500 MB en 50 archivos (data/dir_500mb/), hilos predeterminados\u001b[0m\n\u001b[38;2;147;153;178m  herramienta                              mediana        media          mín          máx\u001b[0m\n  bgrep 0.1.9                        \u001b[38;2;249;226;175m     84.76 ms\u001b[0m\u001b[38;2;137;220;235m     85.72 ms\u001b[0m\u001b[38;2;137;220;235m     83.63 ms\u001b[0m\u001b[38;2;137;220;235m     91.94 ms\u001b[0m\n\u001b[38;2;166;227;161m  ripgrep 16.0.0                     \u001b[0m\u001b[38;2;166;227;161m     24.94 ms\u001b[0m\u001b[38;2;166;227;161m     24.76 ms\u001b[0m\u001b[38;2;166;227;161m     23.07 ms\u001b[0m\u001b[38;2;166;227;161m     25.91 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> ripgrep 16.0.0 es 3.40x más rápido\u001b[0m\u001b[38;2;147;153;178m  |  paridad SHA-256: \u001b[0m\u001b[38;2;166;227;161mOK\u001b[0m\n",
+    "status": "2:0"
+  },
+  {
+    "command": "for t in bgrep rg; do for d in log_500mb.log dir_500mb; do\n  $t --no-config --color=never --no-filename --no-line-number 'ERROR.*timeout=[0-9]{3,4}' data/$d \\\n    | LC_ALL=C sort > /tmp/blood-check/$t-$d.txt\ndone; done",
+    "output": "",
+    "status": "3:0"
+  },
+  {
+    "command": "(cd /tmp/blood-check && sha256sum bgrep-*.txt rg-*.txt && \\\n  cmp bgrep-log_500mb.log.txt rg-log_500mb.log.txt && \\\n  cmp bgrep-dir_500mb.txt rg-dir_500mb.txt && echo 'parity OK')",
+    "output": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9  bgrep-dir_500mb.txt\ne61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9  bgrep-log_500mb.log.txt\ne61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9  rg-dir_500mb.txt\ne61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9  rg-log_500mb.log.txt\nparity OK\n",
+    "status": "4:0"
+  }
+]

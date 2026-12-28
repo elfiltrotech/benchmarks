@@ -1,0 +1,17 @@
+{"service":"auth","level":"error","total":"52"}
+{"service":"auth","level":"info","total":"592"}
+{"service":"auth","level":"warn","total":"47"}
+{"service":"checkout","level":"error","total":"2112"}
+{"service":"checkout","level":"info","total":"640"}
+{"service":"checkout","level":"warn","total":"54"}
+{"service":"gateway","level":"error","total":"2112"}
+{"service":"gateway","level":"info","total":"628"}
+{"service":"gateway","level":"warn","total":"38"}
+{"service":"inventory","level":"error","total":"51"}
+{"service":"inventory","level":"info","total":"611"}
+{"service":"inventory","level":"warn","total":"48"}
+{"service":"orders","level":"info","total":"623"}
+{"service":"orders","level":"warn","total":"39"}
+{"service":"payments","level":"error","total":"2112"}
+{"service":"payments","level":"info","total":"586"}
+{"service":"payments","level":"warn","total":"2156"}

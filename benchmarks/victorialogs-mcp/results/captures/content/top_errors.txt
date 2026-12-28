@@ -1,0 +1,5 @@
+{"total":"2112","service":"checkout","_msg":"checkout failed: payments returned \u003cN> for order_id=\u003cN>"}
+{"total":"2112","service":"gateway","_msg":"POST /api/checkout upstream checkout returned \u003cN> for order_id=\u003cN>"}
+{"total":"2112","service":"payments","_msg":"database connection pool exhausted: timeout acquiring connection after \u003cN>ms order_id=\u003cN>"}
+{"total":"52","service":"auth","_msg":"session token expired for user=\u003cN>"}
+{"total":"51","service":"inventory","_msg":"inventory reservation conflict for sku=\u003cN>"}

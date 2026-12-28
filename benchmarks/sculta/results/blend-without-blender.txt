@@ -1,0 +1,2 @@
+ERR: export failed: operation failed: Blender executable not found for .blend export (tried: blender; install Blender or set BLENDER_BIN=/path/to/blender)
+exit=1

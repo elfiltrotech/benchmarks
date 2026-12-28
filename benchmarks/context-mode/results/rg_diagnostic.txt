@@ -1,0 +1,15 @@
+1374:src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.
+1375-2026-12-28T14:00:50.838Z INFO  [build] type check finished; continuing other CI jobs
+1376-2026-12-28T14:00:50.875Z INFO  [build] compiling src/catalog/catalog-52.ts (6 ms)
+1377-2026-12-28T14:00:50.912Z DEBUG [cache] hit key=payments:0915 size=34513 bytes
+1378-2026-12-28T14:00:50.949Z INFO  [build] src/payments/error-handler.ts compiled successfully; 0 errors
+1379-2026-12-28T14:00:50.986Z DEBUG [deps] resolved package @fixture/auth-utils@1.19.5
+1380-2026-12-28T14:00:51.023Z DEBUG [cache] hit key=notifications:0787 size=31531 bytes
+--
+3816:FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)
+3817-----------------------------------------------------------------------
+3818-Traceback (most recent call last):
+3819-  File "tests/test_inventory.py", line 7, in test_reserve_stock_decrements_exact_quantity
+3820-    self.assertEqual(remaining, 7, "stock reservation must subtract only the requested quantity")
+3821-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3822-AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity

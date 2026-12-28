@@ -1,0 +1,647 @@
+{
+  "project": {
+    "repository": "https://github.com/libracoder/kiri",
+    "version": "0.3.4",
+    "tag": "v0.3.4",
+    "commit": "f0b14c35c073338eaefcde98697ff5bb312d182f",
+    "main_commit_initially_inspected": "7b1099cef4a1f73d55e0671c62ed2ec5eaa99091",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "artifact": "kiri-lite_0.3.4_amd64.deb",
+    "artifact_sha256": "f0fa753df65a348c59eee21121c4ca5844a915e56b1891a2a877fe8efb84bcbb",
+    "artifact_checksum_verified": true
+  },
+  "linux_compatible": true,
+  "architecture": {
+    "linux": "Native host kernel; kiri-init uses clone3, namespaces, cgroups v2, overlayfs, pivot_root and seccomp. No VM, KVM, runc or dockerd required. Root required.",
+    "macos": "One Linux VM using Apple Virtualization.framework by default in 0.3.4.",
+    "windows": "WSL 2."
+  },
+  "image": {
+    "Id": "sha256:846446f1570e732233d3026bfa80b922f2b2dee4a2bc9f0bf57825171ef9bd49",
+    "RepoTags": [
+      "alpine:latest"
+    ],
+    "RepoDigests": [
+      "alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
+    ],
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 3873817
+  },
+  "definitions": {
+    "cold": "Daemon stopped and restarted for each run; image already present; OS page cache not dropped (shared machine).",
+    "warm": "Repeated containers on the same already-running daemon after 5 warm-up runs.",
+    "api_lifecycle": "Persistent Unix-socket HTTP connection: POST create + POST start + POST wait + DELETE. No CLI.",
+    "cli": "New kiri process per run, which invokes Docker CLI: kiri run --rm alpine ...; includes process startup and output."
+  },
+  "cold": {
+    "api": {
+      "daemon_ready_ms": {
+        "n": 5,
+        "median": 7.453,
+        "mean": 8.46,
+        "min": 6.622,
+        "max": 13.092,
+        "stdev": 2.629
+      },
+      "first_container_ms": {
+        "n": 5,
+        "median": 76.062,
+        "mean": 81.402,
+        "min": 65.277,
+        "max": 105.426,
+        "stdev": 15.136
+      },
+      "daemon_plus_first_container_ms": {
+        "n": 5,
+        "median": 88.343,
+        "mean": 89.862,
+        "min": 72.73,
+        "max": 112.047,
+        "stdev": 14.394
+      }
+    },
+    "cli": {
+      "daemon_ready_ms": {
+        "n": 5,
+        "median": 7.378,
+        "mean": 8.356,
+        "min": 7.285,
+        "max": 12.23,
+        "stdev": 2.168
+      },
+      "first_container_ms": {
+        "n": 5,
+        "median": 94.562,
+        "mean": 92.936,
+        "min": 83.534,
+        "max": 102.397,
+        "stdev": 7.753
+      },
+      "daemon_plus_first_container_ms": {
+        "n": 5,
+        "median": 104.832,
+        "mean": 101.292,
+        "min": 90.911,
+        "max": 109.954,
+        "stdev": 8.354
+      }
+    }
+  },
+  "warm": {
+    "api_bridge": {
+      "n": 30,
+      "median": 60.6,
+      "mean": 62.396,
+      "min": 21.209,
+      "max": 89.287,
+      "stdev": 14.484,
+      "phases_median_ms": {
+        "create_ms": 0.663,
+        "start_ms": 58.539,
+        "wait_ms": 0.831,
+        "delete_ms": 0.576
+      }
+    },
+    "api_none": {
+      "n": 30,
+      "median": 5.604,
+      "mean": 6.518,
+      "min": 4.538,
+      "max": 14.786,
+      "stdev": 2.461,
+      "phases_median_ms": {
+        "create_ms": 0.64,
+        "start_ms": 3.662,
+        "wait_ms": 0.81,
+        "delete_ms": 0.486
+      }
+    },
+    "cli_bridge": {
+      "n": 15,
+      "median": 66.822,
+      "mean": 62.248,
+      "min": 26.527,
+      "max": 105.978,
+      "stdev": 29.354
+    },
+    "cli_none": {
+      "n": 15,
+      "median": 25.541,
+      "mean": 25.778,
+      "min": 22.451,
+      "max": 30.297,
+      "stdev": 2.233
+    },
+    "api_precreated_start": {
+      "n": 10,
+      "median": 69.988,
+      "mean": 69.897,
+      "min": 57.765,
+      "max": 85.686,
+      "stdev": 9.092
+    },
+    "diagnostic_host_network": {
+      "n": 10,
+      "median": 4.571,
+      "mean": 5.346,
+      "min": 3.866,
+      "max": 8.641,
+      "stdev": 1.586
+    },
+    "diagnostic_bridge_repeat": {
+      "n": 10,
+      "median": 72.497,
+      "mean": 73.817,
+      "min": 48.29,
+      "max": 106.683,
+      "stdev": 17.695
+    }
+  },
+  "memory_mib": {
+    "idle_before_first_container": {
+      "kiri": {
+        "VmRSS_kb": 9.582,
+        "smaps_Pss_kb": 9.578,
+        "RssAnon_kb": 0.895,
+        "RssFile_kb": 8.688
+      },
+      "total": {
+        "VmRSS_kb": 9.582,
+        "smaps_Pss_kb": 9.578
+      }
+    },
+    "idle_after_workload_10s": {
+      "kiri": {
+        "VmRSS_kb": 13.547,
+        "smaps_Pss_kb": 13.543,
+        "RssAnon_kb": 2.172,
+        "RssFile_kb": 11.375
+      },
+      "kiri-init": {
+        "VmRSS_kb": 2.52,
+        "smaps_Pss_kb": 2.516,
+        "RssAnon_kb": 0.141,
+        "RssFile_kb": 2.379
+      },
+      "total": {
+        "VmRSS_kb": 16.066,
+        "smaps_Pss_kb": 16.059
+      }
+    },
+    "idle_after_workload_70s": {
+      "kiri": {
+        "VmRSS_kb": 13.508,
+        "smaps_Pss_kb": 13.504,
+        "RssAnon_kb": 2.133,
+        "RssFile_kb": 11.375
+      },
+      "kiri-init": {
+        "VmRSS_kb": 2.523,
+        "smaps_Pss_kb": 2.52,
+        "RssAnon_kb": 0.145,
+        "RssFile_kb": 2.379
+      },
+      "total": {
+        "VmRSS_kb": 16.031,
+        "smaps_Pss_kb": 16.023
+      }
+    },
+    "idle_after_sleep": {
+      "kiri": {
+        "VmRSS_kb": 12.738,
+        "smaps_Pss_kb": 12.734
+      }
+    }
+  },
+  "memory_note": "1 MiB = 1024 KiB. idle_after_workload_70s straddled the 60-second idle transition; use idle_after_sleep for the stable post-sleep state.",
+  "functional": {
+    "echo": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "alpine:latest",
+        "echo",
+        "ok"
+      ],
+      "ms": 112.878972,
+      "exit_code": 0,
+      "stdout": "ok\n",
+      "stderr": ""
+    },
+    "nonzero_exit": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "alpine:latest",
+        "sh",
+        "-c",
+        "exit 7"
+      ],
+      "ms": 208.772629,
+      "exit_code": 7,
+      "stdout": "",
+      "stderr": ""
+    },
+    "bind_mount": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "-v",
+        "/tmp/kiri-bench/bind:/mnt:ro",
+        "alpine:latest",
+        "cat",
+        "/mnt/hello.txt"
+      ],
+      "ms": 63.086545,
+      "exit_code": 0,
+      "stdout": "bind-ok\n",
+      "stderr": ""
+    },
+    "detached_start": {
+      "command": [
+        "kiri",
+        "run",
+        "-d",
+        "--name",
+        "kiri-bench-check",
+        "alpine:latest",
+        "sleep",
+        "120"
+      ],
+      "ms": 74.044785,
+      "exit_code": 0,
+      "stdout": "803c8b88b18a2fd6878c2849142b1068d1d559403591359889c1da4c23616765\n",
+      "stderr": ""
+    },
+    "exec": {
+      "command": [
+        "kiri",
+        "exec",
+        "kiri-bench-check",
+        "sh",
+        "-c",
+        "cat /etc/alpine-release; uname -r; cat /proc/1/cgroup; grep -E 'CapEff|NoNewPrivs|Seccomp' /proc/self/status"
+      ],
+      "ms": 21.367108,
+      "exit_code": 0,
+      "stdout": "3.25.1\n6.12.115+\n0::/\nCapEff:\t00000000a80425fb\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\n",
+      "stderr": ""
+    },
+    "dns": {
+      "command": [
+        "kiri",
+        "exec",
+        "kiri-bench-check",
+        "nslookup",
+        "example.com"
+      ],
+      "ms": 5024.609395,
+      "exit_code": 1,
+      "stdout": ";; connection timed out; no servers could be reached\n\n",
+      "stderr": ""
+    },
+    "network_http": {
+      "command": [
+        "kiri",
+        "exec",
+        "kiri-bench-check",
+        "wget",
+        "-q",
+        "-T",
+        "10",
+        "-O",
+        "/dev/null",
+        "http://example.com"
+      ],
+      "ms": 5027.518835,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "wget: bad address 'example.com'\n"
+    },
+    "memory_limit": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "--memory",
+        "64m",
+        "alpine:latest",
+        "cat",
+        "/sys/fs/cgroup/memory.max"
+      ],
+      "ms": 30.597563,
+      "exit_code": 0,
+      "stdout": "67108864\n",
+      "stderr": ""
+    },
+    "stop": {
+      "command": [
+        "kiri",
+        "stop",
+        "-t",
+        "1",
+        "kiri-bench-check"
+      ],
+      "ms": 1021.963162,
+      "exit_code": 0,
+      "stdout": "kiri-bench-check\n",
+      "stderr": ""
+    },
+    "remove": {
+      "command": [
+        "kiri",
+        "rm",
+        "-f",
+        "kiri-bench-check"
+      ],
+      "ms": 15.847336,
+      "exit_code": 0,
+      "stdout": "kiri-bench-check\n",
+      "stderr": ""
+    },
+    "published_port_start": {
+      "command": [
+        "kiri",
+        "run",
+        "-d",
+        "--name",
+        "kiri-bench-port",
+        "-p",
+        "127.0.0.1:18781:8080",
+        "alpine:latest",
+        "sh",
+        "-c",
+        "echo port-ok > /tmp/index.html; exec httpd -f -p 8080 -h /tmp"
+      ],
+      "ms": 25.989462,
+      "exit_code": 0,
+      "stdout": "b96c638da6cd9c24d80fbd26dea7b588226d43774d755cb8fffb4f5ddfa7bac3\n",
+      "stderr": ""
+    },
+    "published_port": {
+      "ok": false,
+      "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+    },
+    "published_port_remove": {
+      "command": [
+        "kiri",
+        "rm",
+        "-f",
+        "kiri-bench-port"
+      ],
+      "ms": 17.550105,
+      "exit_code": 0,
+      "stdout": "kiri-bench-port\n",
+      "stderr": ""
+    },
+    "remaining_containers": []
+  },
+  "diagnostics": {
+    "echo": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "alpine:latest",
+        "echo",
+        "ok"
+      ],
+      "exit_code": 0,
+      "stdout": "ok\n",
+      "stderr": "",
+      "ms": 99.649185
+    },
+    "network_details": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "alpine:latest",
+        "sh",
+        "-c",
+        "cat /etc/resolv.conf; ip addr; ip route; wget -q -T 3 -O /dev/null http://1.1.1.1; echo direct_ip_exit=$?"
+      ],
+      "exit_code": 0,
+      "stdout": "nameserver 198.18.0.53\n1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host \n       valid_lft forever preferred_lft forever\n2: eth0@if108: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP qlen 1000\n    link/ether 02:42:ac:12:00:02 brd ff:ff:ff:ff:ff:ff\n    inet 172.18.0.2/16 scope global eth0\n       valid_lft forever preferred_lft forever\ndefault via 172.18.0.1 dev eth0 \n172.18.0.0/16 dev eth0 scope link  src 172.18.0.2 \ndirect_ip_exit=1\n",
+      "stderr": "wget: download timed out\n",
+      "ms": 3079.109662
+    },
+    "host_dns": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "--network",
+        "host",
+        "alpine:latest",
+        "nslookup",
+        "example.com"
+      ],
+      "exit_code": 0,
+      "stdout": "Server:\t\t198.18.0.53\nAddress:\t198.18.0.53:53\n\nNon-authoritative answer:\n\nNon-authoritative answer:\nName:\texample.com\nAddress: 198.18.128.22\n\n",
+      "stderr": "",
+      "ms": 28.316102
+    },
+    "custom_dns": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "--dns",
+        "1.1.1.1",
+        "alpine:latest",
+        "nslookup",
+        "example.com"
+      ],
+      "exit_code": 1,
+      "stdout": ";; connection timed out; no servers could be reached\n\n",
+      "stderr": "",
+      "ms": 5035.831355
+    },
+    "port2_start": {
+      "command": [
+        "kiri",
+        "run",
+        "-d",
+        "--name",
+        "kiri-bench-port3",
+        "-p",
+        "127.0.0.1:18781:8080",
+        "-v",
+        "/tmp/kiri-bench/bind:/mnt:ro",
+        "alpine:latest",
+        "sh",
+        "-c",
+        "while true; do nc -l -p 8080 < /mnt/response.txt > /dev/null; done"
+      ],
+      "exit_code": 0,
+      "stdout": "89179a63af4380d75d9ced8d77faf751af9d5974c7cd7cc834aa59aab5ec0b8c\n",
+      "stderr": "",
+      "ms": 77.445263
+    },
+    "port2": {
+      "ok": true,
+      "body": "port-ok\n"
+    },
+    "port2_logs": {
+      "command": [
+        "kiri",
+        "logs",
+        "kiri-bench-port3"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ms": 17.393431
+    },
+    "port2_remove": {
+      "command": [
+        "kiri",
+        "rm",
+        "-f",
+        "kiri-bench-port3"
+      ],
+      "exit_code": 0,
+      "stdout": "kiri-bench-port3\n",
+      "stderr": "",
+      "ms": 17.854357
+    },
+    "wake_after_sleep": {
+      "command": [
+        "kiri",
+        "run",
+        "--rm",
+        "alpine:latest",
+        "echo",
+        "ok"
+      ],
+      "exit_code": 0,
+      "stdout": "ok\n",
+      "stderr": "",
+      "ms": 86.560593
+    },
+    "remaining_processes": []
+  },
+  "upstream_macos": {
+    "source": "src/kiri/bench/results.json",
+    "updated": "2026-10-24",
+    "machine": "Apple Silicon Mac, macOS 27.0.1",
+    "lifecycle": [
+      {
+        "engine": "Kiri",
+        "path": "Docker Engine API (kiri daemon)",
+        "network": "bridge",
+        "p50_ms": 2.55,
+        "p99_ms": 4.72,
+        "status": "measured"
+      },
+      {
+        "engine": "Kiri",
+        "path": "docker CLI (context kiri)",
+        "network": "bridge",
+        "p50_ms": 14.15,
+        "p99_ms": 17.37,
+        "status": "measured"
+      },
+      {
+        "engine": "Docker Desktop",
+        "path": "Docker Engine API",
+        "network": "bridge",
+        "p50_ms": 213.4,
+        "p99_ms": 774.1,
+        "status": "measured"
+      },
+      {
+        "engine": "Docker Desktop",
+        "path": "docker CLI",
+        "network": "bridge",
+        "p50_ms": 243.3,
+        "p99_ms": 350.8,
+        "status": "measured"
+      },
+      {
+        "engine": "OrbStack",
+        "path": "Docker Engine API",
+        "network": "bridge",
+        "p50_ms": 379.9,
+        "p99_ms": 828.9,
+        "status": "measured"
+      },
+      {
+        "engine": "OrbStack",
+        "path": "docker CLI",
+        "network": "bridge",
+        "p50_ms": 442.2,
+        "p99_ms": 2383.2,
+        "status": "measured"
+      },
+      {
+        "engine": "Kiri",
+        "path": "Docker Engine API (kiri daemon)",
+        "network": "none",
+        "p50_ms": 2.68,
+        "p99_ms": 5.79,
+        "status": "measured"
+      },
+      {
+        "engine": "Kiri",
+        "path": "docker CLI (context kiri)",
+        "network": "none",
+        "p50_ms": 13.97,
+        "p99_ms": 15.84,
+        "status": "measured"
+      },
+      {
+        "engine": "Docker Desktop",
+        "path": "Docker Engine API",
+        "network": "none",
+        "p50_ms": 109.6,
+        "p99_ms": 127.4,
+        "status": "measured"
+      },
+      {
+        "engine": "Docker Desktop",
+        "path": "docker CLI",
+        "network": "none",
+        "p50_ms": 111.4,
+        "p99_ms": 125.4,
+        "status": "measured"
+      },
+      {
+        "engine": "OrbStack",
+        "path": "Docker Engine API",
+        "network": "none",
+        "p50_ms": 309.5,
+        "p99_ms": 731.8,
+        "status": "measured"
+      },
+      {
+        "engine": "OrbStack",
+        "path": "docker CLI",
+        "network": "none",
+        "p50_ms": 316.5,
+        "p99_ms": 626.7,
+        "status": "measured"
+      }
+    ],
+    "api_ratio_docker_desktop_to_kiri": 83.69,
+    "cli_ratio_docker_desktop_to_kiri": 17.19
+  },
+  "upstream_linux": {
+    "source": "src/kiri/bench/ubuntu-2026-10-26.md",
+    "environment": "Ubuntu 24.04 under WSL 2",
+    "kiri_cli_ms": 188,
+    "docker_engine_cli_ms": 697
+  },
+  "local_comparison": "Docker Desktop was not available; no local Docker comparison was performed. Only the Docker CLI 29.10.2 was used to drive Kiri.",
+  "cleanup": {
+    "remaining_processes_after_benchmark": [],
+    "remaining_processes_after_diagnostics": []
+  },
+  "interruption": "The controlling benchmark process was terminated by the tool runner during the final idle wait. The original daemon remained running. resume.py sampled that same daemon after more than 70 seconds idle, completed functional checks, and stopped it."
+}

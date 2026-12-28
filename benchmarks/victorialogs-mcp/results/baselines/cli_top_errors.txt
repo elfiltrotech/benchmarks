@@ -1,0 +1,5 @@
+   2112 payments	database connection pool exhausted: timeout acquiring connection after <N>ms order_id=<N>
+   2112 gateway	POST /api/checkout upstream checkout returned <N> for order_id=<N>
+   2112 checkout	checkout failed: payments returned <N> for order_id=<N>
+     52 auth	session token expired for user=<N>
+     51 inventory	inventory reservation conflict for sku=<N>

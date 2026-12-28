@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posteriori SQL. Con Open Telemetry revisamos las métricas y usamos Retreat para buscar errores en los registros. El módulo de Word Assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.", "load_s": 1.007305790000828, "transcribe_s": 1.8899044499994488}

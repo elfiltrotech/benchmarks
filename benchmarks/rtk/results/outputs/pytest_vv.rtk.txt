@@ -1,0 +1,16 @@
+Pytest: 12 passed, 2 failed in 0.04s
+
+Failures:
+1. [FAIL] test_discounted_checkout
+     tests/test_checkout.py:17: in test_discounted_checkout
+     E   AssertionError: assert {'customer': ...s': 9750, ...} == {'customer': ...s': 7500, ...}
+     E     Omitting 4 identical items, use -vv to show
+     … +3 more E lines
+     E     Full diff: (-: missing in left side, +: extra in left side)...
+     E     ...Full output truncated, use '-vv' to show
+
+2. [FAIL] test_renewal_requires_customer
+     tests/test_checkout.py:27: in test_renewal_requires_customer
+     billing/invoices.py:8: in calculate_invoice
+     E   KeyError: 'customer'
+[full output: rtk recall fac3c32fa7827bb3]

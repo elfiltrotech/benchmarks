@@ -1,0 +1,32 @@
+[
+  {
+    "command": "export PATH=\"$PWD/tools/bin:$HOME/.blood/bin:$HOME/.cargo/bin:$PATH\"",
+    "output": "",
+    "status": "0:0"
+  },
+  {
+    "command": "blood --version; rustc --version; cargo --version",
+    "output": "blood 0.0.25 (store vintage #e480e909)\nrustc 1.101.0 (4fe83d837 2026-12-22)\ncargo 1.101.0 (6b5fa4792 2026-12-16)\n",
+    "status": "1:0"
+  },
+  {
+    "command": "python3 show_results.py compile",
+    "output": "\u001b[38;2;147;153;178mresults/compile.json — 10 módulos, 2500 funciones, 5 mediciones\u001b[0m\n\u001b[38;2;147;153;178mLíneas de código: Blood 50088, Rust 50077\u001b[0m\n\n\u001b[1mCompilación inicial --release (en frío)\u001b[0m\n\u001b[38;2;147;153;178m  comando                                                    mediana        media          mín          máx\u001b[0m\n  blood build --release -o compiler-cache/blood-app    \u001b[38;2;249;226;175m   2820.12 ms\u001b[0m\u001b[38;2;137;220;235m   2862.32 ms\u001b[0m\u001b[38;2;137;220;235m   2717.14 ms\u001b[0m\u001b[38;2;137;220;235m   3178.61 ms\u001b[0m\n\u001b[38;2;166;227;161m  cargo build --release --offline                      \u001b[0m\u001b[38;2;166;227;161m   2150.16 ms\u001b[0m\u001b[38;2;166;227;161m   2153.08 ms\u001b[0m\u001b[38;2;166;227;161m   2117.25 ms\u001b[0m\u001b[38;2;166;227;161m   2201.59 ms\u001b[0m\n  CARGO_INCREMENTAL=1 cargo build --release --offline  \u001b[38;2;249;226;175m   2296.80 ms\u001b[0m\u001b[38;2;137;220;235m   2318.73 ms\u001b[0m\u001b[38;2;137;220;235m   2278.39 ms\u001b[0m\u001b[38;2;137;220;235m   2409.61 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> Rust es 1.31x más rápido que Blood\u001b[0m\n\n\u001b[1mCheck tras editar 1 línea\u001b[0m\n\u001b[38;2;147;153;178m  comando                                                    mediana        media          mín          máx\u001b[0m\n\u001b[38;2;166;227;161m  blood check                                          \u001b[0m\u001b[38;2;166;227;161m     52.43 ms\u001b[0m\u001b[38;2;166;227;161m     52.87 ms\u001b[0m\u001b[38;2;166;227;161m     50.94 ms\u001b[0m\u001b[38;2;166;227;161m     57.05 ms\u001b[0m\n  cargo check --offline                                \u001b[38;2;249;226;175m    327.82 ms\u001b[0m\u001b[38;2;137;220;235m    363.79 ms\u001b[0m\u001b[38;2;137;220;235m    309.52 ms\u001b[0m\u001b[38;2;137;220;235m    480.41 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> Blood es 6.25x más rápido que Rust\u001b[0m\n\n\u001b[1mRecompilación --release tras editar 1 línea\u001b[0m\n\u001b[38;2;147;153;178m  comando                                                    mediana        media          mín          máx\u001b[0m\n  blood build --release -o compiler-cache/blood-app    \u001b[38;2;249;226;175m   1002.74 ms\u001b[0m\u001b[38;2;137;220;235m   1013.97 ms\u001b[0m\u001b[38;2;137;220;235m    981.84 ms\u001b[0m\u001b[38;2;137;220;235m   1062.07 ms\u001b[0m\n  cargo build --release --offline                      \u001b[38;2;249;226;175m   2137.15 ms\u001b[0m\u001b[38;2;137;220;235m   2141.03 ms\u001b[0m\u001b[38;2;137;220;235m   2095.86 ms\u001b[0m\u001b[38;2;137;220;235m   2186.22 ms\u001b[0m\n\u001b[38;2;166;227;161m  CARGO_INCREMENTAL=1 cargo build --release --offline  \u001b[0m\u001b[38;2;166;227;161m    861.01 ms\u001b[0m\u001b[38;2;166;227;161m    854.80 ms\u001b[0m\u001b[38;2;166;227;161m    838.67 ms\u001b[0m\u001b[38;2;166;227;161m    862.97 ms\u001b[0m\n  \u001b[38;2;166;227;161m-> Rust es 1.16x más rápido que Blood\u001b[0m\n\n\u001b[38;2;147;153;178mVerificación registrada durante el benchmark: \u001b[0m\u001b[38;2;166;227;161m10/10 OK\u001b[0m\n",
+    "status": "2:0"
+  },
+  {
+    "command": "for b in blood-app rust/release/app rust_incremental/release/app; do\n  compiler-cache/$b 42 > /tmp/blood-check/${b%%/*}.out\ndone",
+    "output": "",
+    "status": "3:0"
+  },
+  {
+    "command": "(cd /tmp/blood-check && for f in blood-app.out rust.out rust_incremental.out; do\n  printf '%-21s %s  ' \"$f\" \"$(cat $f)\"; sha256sum < \"$f\" | cut -d ' ' -f 1\ndone)",
+    "output": "blood-app.out         12735171913841624452  0acdc30f488325ae858af937782b953a607ebc572857e88b05b9fc0d8fbb0d50\nrust.out              12735171913841624452  0acdc30f488325ae858af937782b953a607ebc572857e88b05b9fc0d8fbb0d50\nrust_incremental.out  12735171913841624452  0acdc30f488325ae858af937782b953a607ebc572857e88b05b9fc0d8fbb0d50\n",
+    "status": "4:0"
+  },
+  {
+    "command": "(cd /tmp/blood-check && cmp blood-app.out rust.out && \\\n  cmp blood-app.out rust_incremental.out && echo 'parity OK')",
+    "output": "parity OK\n",
+    "status": "5:0"
+  }
+]

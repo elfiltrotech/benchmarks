@@ -1,0 +1,280 @@
+{
+  "site": {
+    "name": "Filtro Digital",
+    "handle": "@elfiltrotech",
+    "x": "https://x.com/elfiltrotech",
+    "repo": "https://github.com/elfiltrotech/benchmarks",
+    "pages": "https://elfiltrotech.github.io/benchmarks/",
+    "environment": "Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB RAM, solo CPU"
+  },
+  "categories": [
+    "Todas",
+    "IA y Agentes",
+    "Compresión de Contexto",
+    "Sandboxes y Contenedores",
+    "Rendimiento y Sistemas",
+    "Audio / 3D"
+  ],
+  "benchmarks": [
+    {
+      "slug": "blood-vs-rust",
+      "title": "Blood vs Rust",
+      "tool": "Blood 0.0.25 / bgrep 0.1.9",
+      "version": "Blood 0.0.25 · Rust 1.101.0 · ripgrep 16.0.0",
+      "license": "Ver repositorios de Blood y ripgrep",
+      "category": "Rendimiento y Sistemas",
+      "metric": "51,71 ms vs 115,09 ms",
+      "metricLabel": "búsqueda en 500 MB, hilos predeterminados",
+      "takeaway": "bgrep ganó en un archivo grande con varios hilos. ripgrep 16 ganó con un hilo y al buscar en directorios. Todas las búsquedas devolvieron las mismas coincidencias.",
+      "limitation": "Cargas sintéticas. En un solo archivo, ripgrep usa un hilo.",
+      "chart": "assets/blood-vs-rust/blood-vs-rust-chart.png",
+      "terminal": "assets/blood-vs-rust/blood-vs-rust-terminal.png",
+      "extraImages": [
+        {"src": "assets/blood-vs-rust/blood-vs-rust-terminal-compile.png", "alt": "Consola de compilación Blood vs Rust"}
+      ],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/blood-vs-rust",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/blood-vs-rust/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/blood-vs-rust/scripts",
+      "metrics": [
+        ["startup bgrep / rg16", "1,22 ms / 2,01 ms"],
+        ["500 MB, 1 hilo, bgrep / rg16", "135,50 ms / 116,69 ms"],
+        ["500 MB, hilos predeterminados", "51,71 ms / 115,09 ms"],
+        ["Directorio 500 MB, hilos predeterminados", "84,76 ms / 24,94 ms"],
+        ["check en frío, Blood / Rust", "623,79 ms / 1.055,76 ms"],
+        ["release en frío, Blood / Rust", "2.820,12 ms / 2.150,16 ms"],
+        ["release tras editar, Blood / Rust incremental", "1.002,74 ms / 861,01 ms"]
+      ],
+      "limitations": [
+        "Logs y proyecto sintéticos, sin dependencias externas.",
+        "Blood parte de caché vacía; Rust incluye la biblioteca estándar precompilada.",
+        "Máquina virtual compartida."
+      ]
+    },
+    {
+      "slug": "tinyasr-es",
+      "title": "TinyASR vs Whisper",
+      "tool": "TinyASR 0.1.0",
+      "version": "commit 39021c5372df3d311c9968583c60331e03ab097b",
+      "license": "GPL-3.0-or-later",
+      "category": "Audio / 3D",
+      "metric": "WER 6,59 %",
+      "metricLabel": "5 audios · RTF 0,0253 · 76,9 MiB",
+      "takeaway": "En esta muestra, TinyASR fue el más pequeño, el más rápido y el de menor WER global. Falló en términos técnicos en inglés, sobre todo con ruido.",
+      "limitation": "77,136 s de audio, una sola grabación humana. No se probó Whisper Large.",
+      "chart": "assets/tinyasr-es/tinyasr-es-chart.png",
+      "terminal": "assets/tinyasr-es/tinyasr-es-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/tinyasr-es",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/tinyasr-es/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/tinyasr-es/scripts",
+      "metrics": [
+        ["TinyASR descarga / disco / RAM pico", "34,14 MB / 39,13 MB / 76,9 MiB"],
+        ["TinyASR tiempo total / RTF", "1,95 s / 0,0253"],
+        ["TinyASR WER total / CER", "6,59 % / 2,30 %"],
+        ["Whisper tiny WER / RTF", "22,71 % / 0,0557"],
+        ["Whisper base WER / RTF", "13,92 % / 0,0755"],
+        ["Whisper small WER / RTF", "10,62 % / 0,1773"],
+        ["Voz humana TinyASR / Whisper small", "0,00 % / 0,00 %"]
+      ],
+      "limitations": [
+        "Muestra pequeña y mayoritariamente sintética.",
+        "No se midió Whisper Large v3.",
+        "La RAM pico mide el proceso completo."
+      ]
+    },
+    {
+      "slug": "victorialogs-mcp",
+      "title": "VictoriaLogs MCP",
+      "tool": "mcp-victorialogs v1.12.0",
+      "version": "VictoriaLogs v1.57.0 · skills e8b8e13",
+      "license": "Ver repositorios de VictoriaMetrics",
+      "category": "IA y Agentes",
+      "metric": "−99,23 %",
+      "metricLabel": "1.318.153 → 10.191 tokens",
+      "takeaway": "En un incidente simulado de 10 minutos, 11 consultas dirigidas diagnosticaron payments v2.4.1 en 1.295 tokens de respuesta. Con MCP y la skill, el total fue 10.191 tokens. En modo de 5 herramientas: 7.575 tokens (−99,43 %).",
+      "limitation": "Dataset sintético de 75.000 líneas. No se ejecutó un modelo de lenguaje.",
+      "chart": "assets/victorialogs-mcp/victorialogs-mcp-chart.png",
+      "terminal": "assets/victorialogs-mcp/victorialogs-mcp-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/victorialogs-mcp",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/victorialogs-mcp/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/victorialogs-mcp/scripts",
+      "metrics": [
+        ["Ventana del incidente", "1.318.153 tokens"],
+        ["MCP + skill, total de contexto", "10.191 tokens (−99,23 %)"],
+        ["MCP 5 herramientas + skill", "7.575 tokens (−99,43 %)"],
+        ["Solo respuestas de las 11 consultas", "1.295 tokens"],
+        ["Causa hallada", "payments v2.4.1 · pool 50 → 5"],
+        ["Errores de pool en payments", "2.112"],
+        ["Dataset", "75.000 líneas · semilla 20261228"],
+        ["SHA-256 del dataset", "33c37f1a0b356ee5a1c6566579d8972187cfcb564ca552ac8fd535b17ff22aa9"]
+      ],
+      "limitations": [
+        "Incidente simulado, con causa raíz plantada.",
+        "Consultas programadas; no hubo agentes autónomos.",
+        "La consulta MCP por defecto devolvió 148.590 tokens."
+      ]
+    },
+    {
+      "slug": "rtk",
+      "title": "rtk",
+      "tool": "rtk 1.4.0",
+      "version": "commit 53db0fe8254ac6589b4c7f8ff8e4d00b880a3a56",
+      "license": "CLI Apache-2.0 · motor BUSL-1.1",
+      "category": "Compresión de Contexto",
+      "metric": "−67,41 %",
+      "metricLabel": "3.050 → 994 tokens",
+      "takeaway": "En cuatro comandos, rtk redujo la salida un 67,41 %. Conservó el archivo y la línea del fallo de pytest, y recortó parte de la aserción y de la traza.",
+      "limitation": "Un repositorio local preparado para la prueba. No se midió una sesión completa de agente.",
+      "chart": "assets/rtk/rtk-chart.png",
+      "terminal": "assets/rtk/rtk-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/rtk",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/rtk/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/rtk/scripts",
+      "metrics": [
+        ["git status", "191 → 82 tokens (−57,07 %)"],
+        ["git log -20", "1.459 → 536 tokens (−63,26 %)"],
+        ["ls -la", "557 → 177 tokens (−68,22 %)"],
+        ["pytest", "843 → 199 tokens (−76,39 %)"],
+        ["Total o200k_base", "3.050 → 994 (−67,41 %)"],
+        ["Total cl100k_base", "3.068 → 1.006 (−67,21 %)"],
+        ["Opciones nativas compactas", "738 tokens"]
+      ],
+      "limitations": [
+        "git status quedó por debajo del 60 %.",
+        "rtk recall recupera detalles omitidos con otra llamada.",
+        "rtk gain no coincidió con la comparación directa."
+      ]
+    },
+    {
+      "slug": "context-mode",
+      "title": "context-mode",
+      "tool": "context-mode 2.2.25",
+      "version": "commit 15ae6ff672e394b8cb57f59658c38f2b6f243193",
+      "license": "Elastic-2.0",
+      "category": "Compresión de Contexto",
+      "metric": "2/2 errores",
+      "metricLabel": "búsqueda dirigida · 493 tokens",
+      "takeaway": "La búsqueda dirigida recuperó los dos errores y redujo un 98,60 % de tokens con el esquema MCP. La búsqueda genérica de «error» recuperó 0 de 2.",
+      "limitation": "Un log sintético de 5.000 líneas. Menos tokens no garantiza encontrar todos los errores.",
+      "chart": "assets/context-mode/context-mode-chart.png",
+      "terminal": "assets/context-mode/context-mode-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/context-mode",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/context-mode/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/context-mode/scripts",
+      "metrics": [
+        ["Log completo", "161.243 tokens"],
+        ["ctx_search [\"error\"]", "1.418 tokens · 0/2 errores"],
+        ["ctx_search [\"error\", \"FAIL\"]", "1.600 tokens · 1/2 errores"],
+        ["ctx_search [\"TS2322\", \"FAIL\"]", "493 tokens · 2/2 errores"],
+        ["Misma búsqueda + esquema MCP", "2.251 tokens · −98,60 %"],
+        ["ripgrep dirigido", "370 tokens · 2/2 errores"],
+        ["Indexado, mediana", "53,81 ms"]
+      ],
+      "limitations": [
+        "Consultas elegidas de antemano, sin modelo de lenguaje.",
+        "ctx_execute corre en el host como el usuario.",
+        "En un archivo de 139 tokens, el esquema MCP aumentó el costo."
+      ]
+    },
+    {
+      "slug": "monty",
+      "title": "Monty",
+      "tool": "pydantic-monty 1.7.0",
+      "version": "commit 46a2daa8a6273216bd3969d23576bfcfa998b460",
+      "license": "MIT",
+      "category": "Sandboxes y Contenedores",
+      "metric": "0,584 ms",
+      "metricLabel": "sesión nueva · Fibonacci vs 11,981 ms de Python",
+      "takeaway": "Monty fue más rápido que un subproceso nuevo de CPython cuando reutilizó el worker. Usó más memoria. Docker no estaba disponible en esta máquina.",
+      "limitation": "Scripts de 9 a 14 líneas. Sin medición local de contenedores.",
+      "chart": "assets/monty/monty-chart.png",
+      "terminal": "assets/monty/monty-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/monty",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/monty/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/monty/scripts",
+      "metrics": [
+        ["Sesión nueva, Fibonacci / JSON / texto", "0,584 / 0,527 / 0,453 ms"],
+        ["Python 3.13.5, mismos scripts", "11,981 / 19,432 / 11,335 ms"],
+        ["Monty CLI, proceso nuevo", "2,240 / 2,547 / 2,207 ms"],
+        ["Proceso Python nuevo + import Monty", "78,469 / 79,262 / 79,720 ms"],
+        ["RAM CLI Fibonacci, Monty / Python", "10,97 MiB / 8,25 MiB"],
+        ["Binario monty", "36.355.056 bytes"]
+      ],
+      "limitations": [
+        "CPython no aísla; Monty ejecuta un subconjunto de Python.",
+        "Sin límites configurados, un bucle infinito no se detiene solo.",
+        "numpy, requests y pydantic no estaban disponibles."
+      ]
+    },
+    {
+      "slug": "sculta",
+      "title": "Sculta vs Blender",
+      "tool": "Sculta 0.5.1",
+      "version": "commit 6b63c235f32a2a57ebeb0b914f04cd6b4e669208",
+      "license": "GPL-3.0-or-later",
+      "category": "Audio / 3D",
+      "metric": "108,91×",
+      "metricLabel": "6,200 ms vs 675,239 ms",
+      "takeaway": "Sculta exportó una placa con cinco agujeros a GLB en 6,200 ms. Blender 5.3.0 tardó 675,239 ms. El CLI ocupa 7,346 MB.",
+      "limitation": "Una pieza sencilla. Sculta no sustituye el render, el esculpido ni la animación.",
+      "chart": "assets/sculta/sculta-chart.png",
+      "terminal": "assets/sculta/sculta-terminal.png",
+      "extraImages": [
+        {"src": "assets/sculta/flange-preview.png", "alt": "Vista previa de la placa generada por Sculta"}
+      ],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/sculta",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/sculta/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/sculta/scripts",
+      "metrics": [
+        ["Sculta → GLB", "6,200 ms · 5,26 MiB"],
+        ["Blender MANIFOLD → GLB", "675,239 ms · 302,32 MiB"],
+        ["Blender EXACT → GLB", "761,444 ms"],
+        ["Relación MANIFOLD / Sculta", "108,91× tiempo · 57,5× RAM"],
+        ["CLI / MCP", "7,346 MB / 7,105 MB"],
+        ["Malla Sculta", "328 vértices únicos · 672 triángulos"],
+        ["MCP persistente / Blender persistente", "1,406 ms / 68,600 ms"]
+      ],
+      "limitations": [
+        "El tamaño medido supera el anuncio de 1,2–5 MB.",
+        "La brida de 73 agujeros no se midió en Blender.",
+        "No se midió renderizado final."
+      ]
+    },
+    {
+      "slug": "kiri",
+      "title": "Kiri",
+      "tool": "Kiri 0.3.4",
+      "version": "commit f0b14c35c073338eaefcde98697ff5bb312d182f",
+      "license": "Apache-2.0",
+      "category": "Sandboxes y Contenedores",
+      "metric": "5,604 ms",
+      "metricLabel": "API en caliente, sin red",
+      "takeaway": "Kiri funciona en Linux x86_64 sin KVM. En este entorno no se reprodujeron los 2,5 ms del titular. Con red bridge, el ciclo por API midió 60,600 ms.",
+      "limitation": "No se comparó localmente con Docker. La red bridge no tuvo salida a Internet aquí.",
+      "chart": "assets/kiri/kiri-chart.png",
+      "terminal": "assets/kiri/kiri-terminal.png",
+      "extraImages": [],
+      "github": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/kiri",
+      "readme": "https://github.com/elfiltrotech/benchmarks/blob/main/benchmarks/kiri/README.md",
+      "scripts": "https://github.com/elfiltrotech/benchmarks/tree/main/benchmarks/kiri/scripts",
+      "metrics": [
+        ["API caliente, sin red", "5,604 ms (n=30)"],
+        ["API caliente, bridge", "60,600 ms (n=30)"],
+        ["CLI caliente, sin red / bridge", "25,541 ms / 66,822 ms"],
+        ["Frío: daemon + primer contenedor API", "88,343 ms"],
+        ["Daemon antes del primer contenedor", "9,582 MiB RSS"],
+        ["Daemon + agente, 10 s después", "16,066 MiB RSS"],
+        ["Daemon tras detenerse el agente", "12,738 MiB RSS"]
+      ],
+      "limitations": [
+        "Requiere root en Linux.",
+        "Los contenedores comparten el kernel del host.",
+        "Sin comparación local con Docker Engine o Docker Desktop."
+      ]
+    }
+  ]
+}

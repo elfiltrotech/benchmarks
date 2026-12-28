@@ -1,0 +1,1616 @@
+{
+  "started_at": "2026-12-28T12:13:58.515676-05:00",
+  "loadavg_before": [
+    1.17626953125,
+    0.43994140625,
+    0.29541015625
+  ],
+  "definitions": {
+    "cold": "Daemon stopped and restarted for each run; image already present; OS page cache not dropped (shared machine).",
+    "warm": "Repeated containers on the same already-running daemon after 5 warm-up runs.",
+    "api_lifecycle": "Persistent Unix-socket HTTP connection: POST create + POST start + POST wait + DELETE. No CLI.",
+    "cli": "New kiri process per run, which invokes Docker CLI: kiri run --rm alpine ...; includes process startup and output."
+  },
+  "cold": [
+    {
+      "kind": "api",
+      "run": 1,
+      "daemon_ready_ms": 13.091629,
+      "first_container": {
+        "create_ms": 32.112505,
+        "start_ms": 41.204709,
+        "wait_ms": 1.310339,
+        "delete_ms": 0.623539,
+        "total_ms": 75.251092,
+        "exit_code": 0
+      },
+      "total_ms": 88.342721
+    },
+    {
+      "kind": "api",
+      "run": 2,
+      "daemon_ready_ms": 7.453307,
+      "first_container": {
+        "create_ms": 18.611581,
+        "start_ms": 45.319727,
+        "wait_ms": 0.727111,
+        "delete_ms": 0.618249,
+        "total_ms": 65.276668,
+        "exit_code": 0
+      },
+      "total_ms": 72.729975
+    },
+    {
+      "kind": "api",
+      "run": 3,
+      "daemon_ready_ms": 6.621814,
+      "first_container": {
+        "create_ms": 52.086663,
+        "start_ms": 51.634518,
+        "wait_ms": 1.077144,
+        "delete_ms": 0.627212,
+        "total_ms": 105.425537,
+        "exit_code": 0
+      },
+      "total_ms": 112.047351
+    },
+    {
+      "kind": "api",
+      "run": 4,
+      "daemon_ready_ms": 7.252781,
+      "first_container": {
+        "create_ms": 44.245372,
+        "start_ms": 39.131211,
+        "wait_ms": 1.041462,
+        "delete_ms": 0.575323,
+        "total_ms": 84.993368,
+        "exit_code": 0
+      },
+      "total_ms": 92.246149
+    },
+    {
+      "kind": "api",
+      "run": 5,
+      "daemon_ready_ms": 7.880419,
+      "first_container": {
+        "create_ms": 30.508062,
+        "start_ms": 43.974296,
+        "wait_ms": 0.942821,
+        "delete_ms": 0.636612,
+        "total_ms": 76.061791,
+        "exit_code": 0
+      },
+      "total_ms": 83.94221
+    },
+    {
+      "kind": "cli",
+      "run": 1,
+      "daemon_ready_ms": 7.556945,
+      "first_container": {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 102.396822,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      "total_ms": 109.953767
+    },
+    {
+      "kind": "cli",
+      "run": 2,
+      "daemon_ready_ms": 12.229723,
+      "first_container": {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 94.561738,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      "total_ms": 106.791461
+    },
+    {
+      "kind": "cli",
+      "run": 3,
+      "daemon_ready_ms": 7.329781,
+      "first_container": {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 97.502071,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      "total_ms": 104.831852
+    },
+    {
+      "kind": "cli",
+      "run": 4,
+      "daemon_ready_ms": 7.377592,
+      "first_container": {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 83.533523,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      "total_ms": 90.911115
+    },
+    {
+      "kind": "cli",
+      "run": 5,
+      "daemon_ready_ms": 7.285089,
+      "first_container": {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 86.687731,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      "total_ms": 93.97282
+    }
+  ],
+  "memory": {
+    "idle_before_first_container": {
+      "samples": [
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 9812,
+            "VmRSS_kb": 9812,
+            "RssAnon_kb": 916,
+            "RssFile_kb": 8896,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "26",
+            "smaps_Rss_kb": 9812,
+            "smaps_Pss_kb": 9808,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 8892,
+            "smaps_Private_Dirty_kb": 916,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 9812,
+            "VmRSS_kb": 9812,
+            "RssAnon_kb": 916,
+            "RssFile_kb": 8896,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "26",
+            "smaps_Rss_kb": 9812,
+            "smaps_Pss_kb": 9808,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 8892,
+            "smaps_Private_Dirty_kb": 916,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 9812,
+            "VmRSS_kb": 9812,
+            "RssAnon_kb": 916,
+            "RssFile_kb": 8896,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "26",
+            "smaps_Rss_kb": 9812,
+            "smaps_Pss_kb": 9808,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 8892,
+            "smaps_Private_Dirty_kb": 916,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 9812,
+            "VmRSS_kb": 9812,
+            "RssAnon_kb": 916,
+            "RssFile_kb": 8896,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "26",
+            "smaps_Rss_kb": 9812,
+            "smaps_Pss_kb": 9808,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 8892,
+            "smaps_Private_Dirty_kb": 916,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 9812,
+            "VmRSS_kb": 9812,
+            "RssAnon_kb": 916,
+            "RssFile_kb": 8896,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "26",
+            "smaps_Rss_kb": 9812,
+            "smaps_Pss_kb": 9808,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 8892,
+            "smaps_Private_Dirty_kb": 916,
+            "smaps_Swap_kb": 0
+          }
+        ]
+      ],
+      "summary": {
+        "kiri": {
+          "VmRSS_kb": {
+            "n": 5,
+            "median": 9812,
+            "mean": 9812,
+            "min": 9812,
+            "max": 9812,
+            "stdev": 0.0
+          },
+          "smaps_Pss_kb": {
+            "n": 5,
+            "median": 9808,
+            "mean": 9808,
+            "min": 9808,
+            "max": 9808,
+            "stdev": 0.0
+          },
+          "RssAnon_kb": {
+            "n": 5,
+            "median": 916,
+            "mean": 916,
+            "min": 916,
+            "max": 916,
+            "stdev": 0.0
+          },
+          "RssFile_kb": {
+            "n": 5,
+            "median": 8896,
+            "mean": 8896,
+            "min": 8896,
+            "max": 8896,
+            "stdev": 0.0
+          }
+        },
+        "total": {
+          "VmRSS_kb": {
+            "n": 5,
+            "median": 9812,
+            "mean": 9812,
+            "min": 9812,
+            "max": 9812,
+            "stdev": 0.0
+          },
+          "smaps_Pss_kb": {
+            "n": 5,
+            "median": 9808,
+            "mean": 9808,
+            "min": 9808,
+            "max": 9808,
+            "stdev": 0.0
+          }
+        }
+      }
+    },
+    "idle_after_workload_10s": {
+      "samples": [
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 13872,
+            "VmRSS_kb": 13872,
+            "RssAnon_kb": 2224,
+            "RssFile_kb": 11648,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "34",
+            "smaps_Rss_kb": 13872,
+            "smaps_Pss_kb": 13868,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 11644,
+            "smaps_Private_Dirty_kb": 2224,
+            "smaps_Swap_kb": 0
+          },
+          {
+            "pid": 430383,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri-init",
+            "Name": "kiri-init",
+            "VmHWM_kb": 2580,
+            "VmRSS_kb": 2580,
+            "RssAnon_kb": 144,
+            "RssFile_kb": 2436,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "1",
+            "smaps_Rss_kb": 2580,
+            "smaps_Pss_kb": 2576,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 2432,
+            "smaps_Private_Dirty_kb": 144,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 13872,
+            "VmRSS_kb": 13872,
+            "RssAnon_kb": 2224,
+            "RssFile_kb": 11648,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "34",
+            "smaps_Rss_kb": 13872,
+            "smaps_Pss_kb": 13868,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 11644,
+            "smaps_Private_Dirty_kb": 2224,
+            "smaps_Swap_kb": 0
+          },
+          {
+            "pid": 430383,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri-init",
+            "Name": "kiri-init",
+            "VmHWM_kb": 2580,
+            "VmRSS_kb": 2580,
+            "RssAnon_kb": 144,
+            "RssFile_kb": 2436,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "1",
+            "smaps_Rss_kb": 2580,
+            "smaps_Pss_kb": 2576,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 2432,
+            "smaps_Private_Dirty_kb": 144,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 13872,
+            "VmRSS_kb": 13872,
+            "RssAnon_kb": 2224,
+            "RssFile_kb": 11648,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "34",
+            "smaps_Rss_kb": 13872,
+            "smaps_Pss_kb": 13868,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 11644,
+            "smaps_Private_Dirty_kb": 2224,
+            "smaps_Swap_kb": 0
+          },
+          {
+            "pid": 430383,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri-init",
+            "Name": "kiri-init",
+            "VmHWM_kb": 2580,
+            "VmRSS_kb": 2580,
+            "RssAnon_kb": 144,
+            "RssFile_kb": 2436,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "1",
+            "smaps_Rss_kb": 2580,
+            "smaps_Pss_kb": 2576,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 2432,
+            "smaps_Private_Dirty_kb": 144,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 13872,
+            "VmRSS_kb": 13872,
+            "RssAnon_kb": 2224,
+            "RssFile_kb": 11648,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "34",
+            "smaps_Rss_kb": 13872,
+            "smaps_Pss_kb": 13868,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 11644,
+            "smaps_Private_Dirty_kb": 2224,
+            "smaps_Swap_kb": 0
+          },
+          {
+            "pid": 430383,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri-init",
+            "Name": "kiri-init",
+            "VmHWM_kb": 2580,
+            "VmRSS_kb": 2580,
+            "RssAnon_kb": 144,
+            "RssFile_kb": 2436,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "1",
+            "smaps_Rss_kb": 2580,
+            "smaps_Pss_kb": 2576,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 2432,
+            "smaps_Private_Dirty_kb": 144,
+            "smaps_Swap_kb": 0
+          }
+        ],
+        [
+          {
+            "pid": 430129,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+            "Name": "kiri",
+            "VmHWM_kb": 13872,
+            "VmRSS_kb": 13872,
+            "RssAnon_kb": 2224,
+            "RssFile_kb": 11648,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "34",
+            "smaps_Rss_kb": 13872,
+            "smaps_Pss_kb": 13868,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 11644,
+            "smaps_Private_Dirty_kb": 2224,
+            "smaps_Swap_kb": 0
+          },
+          {
+            "pid": 430383,
+            "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri-init",
+            "Name": "kiri-init",
+            "VmHWM_kb": 2580,
+            "VmRSS_kb": 2580,
+            "RssAnon_kb": 144,
+            "RssFile_kb": 2436,
+            "RssShmem_kb": 0,
+            "VmSwap_kb": 0,
+            "Threads": "1",
+            "smaps_Rss_kb": 2580,
+            "smaps_Pss_kb": 2576,
+            "smaps_Shared_Clean_kb": 4,
+            "smaps_Shared_Dirty_kb": 0,
+            "smaps_Private_Clean_kb": 2432,
+            "smaps_Private_Dirty_kb": 144,
+            "smaps_Swap_kb": 0
+          }
+        ]
+      ],
+      "summary": {
+        "kiri": {
+          "VmRSS_kb": {
+            "n": 5,
+            "median": 13872,
+            "mean": 13872,
+            "min": 13872,
+            "max": 13872,
+            "stdev": 0.0
+          },
+          "smaps_Pss_kb": {
+            "n": 5,
+            "median": 13868,
+            "mean": 13868,
+            "min": 13868,
+            "max": 13868,
+            "stdev": 0.0
+          },
+          "RssAnon_kb": {
+            "n": 5,
+            "median": 2224,
+            "mean": 2224,
+            "min": 2224,
+            "max": 2224,
+            "stdev": 0.0
+          },
+          "RssFile_kb": {
+            "n": 5,
+            "median": 11648,
+            "mean": 11648,
+            "min": 11648,
+            "max": 11648,
+            "stdev": 0.0
+          }
+        },
+        "kiri-init": {
+          "VmRSS_kb": {
+            "n": 5,
+            "median": 2580,
+            "mean": 2580,
+            "min": 2580,
+            "max": 2580,
+            "stdev": 0.0
+          },
+          "smaps_Pss_kb": {
+            "n": 5,
+            "median": 2576,
+            "mean": 2576,
+            "min": 2576,
+            "max": 2576,
+            "stdev": 0.0
+          },
+          "RssAnon_kb": {
+            "n": 5,
+            "median": 144,
+            "mean": 144,
+            "min": 144,
+            "max": 144,
+            "stdev": 0.0
+          },
+          "RssFile_kb": {
+            "n": 5,
+            "median": 2436,
+            "mean": 2436,
+            "min": 2436,
+            "max": 2436,
+            "stdev": 0.0
+          }
+        },
+        "total": {
+          "VmRSS_kb": {
+            "n": 5,
+            "median": 16452,
+            "mean": 16452,
+            "min": 16452,
+            "max": 16452,
+            "stdev": 0.0
+          },
+          "smaps_Pss_kb": {
+            "n": 5,
+            "median": 16444,
+            "mean": 16444,
+            "min": 16444,
+            "max": 16444,
+            "stdev": 0.0
+          }
+        }
+      }
+    }
+  },
+  "warm": {
+    "api_bridge": [
+      {
+        "create_ms": 1.072972,
+        "start_ms": 83.833785,
+        "wait_ms": 0.970425,
+        "delete_ms": 0.449912,
+        "total_ms": 86.327094,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.614902,
+        "start_ms": 50.341603,
+        "wait_ms": 0.847836,
+        "delete_ms": 0.392779,
+        "total_ms": 52.19712,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.836626,
+        "start_ms": 66.256272,
+        "wait_ms": 0.763789,
+        "delete_ms": 0.704904,
+        "total_ms": 68.561591,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.593862,
+        "start_ms": 78.07708,
+        "wait_ms": 0.821192,
+        "delete_ms": 0.773598,
+        "total_ms": 80.265732,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.744447,
+        "start_ms": 64.695885,
+        "wait_ms": 0.821668,
+        "delete_ms": 0.510506,
+        "total_ms": 66.772506,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.637007,
+        "start_ms": 62.389319,
+        "wait_ms": 1.107138,
+        "delete_ms": 0.531116,
+        "total_ms": 64.66458,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.532635,
+        "start_ms": 65.986245,
+        "wait_ms": 0.849619,
+        "delete_ms": 0.578698,
+        "total_ms": 67.947197,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.642711,
+        "start_ms": 47.072069,
+        "wait_ms": 0.777169,
+        "delete_ms": 0.668466,
+        "total_ms": 49.160415,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.689899,
+        "start_ms": 58.465596,
+        "wait_ms": 0.880944,
+        "delete_ms": 0.566854,
+        "total_ms": 60.603293,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.620496,
+        "start_ms": 62.167459,
+        "wait_ms": 0.705716,
+        "delete_ms": 0.857174,
+        "total_ms": 64.350845,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.688761,
+        "start_ms": 81.625403,
+        "wait_ms": 0.71855,
+        "delete_ms": 0.685393,
+        "total_ms": 83.718107,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.517265,
+        "start_ms": 51.950419,
+        "wait_ms": 0.815899,
+        "delete_ms": 0.458867,
+        "total_ms": 53.74245,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.950187,
+        "start_ms": 68.999428,
+        "wait_ms": 1.088529,
+        "delete_ms": 0.630926,
+        "total_ms": 71.66907,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.632989,
+        "start_ms": 58.611712,
+        "wait_ms": 0.805933,
+        "delete_ms": 0.546054,
+        "total_ms": 60.596688,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.706403,
+        "start_ms": 66.379891,
+        "wait_ms": 4.529373,
+        "delete_ms": 0.486849,
+        "total_ms": 72.102516,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.524242,
+        "start_ms": 19.32252,
+        "wait_ms": 0.857338,
+        "delete_ms": 0.504759,
+        "total_ms": 21.208859,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.677209,
+        "start_ms": 63.900614,
+        "wait_ms": 0.801502,
+        "delete_ms": 0.555826,
+        "total_ms": 65.935151,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.746559,
+        "start_ms": 50.680531,
+        "wait_ms": 0.831449,
+        "delete_ms": 0.631061,
+        "total_ms": 52.8896,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.794892,
+        "start_ms": 65.829643,
+        "wait_ms": 0.822293,
+        "delete_ms": 0.499158,
+        "total_ms": 67.945986,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.649134,
+        "start_ms": 51.970591,
+        "wait_ms": 1.189129,
+        "delete_ms": 0.628141,
+        "total_ms": 54.436995,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.79841,
+        "start_ms": 57.686835,
+        "wait_ms": 0.836729,
+        "delete_ms": 0.39478,
+        "total_ms": 59.716754,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 2.893948,
+        "start_ms": 42.324201,
+        "wait_ms": 0.846483,
+        "delete_ms": 0.519584,
+        "total_ms": 46.584216,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.78045,
+        "start_ms": 86.264406,
+        "wait_ms": 0.879162,
+        "delete_ms": 0.572324,
+        "total_ms": 88.496342,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.706313,
+        "start_ms": 52.136684,
+        "wait_ms": 0.699758,
+        "delete_ms": 0.533277,
+        "total_ms": 54.076032,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.711885,
+        "start_ms": 57.684797,
+        "wait_ms": 0.830768,
+        "delete_ms": 0.697494,
+        "total_ms": 59.924944,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.601784,
+        "start_ms": 46.983669,
+        "wait_ms": 0.831321,
+        "delete_ms": 0.61643,
+        "total_ms": 49.033204,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.632562,
+        "start_ms": 46.173967,
+        "wait_ms": 0.929163,
+        "delete_ms": 0.605588,
+        "total_ms": 48.34128,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.492455,
+        "start_ms": 54.930485,
+        "wait_ms": 0.779183,
+        "delete_ms": 0.591406,
+        "total_ms": 56.793529,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.562251,
+        "start_ms": 87.103265,
+        "wait_ms": 0.810981,
+        "delete_ms": 0.810766,
+        "total_ms": 89.287263,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.578828,
+        "start_ms": 42.958465,
+        "wait_ms": 10.387856,
+        "delete_ms": 0.609993,
+        "total_ms": 54.535142,
+        "exit_code": 0
+      }
+    ],
+    "api_none": [
+      {
+        "create_ms": 0.579021,
+        "start_ms": 4.294696,
+        "wait_ms": 0.798242,
+        "delete_ms": 0.410375,
+        "total_ms": 6.082334,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.655337,
+        "start_ms": 3.617635,
+        "wait_ms": 0.678291,
+        "delete_ms": 0.346871,
+        "total_ms": 5.298134,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.791408,
+        "start_ms": 5.641196,
+        "wait_ms": 0.807505,
+        "delete_ms": 0.652862,
+        "total_ms": 7.892971,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.695716,
+        "start_ms": 2.968381,
+        "wait_ms": 0.78811,
+        "delete_ms": 0.539695,
+        "total_ms": 4.991902,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.709551,
+        "start_ms": 3.896232,
+        "wait_ms": 0.787964,
+        "delete_ms": 0.401782,
+        "total_ms": 5.795529,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.619221,
+        "start_ms": 3.446376,
+        "wait_ms": 0.857425,
+        "delete_ms": 0.537945,
+        "total_ms": 5.460967,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.638303,
+        "start_ms": 3.99215,
+        "wait_ms": 0.75995,
+        "delete_ms": 0.42882,
+        "total_ms": 5.819223,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.538343,
+        "start_ms": 3.057453,
+        "wait_ms": 0.824041,
+        "delete_ms": 0.495833,
+        "total_ms": 4.91567,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.620884,
+        "start_ms": 4.234816,
+        "wait_ms": 0.886201,
+        "delete_ms": 0.414044,
+        "total_ms": 6.155945,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.582207,
+        "start_ms": 3.334222,
+        "wait_ms": 0.810915,
+        "delete_ms": 0.417097,
+        "total_ms": 5.144441,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.641944,
+        "start_ms": 3.252397,
+        "wait_ms": 0.818299,
+        "delete_ms": 0.625881,
+        "total_ms": 5.338521,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.62539,
+        "start_ms": 3.037678,
+        "wait_ms": 1.007885,
+        "delete_ms": 0.66217,
+        "total_ms": 5.333123,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.66324,
+        "start_ms": 3.287599,
+        "wait_ms": 0.856067,
+        "delete_ms": 0.524733,
+        "total_ms": 5.331639,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.710965,
+        "start_ms": 7.424232,
+        "wait_ms": 1.006976,
+        "delete_ms": 0.36823,
+        "total_ms": 9.510403,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.662154,
+        "start_ms": 12.293963,
+        "wait_ms": 0.803012,
+        "delete_ms": 0.379325,
+        "total_ms": 14.138454,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.543217,
+        "start_ms": 8.782351,
+        "wait_ms": 5.083788,
+        "delete_ms": 0.3765,
+        "total_ms": 14.785856,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.598742,
+        "start_ms": 3.441179,
+        "wait_ms": 1.061067,
+        "delete_ms": 0.545477,
+        "total_ms": 5.646465,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.563187,
+        "start_ms": 3.401341,
+        "wait_ms": 0.786697,
+        "delete_ms": 0.615256,
+        "total_ms": 5.366481,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.651142,
+        "start_ms": 3.841828,
+        "wait_ms": 0.748532,
+        "delete_ms": 0.319664,
+        "total_ms": 5.561166,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.550152,
+        "start_ms": 6.694003,
+        "wait_ms": 0.802506,
+        "delete_ms": 0.524637,
+        "total_ms": 8.571298,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.962758,
+        "start_ms": 3.23256,
+        "wait_ms": 0.817942,
+        "delete_ms": 0.399497,
+        "total_ms": 5.412757,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.594137,
+        "start_ms": 5.847045,
+        "wait_ms": 0.809452,
+        "delete_ms": 0.497047,
+        "total_ms": 7.747681,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.760476,
+        "start_ms": 3.707301,
+        "wait_ms": 0.734656,
+        "delete_ms": 0.488762,
+        "total_ms": 5.691195,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.710338,
+        "start_ms": 6.07891,
+        "wait_ms": 0.688326,
+        "delete_ms": 0.47064,
+        "total_ms": 7.948214,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.637949,
+        "start_ms": 3.137895,
+        "wait_ms": 0.863756,
+        "delete_ms": 0.482259,
+        "total_ms": 5.121859,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.647399,
+        "start_ms": 3.448942,
+        "wait_ms": 0.873354,
+        "delete_ms": 0.497854,
+        "total_ms": 5.467549,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.614557,
+        "start_ms": 3.899179,
+        "wait_ms": 0.921406,
+        "delete_ms": 0.428927,
+        "total_ms": 5.864069,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.568401,
+        "start_ms": 2.952238,
+        "wait_ms": 0.834625,
+        "delete_ms": 0.483745,
+        "total_ms": 4.839009,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.700538,
+        "start_ms": 3.705867,
+        "wait_ms": 0.761109,
+        "delete_ms": 0.589451,
+        "total_ms": 5.756965,
+        "exit_code": 0
+      },
+      {
+        "create_ms": 0.663331,
+        "start_ms": 2.589714,
+        "wait_ms": 0.747836,
+        "delete_ms": 0.536884,
+        "total_ms": 4.537765,
+        "exit_code": 0
+      }
+    ],
+    "cli_bridge": [
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 105.978368,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.527165,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 63.739905,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 27.642142,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 77.833579,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 31.016915,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 93.695704,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 29.832188,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 92.734622,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 66.821973,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 74.972427,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 27.098874,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 92.396251,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 37.637386,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 85.796212,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      }
+    ],
+    "cli_none": [
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 25.540792,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 30.297455,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 24.159373,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 29.840651,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 23.72085,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 23.446367,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.832225,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.867702,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 23.969349,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 22.45063,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.789855,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.178691,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 26.667577,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 25.485986,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "kiri",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "alpine:latest",
+          "echo",
+          "ok"
+        ],
+        "ms": 24.425538,
+        "exit_code": 0,
+        "stdout": "ok\n",
+        "stderr": ""
+      }
+    ],
+    "api_precreated_start": [
+      {
+        "start_ms": 78.282626
+      },
+      {
+        "start_ms": 74.09764
+      },
+      {
+        "start_ms": 61.570965
+      },
+      {
+        "start_ms": 85.685544
+      },
+      {
+        "start_ms": 57.765066
+      },
+      {
+        "start_ms": 66.912502
+      },
+      {
+        "start_ms": 61.755899
+      },
+      {
+        "start_ms": 77.161645
+      },
+      {
+        "start_ms": 62.672203
+      },
+      {
+        "start_ms": 73.062578
+      }
+    ]
+  },
+  "functional": {}
+}

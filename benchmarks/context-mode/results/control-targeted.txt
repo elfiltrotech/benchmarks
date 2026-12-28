@@ -1,0 +1,21 @@
+Query "TS2322":
+build-test.log #30: 2026-12-28T14:00:50.727Z DEBUG [deps] resolved package @fixture/users-utils@1.6.0
+2026-12-28T14:00:50.764Z INFO  [build] running TypeScript type check
+src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.
+2026-12-28T14:00:50.838Z INFO  [build] type check finished; continuing other CI jobs
+2026-12-28T14:00:50.875Z INFO  [build] compiling src/catalog/catalog-52.ts (6 ms)
+2026-12-28T14:00:50.912Z DEBUG [cache] hit key=payments:0915 size=34513 bytes
+2026-12-28T14:00:50.949Z INFO  [build] src/payments/request-handler.ts compiled successfully; 0 issues
+2026-12-28T14:00:50.986Z DEBUG [deps] resolved package @fixture/auth-utils@1.19.5
+2026-12-28T14:00:51.023Z DEBUG [cache] hit key=notifications:0787 size=31531 bytes
+2026-12-28T14:00:51.060Z DEBUG [cache] hit key=n
+Query "FAIL":
+build-test.log #83: 2026-12-28T14:02:20.933Z DEBUG [worker-6] teardown payments fixture 22; retry count=0
+2026-12-28T14:02:20.970Z WARN  [test] slow fixture cleanup for auth_185: 808 ms
+2026-12-28T14:02:21.007Z DEBUG [http] GET /api/billing/203 status=200 duration=306ms
+2026-12-28T14:02:21.044Z DEBUG [worker-7] teardown payments fixture 847; retry count=0
+2026-12-28T14:02:21.081Z DEBUG [test] setup database fixture search_269 transaction=tx-31857
+2026-12-28T14:02:21.118Z INFO  [test] running tests.test_inventory
+FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call

@@ -1,0 +1,42 @@
+[
+  {
+    "command": "uname -sm",
+    "output": "Linux x86_64\n",
+    "exit_code": 0
+  },
+  {
+    "command": "artifacts/lite/usr/bin/kiri --version",
+    "output": "kiri 0.3.4\n",
+    "exit_code": 0
+  },
+  {
+    "command": "artifacts/lite/usr/bin/kiri daemon",
+    "output": "2026-12-28T17:17:33.137Z WARN  command failed command=daemon error=on Linux, Kiri runs containers on this machine's kernel and needs root: run `sudo kiri host-access $USER` (or `sudo kiri daemon`)\n",
+    "exit_code": 1
+  },
+  {
+    "command": "sudo ./kiri-cli run --rm alpine:latest echo ok",
+    "output": "ok\n",
+    "exit_code": 0
+  },
+  {
+    "command": "sudo ./kiri-cli run --rm --network none alpine:latest cat /etc/alpine-release",
+    "output": "3.25.1\n",
+    "exit_code": 0
+  },
+  {
+    "command": "sudo ./kiri-cli run --rm alpine:latest nslookup example.com",
+    "output": ";; connection timed out; no servers could be reached\n\n",
+    "exit_code": 1
+  },
+  {
+    "command": "python3 print_results.py",
+    "output": "API bridge    60.600 ms   n=30\nAPI none       5.604 ms   n=30\nCLI bridge    66.822 ms   n=15\nCLI none      25.541 ms   n=15\nIdle daemon  RSS 12.738 MiB   PSS 12.734 MiB\n",
+    "exit_code": 0
+  },
+  {
+    "command": "pgrep -af '[a]rtifacts/lite/usr/bin/kiri' || echo 'Kiri stopped'",
+    "output": "Kiri stopped\n",
+    "exit_code": 0
+  }
+]

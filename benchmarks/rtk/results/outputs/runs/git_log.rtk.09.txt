@@ -1,0 +1,27 @@
+a01698d Document known billing limitations (7 days ago) <Luis Pérez>
+21302d3 Add checkout tests for discounted subscriptions (8 days ago) <Ana Torres>
+  Context: add checkout tests for discounted subscriptions. This change is part of the ongoing maintenance of the subsc...
+1b9c2a0 Change discount calculation (9 days ago) <Marta Ruiz>
+57c6f4a Prepare release 0.8 (10 days ago) <Luis Pérez>
+a752d0a Add tests for tax calculation (11 days ago) <Ana Torres>
+  Context: add tests for tax calculation. This change is part of the ongoing maintenance of the subscription billing se...
+51dc51a Update deployment notes (12 days ago) <Marta Ruiz>
+bf650a6 Refactor customer lookup helpers (13 days ago) <Luis Pérez>
+078e42e Add monthly renewal workflow (2 weeks ago) <Ana Torres>
+  Context: add monthly renewal workflow. This change is part of the ongoing maintenance of the subscription billing ser...
+1997992 Document webhook retry behavior (2 weeks ago) <Marta Ruiz>
+97ddea7 Make audit records easier to search (2 weeks ago) <Luis Pérez>
+39ef702 Update changelog for release 0.7 (2 weeks ago) <Ana Torres>
+  Context: update changelog for release 0.7. This change is part of the ongoing maintenance of the subscription billing...
+10e95d9 Add regression tests for free subscriptions (3 weeks ago) <Marta Ruiz>
+b9557e5 Separate invoice calculation from delivery (3 weeks ago) <Luis Pérez>
+91eff03 Add team plan to pricing documentation (3 weeks ago) <Ana Torres>
+  Context: add team plan to pricing documentation. This change is part of the ongoing maintenance of the subscription b...
+eb0e5a2 Improve error messages for discounts (3 weeks ago) <Marta Ruiz>
+90a9fc8 Round invoice taxes to nearest cent (3 weeks ago) <Luis Pérez>
+3b11f0a Add seed data for development (3 weeks ago) <Ana Torres>
+  Context: add seed data for development. This change is part of the ongoing maintenance of the subscription billing se...
+67dddb8 Document deployment process (3 weeks ago) <Marta Ruiz>
+073dbda Reject unknown subscription plans (4 weeks ago) <Luis Pérez>
+ce80717 Validate seat counts before checkout (4 weeks ago) <Ana Torres>
+  Context: validate seat counts before checkout. This change is part of the ongoing maintenance of the subscription bil...

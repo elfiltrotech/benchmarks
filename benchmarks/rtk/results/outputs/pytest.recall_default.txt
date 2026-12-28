@@ -1,0 +1,31 @@
+.FF...........                                                           [100%]
+=================================== FAILURES ===================================
+___________________________ test_discounted_checkout ___________________________
+tests/test_checkout.py:17: in test_discounted_checkout
+    assert invoice == {
+E   AssertionError: assert {'customer': ...s': 9750, ...} == {'customer': ...s': 7500, ...}
+E     
+E     Omitting 4 identical items, use -vv to show
+E     Differing items:
+E     {'discounted_cents': 9750} != {'discounted_cents': 7500}
+E     {'total_cents': 10725} != {'total_cents': 8250}
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+checkout request: customer=cus_042 plan=team seats=2 discount=25
+________________________ test_renewal_requires_customer ________________________
+tests/test_checkout.py:27: in test_renewal_requires_customer
+    monthly_renewal([
+billing/service.py:15: in monthly_renewal
+    return [checkout(request) for request in requests]
+            ^^^^^^^^^^^^^^^^^
+billing/service.py:12: in checkout
+    return finalize_invoice(subscription)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing/invoices.py:17: in finalize_invoice
+    invoice = calculate_invoice(subscription)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing/invoices.py:8: in calculate_invoice
+    "customer": subscription["customer"],
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'customer'
+2 failed, 12 passed in 0.03s

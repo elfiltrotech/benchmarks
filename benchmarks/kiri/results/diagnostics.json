@@ -1,0 +1,435 @@
+{
+  "echo": {
+    "command": [
+      "kiri",
+      "run",
+      "--rm",
+      "alpine:latest",
+      "echo",
+      "ok"
+    ],
+    "exit_code": 0,
+    "stdout": "ok\n",
+    "stderr": "",
+    "ms": 99.649185
+  },
+  "host_network": [
+    {
+      "create_ms": 1.427438,
+      "start_ms": 3.308411,
+      "wait_ms": 0.919256,
+      "delete_ms": 0.641291,
+      "total_ms": 6.296396,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.768931,
+      "start_ms": 2.625214,
+      "wait_ms": 1.073724,
+      "delete_ms": 0.479272,
+      "total_ms": 4.947141,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.901124,
+      "start_ms": 3.235354,
+      "wait_ms": 2.091308,
+      "delete_ms": 0.541194,
+      "total_ms": 6.76898,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.723322,
+      "start_ms": 2.492584,
+      "wait_ms": 0.760609,
+      "delete_ms": 0.619923,
+      "total_ms": 4.596438,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.762915,
+      "start_ms": 2.51248,
+      "wait_ms": 0.979232,
+      "delete_ms": 0.291186,
+      "total_ms": 4.545813,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.610313,
+      "start_ms": 4.724826,
+      "wait_ms": 0.798572,
+      "delete_ms": 2.507428,
+      "total_ms": 8.641139,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.669591,
+      "start_ms": 2.392233,
+      "wait_ms": 0.864699,
+      "delete_ms": 0.555499,
+      "total_ms": 4.482022,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.537424,
+      "start_ms": 2.416527,
+      "wait_ms": 0.661231,
+      "delete_ms": 0.768423,
+      "total_ms": 4.383605,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.582889,
+      "start_ms": 2.272858,
+      "wait_ms": 0.633574,
+      "delete_ms": 0.644862,
+      "total_ms": 4.134183,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.53532,
+      "start_ms": 2.093933,
+      "wait_ms": 0.871099,
+      "delete_ms": 0.365681,
+      "total_ms": 3.866033,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.591381,
+      "start_ms": 5.068657,
+      "wait_ms": 0.813922,
+      "delete_ms": 0.622312,
+      "total_ms": 7.096272,
+      "exit_code": 0
+    }
+  ],
+  "bridge_repeat": [
+    {
+      "create_ms": 0.854901,
+      "start_ms": 7.599121,
+      "wait_ms": 0.903521,
+      "delete_ms": 0.624303,
+      "total_ms": 9.981846,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.652385,
+      "start_ms": 45.964237,
+      "wait_ms": 1.136189,
+      "delete_ms": 0.537105,
+      "total_ms": 48.289916,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.689958,
+      "start_ms": 57.039335,
+      "wait_ms": 1.537084,
+      "delete_ms": 0.587709,
+      "total_ms": 59.854086,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.81018,
+      "start_ms": 58.93322,
+      "wait_ms": 0.844406,
+      "delete_ms": 0.882173,
+      "total_ms": 61.469979,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.722094,
+      "start_ms": 57.119918,
+      "wait_ms": 0.957854,
+      "delete_ms": 0.947104,
+      "total_ms": 59.74697,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 1.036293,
+      "start_ms": 84.866767,
+      "wait_ms": 0.970582,
+      "delete_ms": 0.491634,
+      "total_ms": 87.365276,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.720417,
+      "start_ms": 66.408149,
+      "wait_ms": 0.456181,
+      "delete_ms": 0.788247,
+      "total_ms": 68.372994,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 0.91892,
+      "start_ms": 73.810442,
+      "wait_ms": 2.818405,
+      "delete_ms": 1.212637,
+      "total_ms": 78.760404,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 1.113074,
+      "start_ms": 101.467158,
+      "wait_ms": 3.559548,
+      "delete_ms": 0.542928,
+      "total_ms": 106.682708,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 1.077962,
+      "start_ms": 89.10848,
+      "wait_ms": 0.211366,
+      "delete_ms": 0.607992,
+      "total_ms": 91.0058,
+      "exit_code": 0
+    },
+    {
+      "create_ms": 1.328729,
+      "start_ms": 74.241599,
+      "wait_ms": 0.565084,
+      "delete_ms": 0.485067,
+      "total_ms": 76.620479,
+      "exit_code": 0
+    }
+  ],
+  "network_details": {
+    "command": [
+      "kiri",
+      "run",
+      "--rm",
+      "alpine:latest",
+      "sh",
+      "-c",
+      "cat /etc/resolv.conf; ip addr; ip route; wget -q -T 3 -O /dev/null http://1.1.1.1; echo direct_ip_exit=$?"
+    ],
+    "exit_code": 0,
+    "stdout": "nameserver 198.18.0.53\n1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host \n       valid_lft forever preferred_lft forever\n2: eth0@if108: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP qlen 1000\n    link/ether 02:42:ac:12:00:02 brd ff:ff:ff:ff:ff:ff\n    inet 172.18.0.2/16 scope global eth0\n       valid_lft forever preferred_lft forever\ndefault via 172.18.0.1 dev eth0 \n172.18.0.0/16 dev eth0 scope link  src 172.18.0.2 \ndirect_ip_exit=1\n",
+    "stderr": "wget: download timed out\n",
+    "ms": 3079.109662
+  },
+  "host_dns": {
+    "command": [
+      "kiri",
+      "run",
+      "--rm",
+      "--network",
+      "host",
+      "alpine:latest",
+      "nslookup",
+      "example.com"
+    ],
+    "exit_code": 0,
+    "stdout": "Server:\t\t198.18.0.53\nAddress:\t198.18.0.53:53\n\nNon-authoritative answer:\n\nNon-authoritative answer:\nName:\texample.com\nAddress: 198.18.128.22\n\n",
+    "stderr": "",
+    "ms": 28.316102
+  },
+  "custom_dns": {
+    "command": [
+      "kiri",
+      "run",
+      "--rm",
+      "--dns",
+      "1.1.1.1",
+      "alpine:latest",
+      "nslookup",
+      "example.com"
+    ],
+    "exit_code": 1,
+    "stdout": ";; connection timed out; no servers could be reached\n\n",
+    "stderr": "",
+    "ms": 5035.831355
+  },
+  "port2_start": {
+    "command": [
+      "kiri",
+      "run",
+      "-d",
+      "--name",
+      "kiri-bench-port3",
+      "-p",
+      "127.0.0.1:18781:8080",
+      "-v",
+      "/tmp/kiri-bench/bind:/mnt:ro",
+      "alpine:latest",
+      "sh",
+      "-c",
+      "while true; do nc -l -p 8080 < /mnt/response.txt > /dev/null; done"
+    ],
+    "exit_code": 0,
+    "stdout": "89179a63af4380d75d9ced8d77faf751af9d5974c7cd7cc834aa59aab5ec0b8c\n",
+    "stderr": "",
+    "ms": 77.445263
+  },
+  "port2": {
+    "ok": true,
+    "body": "port-ok\n"
+  },
+  "port2_logs": {
+    "command": [
+      "kiri",
+      "logs",
+      "kiri-bench-port3"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "ms": 17.393431
+  },
+  "port2_remove": {
+    "command": [
+      "kiri",
+      "rm",
+      "-f",
+      "kiri-bench-port3"
+    ],
+    "exit_code": 0,
+    "stdout": "kiri-bench-port3\n",
+    "stderr": "",
+    "ms": 17.854357
+  },
+  "transcript": [
+    {
+      "command": "artifacts/lite/usr/bin/kiri --version",
+      "output": "kiri 0.3.4\n",
+      "exit_code": 0
+    },
+    {
+      "command": "sudo ./kiri-cli run --rm alpine:latest echo ok",
+      "output": "ok\n",
+      "exit_code": 0
+    },
+    {
+      "command": "sudo ./kiri-cli run --rm --network none alpine:latest cat /etc/alpine-release",
+      "output": "3.25.1\n",
+      "exit_code": 0
+    },
+    {
+      "command": "sudo ./kiri-cli run --rm alpine:latest nslookup example.com",
+      "output": ";; connection timed out; no servers could be reached\n\n",
+      "exit_code": 1
+    }
+  ],
+  "idle_after_sleep": [
+    [
+      {
+        "pid": 441061,
+        "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+        "Name": "kiri",
+        "VmHWM_kb": 13044,
+        "VmRSS_kb": 13044,
+        "RssAnon_kb": 1332,
+        "RssFile_kb": 11712,
+        "RssShmem_kb": 0,
+        "VmSwap_kb": 0,
+        "Threads": "30",
+        "smaps_Rss_kb": 13044,
+        "smaps_Pss_kb": 13040,
+        "smaps_Shared_Clean_kb": 4,
+        "smaps_Shared_Dirty_kb": 0,
+        "smaps_Private_Clean_kb": 11708,
+        "smaps_Private_Dirty_kb": 1332,
+        "smaps_Swap_kb": 0
+      }
+    ],
+    [
+      {
+        "pid": 441061,
+        "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+        "Name": "kiri",
+        "VmHWM_kb": 13044,
+        "VmRSS_kb": 13044,
+        "RssAnon_kb": 1332,
+        "RssFile_kb": 11712,
+        "RssShmem_kb": 0,
+        "VmSwap_kb": 0,
+        "Threads": "30",
+        "smaps_Rss_kb": 13044,
+        "smaps_Pss_kb": 13040,
+        "smaps_Shared_Clean_kb": 4,
+        "smaps_Shared_Dirty_kb": 0,
+        "smaps_Private_Clean_kb": 11708,
+        "smaps_Private_Dirty_kb": 1332,
+        "smaps_Swap_kb": 0
+      }
+    ],
+    [
+      {
+        "pid": 441061,
+        "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+        "Name": "kiri",
+        "VmHWM_kb": 13044,
+        "VmRSS_kb": 13044,
+        "RssAnon_kb": 1332,
+        "RssFile_kb": 11712,
+        "RssShmem_kb": 0,
+        "VmSwap_kb": 0,
+        "Threads": "30",
+        "smaps_Rss_kb": 13044,
+        "smaps_Pss_kb": 13040,
+        "smaps_Shared_Clean_kb": 4,
+        "smaps_Shared_Dirty_kb": 0,
+        "smaps_Private_Clean_kb": 11708,
+        "smaps_Private_Dirty_kb": 1332,
+        "smaps_Swap_kb": 0
+      }
+    ],
+    [
+      {
+        "pid": 441061,
+        "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+        "Name": "kiri",
+        "VmHWM_kb": 13044,
+        "VmRSS_kb": 13044,
+        "RssAnon_kb": 1332,
+        "RssFile_kb": 11712,
+        "RssShmem_kb": 0,
+        "VmSwap_kb": 0,
+        "Threads": "30",
+        "smaps_Rss_kb": 13044,
+        "smaps_Pss_kb": 13040,
+        "smaps_Shared_Clean_kb": 4,
+        "smaps_Shared_Dirty_kb": 0,
+        "smaps_Private_Clean_kb": 11708,
+        "smaps_Private_Dirty_kb": 1332,
+        "smaps_Swap_kb": 0
+      }
+    ],
+    [
+      {
+        "pid": 441061,
+        "exe": "/workspace/backlog-bench/kiri/artifacts/lite/usr/bin/kiri",
+        "Name": "kiri",
+        "VmHWM_kb": 13044,
+        "VmRSS_kb": 13044,
+        "RssAnon_kb": 1332,
+        "RssFile_kb": 11712,
+        "RssShmem_kb": 0,
+        "VmSwap_kb": 0,
+        "Threads": "30",
+        "smaps_Rss_kb": 13044,
+        "smaps_Pss_kb": 13040,
+        "smaps_Shared_Clean_kb": 4,
+        "smaps_Shared_Dirty_kb": 0,
+        "smaps_Private_Clean_kb": 11708,
+        "smaps_Private_Dirty_kb": 1332,
+        "smaps_Swap_kb": 0
+      }
+    ]
+  ],
+  "wake_after_sleep": {
+    "command": [
+      "kiri",
+      "run",
+      "--rm",
+      "alpine:latest",
+      "echo",
+      "ok"
+    ],
+    "exit_code": 0,
+    "stdout": "ok\n",
+    "stderr": "",
+    "ms": 86.560593
+  },
+  "remaining_processes": []
+}

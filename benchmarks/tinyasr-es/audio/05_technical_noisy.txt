@@ -1,0 +1,1 @@
+Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con OpenTelemetry revisamos las métricas, y usamos ripgrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión; antes de instalarlo, verifica el hash SHA-256.

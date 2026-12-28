@@ -1,0 +1,17 @@
+[
+  {
+    "command": "(cd data && sha256sum -c SHA256SUMS)",
+    "output": "build-test.log: OK\n",
+    "exit_code": 0
+  },
+  {
+    "command": "python3 scripts/show_results.py",
+    "output": "context-mode 2.2.25 | 15ae6ff672e3 | tiktoken o200k_base\nLog original : 5.000 líneas | 446.606 bytes | 161.243 tokens\ntools/list   : 9 herramientas | 7.485 bytes | 1.758 tokens\n\nConsulta                        Bytes  Tokens   Reducción   + esquema   Errores\n[\"error\"]                       4.022   1.418      99,12%      98,03%       0/2\n[\"error\", \"FAIL\"]               4.849   1.600      99,01%      97,92%       1/2\nlenguaje natural                4.898   1.699      98,95%      97,86%       0/2\n[\"TS2322\", \"FAIL\"]              1.682     493      99,69%      98,60%       2/2\n[\"TS2322\", \"AssertionError\"]    1.686     524      99,67%      98,58%       2/2\nctx_batch genérico              8.268   2.806      98,26%      97,17%       1/2\nctx_execute genérico            4.219   1.393      99,14%      98,05%       1/2\nReducciones en tokens; + esquema incluye tools/list una sola vez.\n\nMCP (mediana): indexar 53,81 ms | primera búsqueda dirigida 9,01 ms | repetida 3,85 ms\nSQL FTS5 (traza separada): insertar 23,24 ms | consultar 0,66 ms\n",
+    "exit_code": 0
+  },
+  {
+    "command": "sed -n '1,2p;11,16p;18p' results/targeted.txt",
+    "output": "Query \"TS2322\":\nbuild-test.log #30: src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.\nQuery \"FAIL\":\nbuild-test.log #83: FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"tests/test_inventory.py\", line 7, in test_reserve_stock_decrements_exact_quantity\n    self.assertEqual(remaining, 7, \"stock reservation must subtract only the requested quantity\")\nAssertionError: 6 != 7 : stock reservation must subtract only the requested quantity\n",
+    "exit_code": 0
+  }
+]

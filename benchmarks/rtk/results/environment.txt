@@ -1,0 +1,50 @@
+date: 2026-12-28T12:13:40-05:00
+platform: Linux-6.12.115+-x86_64-with-glibc2.41
+kernel: 6.12.115+
+machine: x86_64
+cpu: Intel(R) Xeon(R) Processor
+logical_cpus: 8
+load_average_before: [0.6884765625, 0.2861328125, 0.2421875]
+load_average_after: [0.8740234375, 0.33154296875, 0.25732421875]
+os_release: PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+rtk: rtk 1.4.0
+python: 3.13.5
+pytest: pytest 9.2.0
+git: git version 2.47.3
+ls: ls (GNU coreutils) 9.7
+tiktoken: 0.14.0
+
+Controlled subprocess environment (isolated temporary HOME):
+HOME=<isolated-home>
+XDG_CONFIG_HOME=<isolated-home>/.config
+XDG_DATA_HOME=<isolated-home>/.local/share
+XDG_CACHE_HOME=<isolated-home>/.cache
+XDG_STATE_HOME=<isolated-home>/.local/state
+PATH=/workspace/backlog-bench/rtk/bin:/workspace/backlog-bench/rtk/.venv/bin:/usr/local/bin:/usr/bin:/bin
+LANG=C.UTF-8
+LC_ALL=C.UTF-8
+TZ=UTC
+NO_COLOR=1
+TERM=dumb
+PYTHONDONTWRITEBYTECODE=1
+GIT_CONFIG_NOSYSTEM=1
+GIT_PAGER=cat
+PAGER=cat
+
+rtk release:
+{
+  "repository": "https://github.com/rtk-ai/rtk",
+  "release": "v1.4.0",
+  "tag_commit": "53db0fe8254ac6589b4c7f8ff8e4d00b880a3a56",
+  "commit_source": "git ls-remote --tags https://github.com/rtk-ai/rtk (lightweight tag v1.4.0)",
+  "download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz",
+  "checksum_verification": "Archive SHA-256 matched the checksums.txt published with the same GitHub release",
+  "version_output": "rtk 1.4.0",
+  "binary_bytes": 17405944,
+  "binary_mb_decimal": 17.406,
+  "binary_mib": 16.6,
+  "binary_sha256": "4ee73ed576a0c1a5202d939aad45f80d03e2549f42a5151cbc3f68fd726ecb14",
+  "archive_bytes": 7622285,
+  "archive_sha256": "de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9",
+  "license": "CLI Apache-2.0; linked rtk-engine BUSL-1.1 (source-available)"
+}

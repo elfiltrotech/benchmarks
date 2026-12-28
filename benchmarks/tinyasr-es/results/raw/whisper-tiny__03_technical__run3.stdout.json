@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos recre para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.", "load_s": 0.2203929870011052, "transcribe_s": 0.40625843300222186}

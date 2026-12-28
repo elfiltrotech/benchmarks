@@ -1,0 +1,54 @@
+Query "compiler type error":
+build-test.log #30: :00:49.580Z INFO  [build] src/billing/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:49.617Z WARN  [lint] src/auth/auth-919.ts:48 unused variable draft919; auto-fix available
+2026-12-28T14:00:49.654Z INFO  [build] src/payments/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:49.691Z INFO  [build] compiling src/orders/orders-660.ts (375 ms)
+2026-12-28T14:00:49.728Z WARN  [lint] src/users/users-369.ts:85 unused variable draft369; auto-fix available
+2026-12-28T14:00:49.765Z DEBUG [deps] resolved package @fixture/inventory-utils@1.0.8
+2026-12-28T14:00:49.802Z WARN  [bundle] sourcemap for notifications-523.js exceeds advisory size; continuing
+2026-12-28T14:00:49.839Z INFO  [build] src/users/error-handler.ts compiled successfully; 0 errors
+build-test.log #25: 2026-12-28T14:00:41.329Z INFO  [build] src/catalog/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:41.366Z INFO  [build] compiling src/inventory/inventory-785.ts (85 ms)
+2026-12-28T14:00:41.403Z WARN  [lint] src/auth/auth-66.ts:78 unused variable draft66; auto-fix available
+2026-12-28T14:00:41.440Z INFO  [build] compiling src/shipping/shipping-271.ts (233 ms)
+2026-12-28T14:00:41.477Z INFO  [build] src/catalog/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:41.514Z INFO  [build] src/shipping/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:41.551Z INFO  [build] src/billing/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:41.588Z WARN  [bundle] sourcemap for inventory-458.js exceeds advisory size; continuing
+build-test.log #2: fully; 0 errors
+2026-12-28T14:00:03.367Z INFO  [build] src/shipping/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:03.404Z DEBUG [deps] resolved package @fixture/inventory-utils@1.0.7
+2026-12-28T14:00:03.441Z INFO  [build] compiling src/orders/orders-147.ts (796 ms)
+2026-12-28T14:00:03.478Z INFO  [bundle] emitted chunk inventory.465.js (664 KiB)
+2026-12-28T14:00:03.515Z INFO  [build] src/users/error-handler.ts compiled successfully; 0 errors
+2026-12-28T14:00:03.552Z WARN  [bundle] sourcemap for notifications-648.js exceeds advisory size; continuing
+2026-12-28T14:00:03.589Z INFO  [bundle] emitted chunk catalog.251.js (323 KiB)
+2026-12-28T14:00:03.626Z INFO  [build] src/orders/error-handler.ts compiled successfully; 0 errors
+Query "failed test assertion":
+build-test.log #83: 2026-12-28T14:02:20.119Z DEBUG [test] setup database fixture shipping_787 transaction=tx-38016
+2026-12-28T14:02:20.156Z INFO  [test] shipping handles invalid input and returns expected error response
+2026-12-28T14:02:20.193Z WARN  [test] slow fixture cleanup for users_80: 495 ms
+2026-12-28T14:02:20.230Z INFO  [test] shipping case 598: assertions passed in 650 ms
+2026-12-28T14:02:20.267Z INFO  [test] orders case 205: assertions passed in 36 ms
+2026-12-28T14:02:20.304Z DEBUG [http] GET /api/users/735 status=200 duration=944ms
+2026-12-28T14:02:20.341Z DEBUG [worker-3] teardown users fixture 371; retry count=0
+2026-12-28T14:02:20.378Z INFO  [test] users handles invalid input and returns expected error response
+build-test.log #55: 68Z INFO  [test] search case 564: assertions passed in 905 ms
+2026-12-28T14:01:31.205Z PASS  tests/notifications/notifications-126.test.ts (903 ms)
+2026-12-28T14:01:31.242Z WARN  [test] slow fixture cleanup for search_53: 746 ms
+2026-12-28T14:01:31.279Z PASS  tests/search/search-1.test.ts (578 ms)
+2026-12-28T14:01:31.316Z DEBUG [test] setup database fixture auth_407 transaction=tx-26420
+2026-12-28T14:01:31.353Z INFO  [test] users case 679: assertions passed in 161 ms
+2026-12-28T14:01:31.390Z PASS  tests/notifications/notifications-655.test.ts (687 ms)
+2026-12-28T14:01:31.427Z INFO  [test] orders case 398: assertions passed in 106 ms
+2026-12-28T14:01:31.464Z DEBUG [http] GET /api/catalog/833 status=200 duration=493ms
+build-test.log #101: 2026-12-28T14:02:51.199Z INFO  [test] search case 666: assertions passed in 617 ms
+2026-12-28T14:02:51.236Z DEBUG [test] setup database fixture inventory_826 transaction=tx-57337
+2026-12-28T14:02:51.273Z DEBUG [http] GET /api/users/155 status=200 duration=85ms
+2026-12-28T14:02:51.310Z WARN  [test] slow fixture cleanup for catalog_541: 636 ms
+2026-12-28T14:02:51.347Z INFO  [test] billing case 178: assertions passed in 816 ms
+2026-12-28T14:02:51.384Z WARN  [test] slow fixture cleanup for users_992: 818 ms
+2026-12-28T14:02:51.421Z WARN  [test] slow fixture cleanup for search_457: 142 ms
+2026-12-28T14:02:51.458Z INFO  [test] payments handles invalid input and returns expected error response
+2026-12-28T14:02:51.495Z DEBUG [test] setup database fixture shipping_700 transaction=tx-96703
+More: ctx_search({queries:["compiler type error","failed test assertion"], scope:"worktree", offset:3})

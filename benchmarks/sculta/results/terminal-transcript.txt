@@ -1,0 +1,18 @@
+box:/workspace/backlog-bench/sculta$ binaries/sculta --version
+sculta 0.5.1
+box:/workspace/backlog-bench/sculta$ stat -c '%n  %s bytes' binaries/sculta binaries/sculta-mcp
+binaries/sculta  7346184 bytes
+binaries/sculta-mcp  7104552 bytes
+box:/workspace/backlog-bench/sculta$ /usr/bin/time -f 'RAM pico: %M KiB' binaries/sculta eval --strict -o artifacts/flange.stl artifacts/flange.sculta
+OK [5.26ms] parts=1
+- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]
+  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)
+diff: +flange (vol=2.576)
+RAM pico: 5124 KiB
+box:/workspace/backlog-bench/sculta$ python3 scripts/show_results.py
+Exportación GLB (mediana de 11)       tiempo       RAM pico
+Sculta: placa de 5 agujeros            6.20 ms     5.26 MiB
+Blender: placa de 5 agujeros         675.24 ms   302.32 MiB
+Sculta: brida de 73 agujeros          95.62 ms    17.19 MiB
+box:/workspace/backlog-bench/sculta$ sha256sum artifacts/flange.stl
+a9b3d840b541943c02f972e8a2cb14bd98b8bbfee3be8fa197aefdb5bfbc5b8d  artifacts/flange.stl

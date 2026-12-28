@@ -1,0 +1,22 @@
+Date: 2026-12-28T12:15:12.903104-05:00
+Platform: Linux-6.12.115+-x86_64-with-glibc2.41
+Kernel: 6.12.115+
+Architecture: x86_64
+CPU: Intel(R) Xeon(R) Processor
+Logical CPUs: 8
+Memory: 16386408 kB
+Load average: (2.3115234375, 0.91796875, 0.47265625)
+Node: v24.24.0
+npm: 11.21.2
+Bun (not used): 1.4.4
+Python: 3.13.5
+tiktoken: 0.14.0 (o200k_base)
+Node SQLite: 3.54.1
+TypeScript fixture compiler: Version 5.9.3
+ripgrep: ripgrep 14.1.1
+Chrome: Google Chrome 157.0.8103.78
+context-mode: 2.2.25 (v2.2.25, 15ae6ff672e394b8cb57f59658c38f2b6f243193)
+License: Elastic-2.0
+Runtime requirement: Node >=24.15.0; MCP over stdio.
+Isolation: fresh temporary HOME, CONTEXT_MODE_DATA_DIR and project per session.
+Input SHA-256: e3a0d1bd54c8d2d8a50c9fd74f69bf25fb8440f410927ff8a318570ed2963dd4

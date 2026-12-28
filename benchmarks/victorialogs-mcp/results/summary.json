@@ -1,0 +1,2790 @@
+{
+  "methodology": {
+    "primary_tokenizer": "o200k_base",
+    "secondary_tokenizer": "cl100k_base",
+    "counting": "Exact tokenization of each captured payload; totals sum individual payloads, including trailing newlines.",
+    "context_total": "Model tool definitions (name, description, inputSchema) + MCP initialization instructions + full loaded skill files + decoded tool response content + model tool-call name/arguments.",
+    "jsonrpc_total": "Full captured JSON-RPC tools/list request and response + initialize response + all query requests and responses + full skill files.",
+    "llm_evaluation": "No LLM was run. Queries were scripted by following official skill guidance. Token counts are context-size measurements, not billed usage or a measurement of answer quality."
+  },
+  "versions": {
+    "binaries": {
+      "victoria-logs-prod": {
+        "version": "v1.57.0",
+        "binary_bytes": 25216656,
+        "archive_bytes": 13146821,
+        "sha256": "f23e007c9ef0c844573ab9e5c6dbf95e2690787a05a00309d7a0067904f34987",
+        "archive_sha256": "f4f6b09eb65ce29570ab80db615c324192069be4eeed80f5db5077bd9ac4273c"
+      },
+      "mcp-victorialogs": {
+        "version": "v1.12.0",
+        "binary_bytes": 36071898,
+        "archive_bytes": 20607888,
+        "sha256": "ed5444646cf26a4cba91a35455a42abd8cb0929af1d6f5de61146080b24dbea2",
+        "archive_sha256": "51eb531f9ebc42f8ea1820d7c37b8de573ea12ea335d191ea493e31a485074d5"
+      },
+      "mcp-victoriametrics": {
+        "version": "v1.23.0",
+        "binary_bytes": 92427946,
+        "archive_bytes": 56619321,
+        "sha256": "c058c2dbb00fe025d804bf8252258c25a2539a8ac853e9bc8d7403554e510338",
+        "archive_sha256": "f250016d9a382f2ce60f7a84a77e368c8bf49828c28fc0c4976b18e917a016ca"
+      }
+    },
+    "git_commits": {
+      "mcp-victorialogs": "5fa859b5ee9f4055a0341d559232dd63e817624c",
+      "mcp-victoriametrics": "e8003cb922dccdc81b0aa6c1ad2fec10aa05215f",
+      "skills": "e8b8e13b00b425036b74272f6906a5c3cd823991"
+    },
+    "python": "3.13.5",
+    "tiktoken": "0.14.0"
+  },
+  "dataset": {
+    "seed": 20261228,
+    "lines": 75000,
+    "sha256": "33c37f1a0b356ee5a1c6566579d8972187cfcb564ca552ac8fd535b17ff22aa9",
+    "time_range_utc": {
+      "start": "2026-12-28T14:00:00Z",
+      "end": "2026-12-28T15:00:00Z"
+    },
+    "incident_window_utc": {
+      "start": "2026-12-28T14:30:00Z",
+      "end": "2026-12-28T14:40:00Z"
+    },
+    "services": [
+      "auth",
+      "checkout",
+      "gateway",
+      "inventory",
+      "orders",
+      "payments"
+    ],
+    "levels": {
+      "info": 62471,
+      "warn": 5175,
+      "error": 7354
+    },
+    "healthchecks": 20704,
+    "incident_lines": 12501,
+    "incident_levels": {
+      "info": 3680,
+      "error": 6439,
+      "warn": 2382
+    },
+    "incident_healthchecks": 1812,
+    "ingested_lines": 75000,
+    "ingestion_verified_by_service_and_level": true,
+    "ingestion_seconds": 0.487,
+    "trace_id": "f77492323b1dc8d4"
+  },
+  "findings": {
+    "top_errors": [
+      {
+        "total": "2112",
+        "service": "checkout",
+        "_msg": "checkout failed: payments returned <N> for order_id=<N>"
+      },
+      {
+        "total": "2112",
+        "service": "gateway",
+        "_msg": "POST /api/checkout upstream checkout returned <N> for order_id=<N>"
+      },
+      {
+        "total": "2112",
+        "service": "payments",
+        "_msg": "database connection pool exhausted: timeout acquiring connection after <N>ms order_id=<N>"
+      },
+      {
+        "total": "52",
+        "service": "auth",
+        "_msg": "session token expired for user=<N>"
+      },
+      {
+        "total": "51",
+        "service": "inventory",
+        "_msg": "inventory reservation conflict for sku=<N>"
+      }
+    ],
+    "slow_db": [
+      {
+        "version": "2.4.0",
+        "service": "payments",
+        "pool_max": "50",
+        "queries": "4086",
+        "avg_ms": "49.229564366128244",
+        "max_ms": "90"
+      },
+      {
+        "version": "2.4.1",
+        "service": "payments",
+        "pool_max": "5",
+        "queries": "4533",
+        "avg_ms": "3326.8641076549748",
+        "max_ms": "5103"
+      },
+      {
+        "version": "2.4.2",
+        "service": "payments",
+        "pool_max": "50",
+        "queries": "2695",
+        "avg_ms": "49.12430426716141",
+        "max_ms": "90"
+      }
+    ],
+    "deployments": [
+      {
+        "_time": "2026-12-28T14:30:00Z",
+        "service": "payments",
+        "_msg": "deployment completed: payments v2.4.1 db_pool_max=5 previous_db_pool_max=50"
+      },
+      {
+        "_time": "2026-12-28T14:40:00Z",
+        "service": "payments",
+        "_msg": "deployment completed: payments v2.4.2 restored db_pool_max=50"
+      }
+    ],
+    "trace": [
+      {
+        "_time": "2026-12-28T14:30:00.24Z",
+        "service": "payments",
+        "level": "warn",
+        "_msg": "slow database query SELECT * FROM payments WHERE order_id=448646 took 2870ms"
+      },
+      {
+        "_time": "2026-12-28T14:30:00.245Z",
+        "service": "payments",
+        "level": "error",
+        "_msg": "database connection pool exhausted: timeout acquiring connection after 2870ms order_id=448646"
+      },
+      {
+        "_time": "2026-12-28T14:30:00.25Z",
+        "service": "checkout",
+        "level": "error",
+        "_msg": "checkout failed: payments returned 500 for order_id=448646"
+      },
+      {
+        "_time": "2026-12-28T14:30:00.255Z",
+        "service": "gateway",
+        "level": "error",
+        "_msg": "POST /api/checkout upstream checkout returned 502 for order_id=448646"
+      }
+    ]
+  },
+  "baselines": {
+    "full_dataset": {
+      "output": {
+        "bytes": 22276322,
+        "chars": 22276322,
+        "lines": 75000,
+        "o200k_base": 7541841,
+        "cl100k_base": 7484363
+      },
+      "description": "All generated JSONL logs"
+    },
+    "incident_window": {
+      "output": {
+        "bytes": 4000009,
+        "chars": 4000009,
+        "lines": 12501,
+        "o200k_base": 1318153,
+        "cl100k_base": 1314406
+      },
+      "description": "All original JSONL logs in the 10-minute incident window"
+    },
+    "grep_errors": {
+      "command": "grep '\"level\":\"error\"' results/baselines/incident_window.jsonl",
+      "command_size": {
+        "bytes": 62,
+        "chars": 62,
+        "lines": 1,
+        "o200k_base": 15,
+        "cl100k_base": 15
+      },
+      "output": {
+        "bytes": 2097651,
+        "chars": 2097651,
+        "lines": 6439,
+        "o200k_base": 677548,
+        "cl100k_base": 677351
+      }
+    },
+    "grep_errors_first_100": {
+      "command": "grep -m 100 '\"level\":\"error\"' results/baselines/incident_window.jsonl",
+      "command_size": {
+        "bytes": 69,
+        "chars": 69,
+        "lines": 1,
+        "o200k_base": 19,
+        "cl100k_base": 19
+      },
+      "output": {
+        "bytes": 32579,
+        "chars": 32579,
+        "lines": 100,
+        "o200k_base": 10574,
+        "cl100k_base": 10571
+      }
+    },
+    "grep_trace": {
+      "command": "grep 'f77492323b1dc8d4' results/baselines/incident_window.jsonl",
+      "command_size": {
+        "bytes": 63,
+        "chars": 63,
+        "lines": 1,
+        "o200k_base": 22,
+        "cl100k_base": 22
+      },
+      "output": {
+        "bytes": 1345,
+        "chars": 1345,
+        "lines": 4,
+        "o200k_base": 437,
+        "cl100k_base": 437
+      }
+    },
+    "cli_service_level": {
+      "command": "jq -r '[.service,.level] | @tsv' results/baselines/incident_window.jsonl | sort | uniq -c",
+      "command_size": {
+        "bytes": 89,
+        "chars": 89,
+        "lines": 1,
+        "o200k_base": 29,
+        "cl100k_base": 29
+      },
+      "output": {
+        "bytes": 363,
+        "chars": 363,
+        "lines": 17,
+        "o200k_base": 112,
+        "cl100k_base": 112
+      }
+    },
+    "cli_top_errors": {
+      "command": "jq -r 'select(.level==\"error\") | [.service,(.message | gsub(\"[0-9]+\";\"<N>\"))] | @tsv' results/baselines/incident_window.jsonl | sort | uniq -c | sort -rn | head -n 10",
+      "command_size": {
+        "bytes": 166,
+        "chars": 166,
+        "lines": 1,
+        "o200k_base": 60,
+        "cl100k_base": 60
+      },
+      "output": {
+        "bytes": 372,
+        "chars": 372,
+        "lines": 5,
+        "o200k_base": 92,
+        "cl100k_base": 92
+      }
+    },
+    "cli_deployments": {
+      "command": "grep '\"event\":\"deployment\"' data/logs.jsonl | jq -c '{timestamp,service,message}'",
+      "command_size": {
+        "bytes": 81,
+        "chars": 81,
+        "lines": 1,
+        "o200k_base": 21,
+        "cl100k_base": 20
+      },
+      "output": {
+        "bytes": 286,
+        "chars": 286,
+        "lines": 2,
+        "o200k_base": 89,
+        "cl100k_base": 89
+      }
+    },
+    "curl_service_level": {
+      "command": "curl -sS --noproxy '*' http://127.0.0.1:36085/select/logsql/query --data-urlencode 'query={namespace=\"shop\"} | stats by (service, level) count() as total | sort by (service, level)' --data-urlencode 'start=2026-12-28T14:30:00Z' --data-urlencode 'end=2026-12-28T14:40:00Z'",
+      "command_size": {
+        "bytes": 271,
+        "chars": 271,
+        "lines": 1,
+        "o200k_base": 98,
+        "cl100k_base": 98
+      },
+      "output": {
+        "bytes": 870,
+        "chars": 870,
+        "lines": 17,
+        "o200k_base": 225,
+        "cl100k_base": 225
+      }
+    }
+  },
+  "cli_aggregation_total": {
+    "bytes": 1357,
+    "chars": 1357,
+    "lines": 27,
+    "o200k_base": 403,
+    "cl100k_base": 402
+  },
+  "direct_http_workflow_responses": {
+    "bytes": 4052,
+    "chars": 4052,
+    "lines": 38,
+    "o200k_base": 1295,
+    "cl100k_base": 1290
+  },
+  "direct_http": {
+    "discover_stream_fields": {
+      "bytes": 80,
+      "chars": 80,
+      "lines": 1,
+      "o200k_base": 23,
+      "cl100k_base": 22,
+      "identical_to_mcp_content": true
+    },
+    "discover_namespaces": {
+      "bytes": 42,
+      "chars": 42,
+      "lines": 1,
+      "o200k_base": 14,
+      "cl100k_base": 13,
+      "identical_to_mcp_content": true
+    },
+    "discover_fields": {
+      "bytes": 594,
+      "chars": 594,
+      "lines": 1,
+      "o200k_base": 176,
+      "cl100k_base": 175,
+      "identical_to_mcp_content": true
+    },
+    "discover_facets": {
+      "bytes": 2993,
+      "chars": 2993,
+      "lines": 1,
+      "o200k_base": 931,
+      "cl100k_base": 911,
+      "identical_to_mcp_content": true
+    },
+    "error_timeline": {
+      "bytes": 382,
+      "chars": 382,
+      "lines": 1,
+      "o200k_base": 213,
+      "cl100k_base": 211,
+      "identical_to_mcp_content": true
+    },
+    "service_level_counts": {
+      "bytes": 870,
+      "chars": 870,
+      "lines": 17,
+      "o200k_base": 225,
+      "cl100k_base": 225,
+      "identical_to_mcp_content": true
+    },
+    "service_level_stats_query": {
+      "bytes": 1663,
+      "chars": 1663,
+      "lines": 1,
+      "o200k_base": 479,
+      "cl100k_base": 461,
+      "identical_to_mcp_content": false
+    },
+    "before_error_counts": {
+      "bytes": 71,
+      "chars": 71,
+      "lines": 2,
+      "o200k_base": 18,
+      "cl100k_base": 18,
+      "identical_to_mcp_content": true
+    },
+    "top_errors": {
+      "bytes": 558,
+      "chars": 558,
+      "lines": 5,
+      "o200k_base": 157,
+      "cl100k_base": 157,
+      "identical_to_mcp_content": true
+    },
+    "slow_db": {
+      "bytes": 354,
+      "chars": 354,
+      "lines": 3,
+      "o200k_base": 119,
+      "cl100k_base": 119,
+      "identical_to_mcp_content": true
+    },
+    "deployments": {
+      "bytes": 264,
+      "chars": 264,
+      "lines": 2,
+      "o200k_base": 89,
+      "cl100k_base": 89,
+      "identical_to_mcp_content": true
+    },
+    "first_payment_error": {
+      "bytes": 209,
+      "chars": 209,
+      "lines": 1,
+      "o200k_base": 68,
+      "cl100k_base": 68,
+      "identical_to_mcp_content": true
+    },
+    "trace": {
+      "bytes": 628,
+      "chars": 628,
+      "lines": 4,
+      "o200k_base": 193,
+      "cl100k_base": 193,
+      "identical_to_mcp_content": true
+    },
+    "mcp_default_raw_query": {
+      "bytes": 436367,
+      "chars": 436367,
+      "lines": 1000,
+      "o200k_base": 148590,
+      "cl100k_base": 148265,
+      "identical_to_mcp_content": true
+    },
+    "mcp_100_raw_query": {
+      "bytes": 43962,
+      "chars": 43962,
+      "lines": 100,
+      "o200k_base": 14891,
+      "cl100k_base": 14864,
+      "identical_to_mcp_content": true
+    }
+  },
+  "tools": {
+    "mcp-victorialogs": {
+      "tool_count": 13,
+      "tool_names": [
+        "documentation",
+        "facets",
+        "field_names",
+        "field_values",
+        "flags",
+        "hits",
+        "query",
+        "stats_query",
+        "stats_query_range",
+        "stream_field_names",
+        "stream_field_values",
+        "stream_ids",
+        "streams"
+      ],
+      "tools_list_response": {
+        "bytes": 18541,
+        "chars": 18539,
+        "lines": 1,
+        "o200k_base": 5375,
+        "cl100k_base": 5228
+      },
+      "tools_list_request": {
+        "bytes": 59,
+        "chars": 59,
+        "lines": 1,
+        "o200k_base": 21,
+        "cl100k_base": 21
+      },
+      "model_tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "initialize_response": {
+        "bytes": 1307,
+        "chars": 1295,
+        "lines": 1,
+        "o200k_base": 298,
+        "cl100k_base": 298
+      },
+      "initialize_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "per_tool": {
+        "documentation": {
+          "bytes": 704,
+          "chars": 704,
+          "lines": 1,
+          "o200k_base": 144,
+          "cl100k_base": 139
+        },
+        "facets": {
+          "bytes": 2233,
+          "chars": 2231,
+          "lines": 1,
+          "o200k_base": 609,
+          "cl100k_base": 594
+        },
+        "field_names": {
+          "bytes": 1335,
+          "chars": 1335,
+          "lines": 1,
+          "o200k_base": 401,
+          "cl100k_base": 390
+        },
+        "field_values": {
+          "bytes": 1591,
+          "chars": 1591,
+          "lines": 1,
+          "o200k_base": 455,
+          "cl100k_base": 441
+        },
+        "flags": {
+          "bytes": 348,
+          "chars": 348,
+          "lines": 1,
+          "o200k_base": 79,
+          "cl100k_base": 76
+        },
+        "hits": {
+          "bytes": 2210,
+          "chars": 2210,
+          "lines": 1,
+          "o200k_base": 634,
+          "cl100k_base": 619
+        },
+        "query": {
+          "bytes": 1505,
+          "chars": 1505,
+          "lines": 1,
+          "o200k_base": 465,
+          "cl100k_base": 453
+        },
+        "stats_query": {
+          "bytes": 1100,
+          "chars": 1100,
+          "lines": 1,
+          "o200k_base": 299,
+          "cl100k_base": 290
+        },
+        "stats_query_range": {
+          "bytes": 1594,
+          "chars": 1594,
+          "lines": 1,
+          "o200k_base": 458,
+          "cl100k_base": 445
+        },
+        "stream_field_names": {
+          "bytes": 1349,
+          "chars": 1349,
+          "lines": 1,
+          "o200k_base": 402,
+          "cl100k_base": 390
+        },
+        "stream_field_values": {
+          "bytes": 1502,
+          "chars": 1502,
+          "lines": 1,
+          "o200k_base": 435,
+          "cl100k_base": 421
+        },
+        "stream_ids": {
+          "bytes": 1341,
+          "chars": 1341,
+          "lines": 1,
+          "o200k_base": 404,
+          "cl100k_base": 392
+        },
+        "streams": {
+          "bytes": 1310,
+          "chars": 1310,
+          "lines": 1,
+          "o200k_base": 396,
+          "cl100k_base": 385
+        }
+      }
+    },
+    "mcp-victorialogs-reduced": {
+      "tool_count": 5,
+      "tool_names": [
+        "field_names",
+        "hits",
+        "query",
+        "stream_field_names",
+        "stream_field_values"
+      ],
+      "tools_list_response": {
+        "bytes": 8142,
+        "chars": 8142,
+        "lines": 1,
+        "o200k_base": 2450,
+        "cl100k_base": 2385
+      },
+      "tools_list_request": {
+        "bytes": 59,
+        "chars": 59,
+        "lines": 1,
+        "o200k_base": 21,
+        "cl100k_base": 21
+      },
+      "model_tool_definitions": {
+        "bytes": 7340,
+        "chars": 7340,
+        "lines": 1,
+        "o200k_base": 2198,
+        "cl100k_base": 2144
+      },
+      "initialize_response": {
+        "bytes": 1307,
+        "chars": 1295,
+        "lines": 1,
+        "o200k_base": 298,
+        "cl100k_base": 298
+      },
+      "initialize_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "per_tool": {
+        "field_names": {
+          "bytes": 1335,
+          "chars": 1335,
+          "lines": 1,
+          "o200k_base": 401,
+          "cl100k_base": 390
+        },
+        "hits": {
+          "bytes": 2210,
+          "chars": 2210,
+          "lines": 1,
+          "o200k_base": 634,
+          "cl100k_base": 619
+        },
+        "query": {
+          "bytes": 1505,
+          "chars": 1505,
+          "lines": 1,
+          "o200k_base": 465,
+          "cl100k_base": 453
+        },
+        "stream_field_names": {
+          "bytes": 1349,
+          "chars": 1349,
+          "lines": 1,
+          "o200k_base": 402,
+          "cl100k_base": 390
+        },
+        "stream_field_values": {
+          "bytes": 1502,
+          "chars": 1502,
+          "lines": 1,
+          "o200k_base": 435,
+          "cl100k_base": 421
+        }
+      }
+    },
+    "mcp-victoriametrics": {
+      "tool_count": 16,
+      "tool_names": [
+        "active_queries",
+        "alerts",
+        "documentation",
+        "explain_query",
+        "label_values",
+        "labels",
+        "metric_statistics",
+        "metrics",
+        "metrics_metadata",
+        "prettify_query",
+        "query",
+        "query_range",
+        "rules",
+        "series",
+        "top_queries",
+        "tsdb_status"
+      ],
+      "tools_list_response": {
+        "bytes": 19686,
+        "chars": 19674,
+        "lines": 1,
+        "o200k_base": 4819,
+        "cl100k_base": 4708
+      },
+      "tools_list_request": {
+        "bytes": 59,
+        "chars": 59,
+        "lines": 1,
+        "o200k_base": 21,
+        "cl100k_base": 21
+      },
+      "model_tool_definitions": {
+        "bytes": 17744,
+        "chars": 17732,
+        "lines": 1,
+        "o200k_base": 4332,
+        "cl100k_base": 4255
+      },
+      "initialize_response": {
+        "bytes": 997,
+        "chars": 997,
+        "lines": 1,
+        "o200k_base": 227,
+        "cl100k_base": 226
+      },
+      "initialize_instructions": {
+        "bytes": 744,
+        "chars": 744,
+        "lines": 10,
+        "o200k_base": 132,
+        "cl100k_base": 134
+      },
+      "per_tool": {
+        "active_queries": {
+          "bytes": 418,
+          "chars": 418,
+          "lines": 1,
+          "o200k_base": 88,
+          "cl100k_base": 86
+        },
+        "alerts": {
+          "bytes": 1101,
+          "chars": 1101,
+          "lines": 1,
+          "o200k_base": 253,
+          "cl100k_base": 246
+        },
+        "documentation": {
+          "bytes": 689,
+          "chars": 689,
+          "lines": 1,
+          "o200k_base": 138,
+          "cl100k_base": 133
+        },
+        "explain_query": {
+          "bytes": 378,
+          "chars": 378,
+          "lines": 1,
+          "o200k_base": 83,
+          "cl100k_base": 81
+        },
+        "label_values": {
+          "bytes": 1308,
+          "chars": 1308,
+          "lines": 1,
+          "o200k_base": 368,
+          "cl100k_base": 358
+        },
+        "labels": {
+          "bytes": 1117,
+          "chars": 1117,
+          "lines": 1,
+          "o200k_base": 325,
+          "cl100k_base": 318
+        },
+        "metric_statistics": {
+          "bytes": 1238,
+          "chars": 1238,
+          "lines": 1,
+          "o200k_base": 260,
+          "cl100k_base": 256
+        },
+        "metrics": {
+          "bytes": 1138,
+          "chars": 1138,
+          "lines": 1,
+          "o200k_base": 328,
+          "cl100k_base": 321
+        },
+        "metrics_metadata": {
+          "bytes": 1167,
+          "chars": 1167,
+          "lines": 1,
+          "o200k_base": 251,
+          "cl100k_base": 244
+        },
+        "prettify_query": {
+          "bytes": 492,
+          "chars": 492,
+          "lines": 1,
+          "o200k_base": 114,
+          "cl100k_base": 112
+        },
+        "query": {
+          "bytes": 2315,
+          "chars": 2315,
+          "lines": 1,
+          "o200k_base": 560,
+          "cl100k_base": 551
+        },
+        "query_range": {
+          "bytes": 2838,
+          "chars": 2826,
+          "lines": 1,
+          "o200k_base": 726,
+          "cl100k_base": 712
+        },
+        "rules": {
+          "bytes": 1274,
+          "chars": 1274,
+          "lines": 1,
+          "o200k_base": 285,
+          "cl100k_base": 271
+        },
+        "series": {
+          "bytes": 1073,
+          "chars": 1073,
+          "lines": 1,
+          "o200k_base": 316,
+          "cl100k_base": 309
+        },
+        "top_queries": {
+          "bytes": 922,
+          "chars": 922,
+          "lines": 1,
+          "o200k_base": 216,
+          "cl100k_base": 212
+        },
+        "tsdb_status": {
+          "bytes": 2096,
+          "chars": 2096,
+          "lines": 1,
+          "o200k_base": 474,
+          "cl100k_base": 465
+        }
+      }
+    }
+  },
+  "skills": {
+    "plugins/diagnostics/skills/investigating-with-observability/SKILL.md": {
+      "full": {
+        "bytes": 16250,
+        "chars": 16182,
+        "lines": 329,
+        "o200k_base": 3962,
+        "cl100k_base": 3943
+      },
+      "frontmatter": {
+        "bytes": 301,
+        "chars": 301,
+        "lines": 5,
+        "o200k_base": 63,
+        "cl100k_base": 61
+      },
+      "sha256": "a300e32b12dc1220c92b548a0e8015da7e11a18c1a49678e84d6ebee15ed8070"
+    },
+    "plugins/diagnostics/skills/investigating-with-observability/agents/alertmanager-check.md": {
+      "full": {
+        "bytes": 3722,
+        "chars": 3718,
+        "lines": 107,
+        "o200k_base": 997,
+        "cl100k_base": 983
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "0b415b1fd3fce24e79637e79b7c95a41f7a71eccc9e0d6571dcb7ee75c3a7a73"
+    },
+    "plugins/diagnostics/skills/investigating-with-observability/agents/logs-discovery.md": {
+      "full": {
+        "bytes": 7929,
+        "chars": 7893,
+        "lines": 209,
+        "o200k_base": 2102,
+        "cl100k_base": 2085
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "8866b7452c8818f74bf0f9cc379eb616af544f8d4c10c18d91f69d47c5156fa0"
+    },
+    "plugins/diagnostics/skills/investigating-with-observability/agents/metrics-discovery.md": {
+      "full": {
+        "bytes": 5587,
+        "chars": 5573,
+        "lines": 146,
+        "o200k_base": 1482,
+        "cl100k_base": 1465
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "808b78f438ee4fb98071b07aca38f794c60a07e6d2821d486cd33e9212210786"
+    },
+    "plugins/diagnostics/skills/investigating-with-observability/agents/traces-discovery.md": {
+      "full": {
+        "bytes": 6403,
+        "chars": 6385,
+        "lines": 158,
+        "o200k_base": 1814,
+        "cl100k_base": 1795
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "cd870f06bfcefc75e53c47744b25ab3eda91126de4fbc50613b0f11ccaa11ae8"
+    },
+    "plugins/diagnostics/skills/stream-aggregation-helper/SKILL.md": {
+      "full": {
+        "bytes": 56538,
+        "chars": 56223,
+        "lines": 954,
+        "o200k_base": 13936,
+        "cl100k_base": 13893
+      },
+      "frontmatter": {
+        "bytes": 941,
+        "chars": 941,
+        "lines": 14,
+        "o200k_base": 207,
+        "cl100k_base": 204
+      },
+      "sha256": "3a7a96dfd1068c3fd7b2ac566ae0aa2829f8586376b191ada346a13c0ca5ecce"
+    },
+    "plugins/diagnostics/skills/victoriametrics-cardinality-analysis/SKILL.md": {
+      "full": {
+        "bytes": 17154,
+        "chars": 17064,
+        "lines": 470,
+        "o200k_base": 4423,
+        "cl100k_base": 4372
+      },
+      "frontmatter": {
+        "bytes": 732,
+        "chars": 730,
+        "lines": 11,
+        "o200k_base": 144,
+        "cl100k_base": 144
+      },
+      "sha256": "33fd4345d20ac84d109981a61abf4b49b7f6d51c85911d75316aa1a4a4c06f7c"
+    },
+    "plugins/diagnostics/skills/victoriametrics-unused-metrics-analysis/SKILL.md": {
+      "full": {
+        "bytes": 12133,
+        "chars": 12089,
+        "lines": 236,
+        "o200k_base": 2886,
+        "cl100k_base": 2873
+      },
+      "frontmatter": {
+        "bytes": 745,
+        "chars": 745,
+        "lines": 12,
+        "o200k_base": 155,
+        "cl100k_base": 154
+      },
+      "sha256": "a7534fd0973f4e5d17e084ee224c6b4fbf2088d9a6ae7ca9206ad42bce2e82d0"
+    },
+    "plugins/diagnostics/skills/vm-trace-analyzer/SKILL.md": {
+      "full": {
+        "bytes": 15794,
+        "chars": 15716,
+        "lines": 293,
+        "o200k_base": 3538,
+        "cl100k_base": 3560
+      },
+      "frontmatter": {
+        "bytes": 995,
+        "chars": 993,
+        "lines": 18,
+        "o200k_base": 220,
+        "cl100k_base": 219
+      },
+      "sha256": "3769fd798fe5fc0967c1687e2ac8f3f99314ba218f76f5f75c3885b57e4ac93d"
+    },
+    "plugins/docs/skills/victoriametrics-docs/SKILL.md": {
+      "full": {
+        "bytes": 9146,
+        "chars": 9146,
+        "lines": 178,
+        "o200k_base": 2201,
+        "cl100k_base": 2209
+      },
+      "frontmatter": {
+        "bytes": 711,
+        "chars": 711,
+        "lines": 12,
+        "o200k_base": 172,
+        "cl100k_base": 173
+      },
+      "sha256": "7c6800a9a082b457ddd70d47dc0dc7ceba4238c0ecce08fdff76cec8f402c8e1"
+    },
+    "plugins/query/skills/alertmanager-query/SKILL.md": {
+      "full": {
+        "bytes": 7953,
+        "chars": 7951,
+        "lines": 201,
+        "o200k_base": 2287,
+        "cl100k_base": 2265
+      },
+      "frontmatter": {
+        "bytes": 381,
+        "chars": 381,
+        "lines": 8,
+        "o200k_base": 88,
+        "cl100k_base": 86
+      },
+      "sha256": "53cf031200d9b168955074a2749523c336f270236bc582a53898f7baea37fae4"
+    },
+    "plugins/query/skills/alertmanager-query/references/api-reference.md": {
+      "full": {
+        "bytes": 9433,
+        "chars": 9425,
+        "lines": 336,
+        "o200k_base": 2849,
+        "cl100k_base": 2831
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "d10035e3bc9e0eb54c11d2384926909b8b500a6db9577fdee9c2cbabe499b500"
+    },
+    "plugins/query/skills/victorialogs-query/SKILL.md": {
+      "full": {
+        "bytes": 10724,
+        "chars": 10712,
+        "lines": 282,
+        "o200k_base": 3150,
+        "cl100k_base": 3129
+      },
+      "frontmatter": {
+        "bytes": 420,
+        "chars": 420,
+        "lines": 9,
+        "o200k_base": 100,
+        "cl100k_base": 99
+      },
+      "sha256": "fdc1744ecbbb19a13bec4e86dcb2aaee88f41256de7207bb7994e3fda7e04bf9"
+    },
+    "plugins/query/skills/victorialogs-query/references/api-reference.md": {
+      "full": {
+        "bytes": 11515,
+        "chars": 11489,
+        "lines": 377,
+        "o200k_base": 3461,
+        "cl100k_base": 3443
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "4dccc52d69b874c6d2936547ddebd16a786e3cb3a17395e397d46b6c44dc6537"
+    },
+    "plugins/query/skills/victoriametrics-query/SKILL.md": {
+      "full": {
+        "bytes": 11577,
+        "chars": 11561,
+        "lines": 301,
+        "o200k_base": 3361,
+        "cl100k_base": 3309
+      },
+      "frontmatter": {
+        "bytes": 726,
+        "chars": 726,
+        "lines": 11,
+        "o200k_base": 164,
+        "cl100k_base": 164
+      },
+      "sha256": "351b8112f65a176d6df807c84820f5966fd29550c1c0d80c7d0cca749babe799"
+    },
+    "plugins/query/skills/victoriametrics-query/references/api-reference.md": {
+      "full": {
+        "bytes": 15665,
+        "chars": 15607,
+        "lines": 533,
+        "o200k_base": 4427,
+        "cl100k_base": 4375
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "5432a21ee80ae71d5f3dd8e07d2a602b1ad3ea0678d59a4b39c33d90890b9ebd"
+    },
+    "plugins/query/skills/victoriametrics-rules/SKILL.md": {
+      "full": {
+        "bytes": 14354,
+        "chars": 14354,
+        "lines": 275,
+        "o200k_base": 4098,
+        "cl100k_base": 4022
+      },
+      "frontmatter": {
+        "bytes": 588,
+        "chars": 588,
+        "lines": 10,
+        "o200k_base": 153,
+        "cl100k_base": 148
+      },
+      "sha256": "6b0934d338feb11d29c4d05a2595d573653a57f196d20ca859ccdcc7ab28fd91"
+    },
+    "plugins/query/skills/victoriametrics-rules/references/api-reference.md": {
+      "full": {
+        "bytes": 9962,
+        "chars": 9962,
+        "lines": 229,
+        "o200k_base": 2803,
+        "cl100k_base": 2771
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "1ef7001d66499f44b7e069b35149eadce98c4391a861cfd51a604f8f9066dfb5"
+    },
+    "plugins/query/skills/victoriametrics-rules/references/logs-rules.md": {
+      "full": {
+        "bytes": 2864,
+        "chars": 2864,
+        "lines": 62,
+        "o200k_base": 819,
+        "cl100k_base": 804
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "f5729d33afff7400255453d6f870760e2959c9924528da241064264c29122f12"
+    },
+    "plugins/query/skills/victoriametrics-rules/references/notifier.md": {
+      "full": {
+        "bytes": 2644,
+        "chars": 2644,
+        "lines": 47,
+        "o200k_base": 678,
+        "cl100k_base": 653
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "7224ac7e1456eba7759c2072699271e6a37ae4ee765515ac12df4d4c86a0a0bd"
+    },
+    "plugins/query/skills/victoriametrics-rules/references/recording-rules.md": {
+      "full": {
+        "bytes": 2074,
+        "chars": 2074,
+        "lines": 46,
+        "o200k_base": 560,
+        "cl100k_base": 551
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "dcdf6ad701c05cdfd2be1da9d6af441b17a88e0329c901f71e8dfa783c1dc317"
+    },
+    "plugins/query/skills/victoriatraces-query/SKILL.md": {
+      "full": {
+        "bytes": 8667,
+        "chars": 8651,
+        "lines": 201,
+        "o200k_base": 2502,
+        "cl100k_base": 2482
+      },
+      "frontmatter": {
+        "bytes": 492,
+        "chars": 492,
+        "lines": 9,
+        "o200k_base": 107,
+        "cl100k_base": 105
+      },
+      "sha256": "d3f84f9ecf6bfb63ce9be921ee83c83d6481552fab2ca559d56bc603e6dc4e97"
+    },
+    "plugins/query/skills/victoriatraces-query/references/api-reference.md": {
+      "full": {
+        "bytes": 9177,
+        "chars": 9139,
+        "lines": 301,
+        "o200k_base": 2681,
+        "cl100k_base": 2661
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "0dce7e3337f0f4b760143c401e58f4c5496c9a78e4cc5b7bdeb6845f6032fc7b"
+    },
+    "plugins/vmanomaly/evals/policy-scenarios.md": {
+      "full": {
+        "bytes": 1765,
+        "chars": 1765,
+        "lines": 15,
+        "o200k_base": 327,
+        "cl100k_base": 328
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "c0fb1f3753d9fea1b046e3feb7ed5a954f04044262c482aca296939becc60f96"
+    },
+    "plugins/vmanomaly/evals/preset-scenarios.md": {
+      "full": {
+        "bytes": 1539,
+        "chars": 1539,
+        "lines": 14,
+        "o200k_base": 289,
+        "cl100k_base": 290
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "503c1e65c503de65719b1214a7a7a33c72dd89909b325fde06e96b763553822f"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-config/SKILL.md": {
+      "full": {
+        "bytes": 16478,
+        "chars": 16476,
+        "lines": 245,
+        "o200k_base": 3671,
+        "cl100k_base": 3681
+      },
+      "frontmatter": {
+        "bytes": 599,
+        "chars": 599,
+        "lines": 6,
+        "o200k_base": 122,
+        "cl100k_base": 123
+      },
+      "sha256": "1b96c990e03a10d033f40a09ab3418d954c048099c8d9cceed84b4eaa12d079a"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-config/references/deployment-readiness.md": {
+      "full": {
+        "bytes": 6993,
+        "chars": 6993,
+        "lines": 89,
+        "o200k_base": 1364,
+        "cl100k_base": 1371
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "6f808ae6eae2dd234242a499a7b174843889ae74ac15e0c60bbf51f7028577bc"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-config/references/model-selection.md": {
+      "full": {
+        "bytes": 14253,
+        "chars": 14185,
+        "lines": 175,
+        "o200k_base": 3131,
+        "cl100k_base": 3150
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "99dbf1a0ecdd1448f85c01731c897c1b72dbb14aceb8a333d0f2ab197f3367bc"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-preset/SKILL.md": {
+      "full": {
+        "bytes": 7569,
+        "chars": 7567,
+        "lines": 40,
+        "o200k_base": 1402,
+        "cl100k_base": 1410
+      },
+      "frontmatter": {
+        "bytes": 445,
+        "chars": 445,
+        "lines": 5,
+        "o200k_base": 95,
+        "cl100k_base": 94
+      },
+      "sha256": "0a2be5d9ff9da526e5026830f8d742ec3a1df8785fd6a374cfa784565f0a4d6c"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-preset/references/api-contract.md": {
+      "full": {
+        "bytes": 2469,
+        "chars": 2467,
+        "lines": 13,
+        "o200k_base": 509,
+        "cl100k_base": 509
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "0145e31f4503e6b63774bdea50cde81b726e75fcbb7c256621af0893f76f63e5"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-preset/references/bundle-inputs.md": {
+      "full": {
+        "bytes": 5944,
+        "chars": 5944,
+        "lines": 47,
+        "o200k_base": 1206,
+        "cl100k_base": 1211
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "2b8b5a9c6ad4ad090207fdbd64aed11c8a5b3974289663f9bae69ae500f19a6c"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-preset/references/copilot-preset-guide-v1.md": {
+      "full": {
+        "bytes": 13760,
+        "chars": 13752,
+        "lines": 66,
+        "o200k_base": 2648,
+        "cl100k_base": 2661
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "d47e3176597c857cf3095f6a9c86e00e0afa27c3452342478ad207359ed5d684"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-preset/references/recipes.md": {
+      "full": {
+        "bytes": 2355,
+        "chars": 2353,
+        "lines": 15,
+        "o200k_base": 430,
+        "cl100k_base": 432
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "41b7f8cf505c503e95194082186c71ffbe177bec80c2daa7b5398385bfef192d"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-query/SKILL.md": {
+      "full": {
+        "bytes": 10995,
+        "chars": 10995,
+        "lines": 227,
+        "o200k_base": 2738,
+        "cl100k_base": 2753
+      },
+      "frontmatter": {
+        "bytes": 621,
+        "chars": 621,
+        "lines": 6,
+        "o200k_base": 129,
+        "cl100k_base": 131
+      },
+      "sha256": "11c5bd6e35253fd77c9f6f341bbc9cbafdfdfa27b11f9f2d7d25abf069b251b0"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-query/references/api-reference.md": {
+      "full": {
+        "bytes": 12152,
+        "chars": 12152,
+        "lines": 226,
+        "o200k_base": 2746,
+        "cl100k_base": 2767
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "ad67b5f59ed0157df73bbbe4951803386a3987b27da5351d045bee663be7b865"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-review/SKILL.md": {
+      "full": {
+        "bytes": 11880,
+        "chars": 11880,
+        "lines": 228,
+        "o200k_base": 2647,
+        "cl100k_base": 2647
+      },
+      "frontmatter": {
+        "bytes": 613,
+        "chars": 613,
+        "lines": 6,
+        "o200k_base": 118,
+        "cl100k_base": 116
+      },
+      "sha256": "30d866d6c28e8d27436aa052b607baf762e7f679bb79737f03967cd78410e2e3"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-review/references/evaluation-guide.md": {
+      "full": {
+        "bytes": 8190,
+        "chars": 8188,
+        "lines": 152,
+        "o200k_base": 1586,
+        "cl100k_base": 1594
+      },
+      "frontmatter": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "sha256": "0d68e602fbc8f92d43750696d1c79bd4c8924f60b39ae083aee5c183c1b2c2f5"
+    },
+    "plugins/vmanomaly/skills/vmanomaly-sizing/SKILL.md": {
+      "full": {
+        "bytes": 10123,
+        "chars": 10111,
+        "lines": 80,
+        "o200k_base": 2169,
+        "cl100k_base": 2168
+      },
+      "frontmatter": {
+        "bytes": 448,
+        "chars": 448,
+        "lines": 6,
+        "o200k_base": 96,
+        "cl100k_base": 94
+      },
+      "sha256": "63b305d63bf6f5a7c9729ce142881cc099faf97f2c84cd43bb900fda01ff3f42"
+    }
+  },
+  "all_skill_frontmatter": {
+    "bytes": 9758,
+    "chars": 9754,
+    "lines": 148,
+    "o200k_base": 2133,
+    "cl100k_base": 2115
+  },
+  "calls": {
+    "discover_stream_fields": {
+      "tool": "stream_field_names",
+      "arguments": {
+        "query": "*",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 172,
+        "chars": 172,
+        "lines": 1,
+        "o200k_base": 65,
+        "cl100k_base": 65
+      },
+      "response": {
+        "bytes": 168,
+        "chars": 168,
+        "lines": 1,
+        "o200k_base": 51,
+        "cl100k_base": 50
+      },
+      "content": {
+        "bytes": 80,
+        "chars": 80,
+        "lines": 1,
+        "o200k_base": 23,
+        "cl100k_base": 22
+      },
+      "model_tool_call": {
+        "bytes": 115,
+        "chars": 115,
+        "lines": 1,
+        "o200k_base": 45,
+        "cl100k_base": 45
+      },
+      "elapsed_ms": 1.92
+    },
+    "discover_namespaces": {
+      "tool": "stream_field_values",
+      "arguments": {
+        "query": "*",
+        "field": "namespace",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 193,
+        "chars": 193,
+        "lines": 1,
+        "o200k_base": 69,
+        "cl100k_base": 69
+      },
+      "response": {
+        "bytes": 124,
+        "chars": 124,
+        "lines": 1,
+        "o200k_base": 41,
+        "cl100k_base": 40
+      },
+      "content": {
+        "bytes": 42,
+        "chars": 42,
+        "lines": 1,
+        "o200k_base": 14,
+        "cl100k_base": 13
+      },
+      "model_tool_call": {
+        "bytes": 136,
+        "chars": 136,
+        "lines": 1,
+        "o200k_base": 49,
+        "cl100k_base": 49
+      },
+      "elapsed_ms": 1.23
+    },
+    "discover_fields": {
+      "tool": "field_names",
+      "arguments": {
+        "query": "{namespace=\"shop\"}",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 184,
+        "chars": 184,
+        "lines": 1,
+        "o200k_base": 69,
+        "cl100k_base": 69
+      },
+      "response": {
+        "bytes": 778,
+        "chars": 778,
+        "lines": 1,
+        "o200k_base": 220,
+        "cl100k_base": 219
+      },
+      "content": {
+        "bytes": 594,
+        "chars": 594,
+        "lines": 1,
+        "o200k_base": 176,
+        "cl100k_base": 175
+      },
+      "model_tool_call": {
+        "bytes": 127,
+        "chars": 127,
+        "lines": 1,
+        "o200k_base": 49,
+        "cl100k_base": 49
+      },
+      "elapsed_ms": 1.11
+    },
+    "discover_facets": {
+      "tool": "facets",
+      "arguments": {
+        "query": "{namespace=\"shop\"}",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 179,
+        "chars": 179,
+        "lines": 1,
+        "o200k_base": 69,
+        "cl100k_base": 69
+      },
+      "response": {
+        "bytes": 3519,
+        "chars": 3519,
+        "lines": 1,
+        "o200k_base": 1066,
+        "cl100k_base": 1065
+      },
+      "content": {
+        "bytes": 2993,
+        "chars": 2993,
+        "lines": 1,
+        "o200k_base": 931,
+        "cl100k_base": 911
+      },
+      "model_tool_call": {
+        "bytes": 122,
+        "chars": 122,
+        "lines": 1,
+        "o200k_base": 49,
+        "cl100k_base": 49
+      },
+      "elapsed_ms": 7.17
+    },
+    "error_timeline": {
+      "tool": "hits",
+      "arguments": {
+        "query": "{namespace=\"shop\"} level:error",
+        "start": "2026-12-28T14:00:00Z",
+        "end": "2026-12-28T15:00:00Z",
+        "step": "5m"
+      },
+      "request": {
+        "bytes": 201,
+        "chars": 201,
+        "lines": 1,
+        "o200k_base": 75,
+        "cl100k_base": 75
+      },
+      "response": {
+        "bytes": 490,
+        "chars": 490,
+        "lines": 1,
+        "o200k_base": 245,
+        "cl100k_base": 244
+      },
+      "content": {
+        "bytes": 382,
+        "chars": 382,
+        "lines": 1,
+        "o200k_base": 213,
+        "cl100k_base": 211
+      },
+      "model_tool_call": {
+        "bytes": 144,
+        "chars": 144,
+        "lines": 1,
+        "o200k_base": 55,
+        "cl100k_base": 55
+      },
+      "elapsed_ms": 1.73
+    },
+    "service_level_counts": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\"} | stats by (service, level) count() as total | sort by (service, level)",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 250,
+        "chars": 250,
+        "lines": 1,
+        "o200k_base": 88,
+        "cl100k_base": 87
+      },
+      "response": {
+        "bytes": 1165,
+        "chars": 1165,
+        "lines": 1,
+        "o200k_base": 285,
+        "cl100k_base": 284
+      },
+      "content": {
+        "bytes": 870,
+        "chars": 870,
+        "lines": 17,
+        "o200k_base": 225,
+        "cl100k_base": 225
+      },
+      "model_tool_call": {
+        "bytes": 193,
+        "chars": 193,
+        "lines": 1,
+        "o200k_base": 68,
+        "cl100k_base": 67
+      },
+      "elapsed_ms": 1.65
+    },
+    "service_level_stats_query": {
+      "tool": "stats_query",
+      "arguments": {
+        "query": "_time:[2026-12-28T14:30:00Z, 2026-12-28T14:40:00Z) {namespace=\"shop\"} | stats by (service, level) count() as total",
+        "time": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 250,
+        "chars": 250,
+        "lines": 1,
+        "o200k_base": 97,
+        "cl100k_base": 97
+      },
+      "response": {
+        "bytes": 2055,
+        "chars": 2055,
+        "lines": 1,
+        "o200k_base": 556,
+        "cl100k_base": 555
+      },
+      "content": {
+        "bytes": 1663,
+        "chars": 1663,
+        "lines": 1,
+        "o200k_base": 479,
+        "cl100k_base": 461
+      },
+      "model_tool_call": {
+        "bytes": 193,
+        "chars": 193,
+        "lines": 1,
+        "o200k_base": 77,
+        "cl100k_base": 77
+      },
+      "elapsed_ms": 1.95
+    },
+    "before_error_counts": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\"} level:error | stats by (service) count() as errors | sort by (service)",
+        "start": "2026-12-28T14:20:00Z",
+        "end": "2026-12-28T14:30:00Z"
+      },
+      "request": {
+        "bytes": 250,
+        "chars": 250,
+        "lines": 1,
+        "o200k_base": 86,
+        "cl100k_base": 85
+      },
+      "response": {
+        "bytes": 164,
+        "chars": 164,
+        "lines": 1,
+        "o200k_base": 48,
+        "cl100k_base": 47
+      },
+      "content": {
+        "bytes": 71,
+        "chars": 71,
+        "lines": 2,
+        "o200k_base": 18,
+        "cl100k_base": 18
+      },
+      "model_tool_call": {
+        "bytes": 192,
+        "chars": 192,
+        "lines": 1,
+        "o200k_base": 66,
+        "cl100k_base": 65
+      },
+      "elapsed_ms": 0.95
+    },
+    "top_errors": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\"} level:error | collapse_nums at _msg | stats by (service, _msg) count() as total | sort by (total desc, service) | limit 10",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 302,
+        "chars": 302,
+        "lines": 1,
+        "o200k_base": 102,
+        "cl100k_base": 102
+      },
+      "response": {
+        "bytes": 746,
+        "chars": 746,
+        "lines": 1,
+        "o200k_base": 213,
+        "cl100k_base": 212
+      },
+      "content": {
+        "bytes": 558,
+        "chars": 558,
+        "lines": 5,
+        "o200k_base": 157,
+        "cl100k_base": 157
+      },
+      "model_tool_call": {
+        "bytes": 244,
+        "chars": 244,
+        "lines": 1,
+        "o200k_base": 82,
+        "cl100k_base": 82
+      },
+      "elapsed_ms": 4.2
+    },
+    "slow_db": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\",service=\"payments\"} db:postgres-payments | stats by (service, version, pool_max) count() as queries, avg(duration_ms) as avg_ms, max(duration_ms) as max_ms | sort by (version)",
+        "start": "2026-12-28T14:00:00Z",
+        "end": "2026-12-28T15:00:00Z"
+      },
+      "request": {
+        "bytes": 356,
+        "chars": 356,
+        "lines": 1,
+        "o200k_base": 114,
+        "cl100k_base": 113
+      },
+      "response": {
+        "bytes": 504,
+        "chars": 504,
+        "lines": 1,
+        "o200k_base": 151,
+        "cl100k_base": 150
+      },
+      "content": {
+        "bytes": 354,
+        "chars": 354,
+        "lines": 3,
+        "o200k_base": 119,
+        "cl100k_base": 119
+      },
+      "model_tool_call": {
+        "bytes": 298,
+        "chars": 298,
+        "lines": 1,
+        "o200k_base": 94,
+        "cl100k_base": 93
+      },
+      "elapsed_ms": 2.11
+    },
+    "deployments": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\"} event:deployment | sort by (_time) | fields _time, service, _msg",
+        "start": "2026-12-28T14:00:00Z",
+        "end": "2026-12-28T15:00:00Z",
+        "limit": 10
+      },
+      "request": {
+        "bytes": 255,
+        "chars": 255,
+        "lines": 1,
+        "o200k_base": 90,
+        "cl100k_base": 90
+      },
+      "response": {
+        "bytes": 365,
+        "chars": 365,
+        "lines": 1,
+        "o200k_base": 119,
+        "cl100k_base": 118
+      },
+      "content": {
+        "bytes": 264,
+        "chars": 264,
+        "lines": 2,
+        "o200k_base": 89,
+        "cl100k_base": 89
+      },
+      "model_tool_call": {
+        "bytes": 197,
+        "chars": 197,
+        "lines": 1,
+        "o200k_base": 70,
+        "cl100k_base": 70
+      },
+      "elapsed_ms": 1.23
+    },
+    "first_payment_error": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\",service=\"payments\"} level:error | sort by (_time) | limit 1 | fields _time, service, version, _msg, trace_id",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z",
+        "limit": 1
+      },
+      "request": {
+        "bytes": 299,
+        "chars": 299,
+        "lines": 1,
+        "o200k_base": 102,
+        "cl100k_base": 102
+      },
+      "response": {
+        "bytes": 305,
+        "chars": 305,
+        "lines": 1,
+        "o200k_base": 96,
+        "cl100k_base": 95
+      },
+      "content": {
+        "bytes": 209,
+        "chars": 209,
+        "lines": 1,
+        "o200k_base": 68,
+        "cl100k_base": 68
+      },
+      "model_tool_call": {
+        "bytes": 241,
+        "chars": 241,
+        "lines": 1,
+        "o200k_base": 82,
+        "cl100k_base": 82
+      },
+      "elapsed_ms": 1.83
+    },
+    "trace": {
+      "tool": "query",
+      "arguments": {
+        "query": "{namespace=\"shop\"} trace_id:\"f77492323b1dc8d4\" | sort by (_time) | fields _time, service, level, _msg",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:31:00Z",
+        "limit": 20
+      },
+      "request": {
+        "bytes": 275,
+        "chars": 275,
+        "lines": 1,
+        "o200k_base": 103,
+        "cl100k_base": 103
+      },
+      "response": {
+        "bytes": 771,
+        "chars": 771,
+        "lines": 1,
+        "o200k_base": 227,
+        "cl100k_base": 226
+      },
+      "content": {
+        "bytes": 628,
+        "chars": 628,
+        "lines": 4,
+        "o200k_base": 193,
+        "cl100k_base": 193
+      },
+      "model_tool_call": {
+        "bytes": 217,
+        "chars": 217,
+        "lines": 1,
+        "o200k_base": 83,
+        "cl100k_base": 83
+      },
+      "elapsed_ms": 1.28
+    },
+    "mcp_default_raw_query": {
+      "tool": "query",
+      "arguments": {
+        "query": "*",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z"
+      },
+      "request": {
+        "bytes": 160,
+        "chars": 160,
+        "lines": 1,
+        "o200k_base": 63,
+        "cl100k_base": 63
+      },
+      "response": {
+        "bytes": 502902,
+        "chars": 502902,
+        "lines": 1,
+        "o200k_base": 157616,
+        "cl100k_base": 157554
+      },
+      "content": {
+        "bytes": 436367,
+        "chars": 436367,
+        "lines": 1000,
+        "o200k_base": 148590,
+        "cl100k_base": 148265
+      },
+      "model_tool_call": {
+        "bytes": 102,
+        "chars": 102,
+        "lines": 1,
+        "o200k_base": 43,
+        "cl100k_base": 43
+      },
+      "elapsed_ms": 20.81
+    },
+    "mcp_100_raw_query": {
+      "tool": "query",
+      "arguments": {
+        "query": "*",
+        "start": "2026-12-28T14:30:00Z",
+        "end": "2026-12-28T14:40:00Z",
+        "limit": 100
+      },
+      "request": {
+        "bytes": 172,
+        "chars": 172,
+        "lines": 1,
+        "o200k_base": 67,
+        "cl100k_base": 67
+      },
+      "response": {
+        "bytes": 50689,
+        "chars": 50689,
+        "lines": 1,
+        "o200k_base": 15817,
+        "cl100k_base": 15810
+      },
+      "content": {
+        "bytes": 43962,
+        "chars": 43962,
+        "lines": 100,
+        "o200k_base": 14891,
+        "cl100k_base": 14864
+      },
+      "model_tool_call": {
+        "bytes": 114,
+        "chars": 114,
+        "lines": 1,
+        "o200k_base": 47,
+        "cl100k_base": 47
+      },
+      "elapsed_ms": 5.63
+    }
+  },
+  "scenarios": {
+    "mcp_targeted_no_skill": {
+      "calls": [
+        "discover_stream_fields",
+        "discover_namespaces",
+        "discover_fields",
+        "before_error_counts",
+        "error_timeline",
+        "service_level_counts",
+        "top_errors",
+        "slow_db",
+        "deployments",
+        "first_payment_error",
+        "trace"
+      ],
+      "skills": [],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 4052,
+        "chars": 4052,
+        "lines": 38,
+        "o200k_base": 1295,
+        "cl100k_base": 1290
+      },
+      "model_tool_calls": {
+        "bytes": 2104,
+        "chars": 2104,
+        "lines": 11,
+        "o200k_base": 743,
+        "cl100k_base": 740
+      },
+      "jsonrpc_calls": {
+        "bytes": 8317,
+        "chars": 8317,
+        "lines": 22,
+        "o200k_base": 2659,
+        "cl100k_base": 2645
+      },
+      "skills_size": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 23781,
+        "chars": 23767,
+        "lines": 61,
+        "o200k_base": 7041,
+        "cl100k_base": 6917
+      },
+      "jsonrpc_total": {
+        "bytes": 28224,
+        "chars": 28210,
+        "lines": 25,
+        "o200k_base": 8353,
+        "cl100k_base": 8192
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.907,
+          "cl100k_base": 99.908
+        },
+        "incident_window": {
+          "o200k_base": 99.466,
+          "cl100k_base": 99.474
+        },
+        "grep_errors": {
+          "o200k_base": 98.961,
+          "cl100k_base": 98.979
+        },
+        "grep_trace": {
+          "o200k_base": -1511.213,
+          "cl100k_base": -1482.838
+        }
+      }
+    },
+    "mcp_targeted_query_skill": {
+      "calls": [
+        "discover_stream_fields",
+        "discover_namespaces",
+        "discover_fields",
+        "before_error_counts",
+        "error_timeline",
+        "service_level_counts",
+        "top_errors",
+        "slow_db",
+        "deployments",
+        "first_payment_error",
+        "trace"
+      ],
+      "skills": [
+        "plugins/query/skills/victorialogs-query/SKILL.md"
+      ],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 4052,
+        "chars": 4052,
+        "lines": 38,
+        "o200k_base": 1295,
+        "cl100k_base": 1290
+      },
+      "model_tool_calls": {
+        "bytes": 2104,
+        "chars": 2104,
+        "lines": 11,
+        "o200k_base": 743,
+        "cl100k_base": 740
+      },
+      "jsonrpc_calls": {
+        "bytes": 8317,
+        "chars": 8317,
+        "lines": 22,
+        "o200k_base": 2659,
+        "cl100k_base": 2645
+      },
+      "skills_size": {
+        "bytes": 10724,
+        "chars": 10712,
+        "lines": 282,
+        "o200k_base": 3150,
+        "cl100k_base": 3129
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 34505,
+        "chars": 34479,
+        "lines": 343,
+        "o200k_base": 10191,
+        "cl100k_base": 10046
+      },
+      "jsonrpc_total": {
+        "bytes": 38948,
+        "chars": 38922,
+        "lines": 307,
+        "o200k_base": 11503,
+        "cl100k_base": 11321
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.865,
+          "cl100k_base": 99.866
+        },
+        "incident_window": {
+          "o200k_base": 99.227,
+          "cl100k_base": 99.236
+        },
+        "grep_errors": {
+          "o200k_base": 98.496,
+          "cl100k_base": 98.517
+        },
+        "grep_trace": {
+          "o200k_base": -2232.037,
+          "cl100k_base": -2198.856
+        }
+      }
+    },
+    "mcp_targeted_two_skills": {
+      "calls": [
+        "discover_stream_fields",
+        "discover_namespaces",
+        "discover_fields",
+        "before_error_counts",
+        "error_timeline",
+        "service_level_counts",
+        "top_errors",
+        "slow_db",
+        "deployments",
+        "first_payment_error",
+        "trace",
+        "discover_facets"
+      ],
+      "skills": [
+        "plugins/query/skills/victorialogs-query/SKILL.md",
+        "plugins/diagnostics/skills/investigating-with-observability/SKILL.md",
+        "plugins/diagnostics/skills/investigating-with-observability/agents/logs-discovery.md"
+      ],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 7045,
+        "chars": 7045,
+        "lines": 39,
+        "o200k_base": 2226,
+        "cl100k_base": 2201
+      },
+      "model_tool_calls": {
+        "bytes": 2226,
+        "chars": 2226,
+        "lines": 12,
+        "o200k_base": 792,
+        "cl100k_base": 789
+      },
+      "jsonrpc_calls": {
+        "bytes": 12015,
+        "chars": 12015,
+        "lines": 24,
+        "o200k_base": 3794,
+        "cl100k_base": 3779
+      },
+      "skills_size": {
+        "bytes": 34903,
+        "chars": 34787,
+        "lines": 820,
+        "o200k_base": 9214,
+        "cl100k_base": 9157
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 61799,
+        "chars": 61669,
+        "lines": 883,
+        "o200k_base": 17235,
+        "cl100k_base": 17034
+      },
+      "jsonrpc_total": {
+        "bytes": 66825,
+        "chars": 66695,
+        "lines": 847,
+        "o200k_base": 18702,
+        "cl100k_base": 18483
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.771,
+          "cl100k_base": 99.772
+        },
+        "incident_window": {
+          "o200k_base": 98.692,
+          "cl100k_base": 98.704
+        },
+        "grep_errors": {
+          "o200k_base": 97.456,
+          "cl100k_base": 97.485
+        },
+        "grep_trace": {
+          "o200k_base": -3843.936,
+          "cl100k_base": -3797.941
+        }
+      }
+    },
+    "mcp_targeted_all_relevant_references": {
+      "calls": [
+        "discover_stream_fields",
+        "discover_namespaces",
+        "discover_fields",
+        "before_error_counts",
+        "error_timeline",
+        "service_level_counts",
+        "top_errors",
+        "slow_db",
+        "deployments",
+        "first_payment_error",
+        "trace",
+        "discover_facets"
+      ],
+      "skills": [
+        "plugins/query/skills/victorialogs-query/SKILL.md",
+        "plugins/diagnostics/skills/investigating-with-observability/SKILL.md",
+        "plugins/diagnostics/skills/investigating-with-observability/agents/logs-discovery.md",
+        "plugins/query/skills/victorialogs-query/references/api-reference.md"
+      ],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 7045,
+        "chars": 7045,
+        "lines": 39,
+        "o200k_base": 2226,
+        "cl100k_base": 2201
+      },
+      "model_tool_calls": {
+        "bytes": 2226,
+        "chars": 2226,
+        "lines": 12,
+        "o200k_base": 792,
+        "cl100k_base": 789
+      },
+      "jsonrpc_calls": {
+        "bytes": 12015,
+        "chars": 12015,
+        "lines": 24,
+        "o200k_base": 3794,
+        "cl100k_base": 3779
+      },
+      "skills_size": {
+        "bytes": 46418,
+        "chars": 46276,
+        "lines": 1197,
+        "o200k_base": 12675,
+        "cl100k_base": 12600
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 73314,
+        "chars": 73158,
+        "lines": 1260,
+        "o200k_base": 20696,
+        "cl100k_base": 20477
+      },
+      "jsonrpc_total": {
+        "bytes": 78340,
+        "chars": 78184,
+        "lines": 1224,
+        "o200k_base": 22163,
+        "cl100k_base": 21926
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.726,
+          "cl100k_base": 99.726
+        },
+        "incident_window": {
+          "o200k_base": 98.43,
+          "cl100k_base": 98.442
+        },
+        "grep_errors": {
+          "o200k_base": 96.945,
+          "cl100k_base": 96.977
+        },
+        "grep_trace": {
+          "o200k_base": -4635.927,
+          "cl100k_base": -4585.812
+        }
+      }
+    },
+    "mcp_reduced_query_skill": {
+      "calls": [
+        "discover_stream_fields",
+        "discover_namespaces",
+        "discover_fields",
+        "before_error_counts",
+        "error_timeline",
+        "service_level_counts",
+        "top_errors",
+        "slow_db",
+        "deployments",
+        "first_payment_error",
+        "trace"
+      ],
+      "skills": [
+        "plugins/query/skills/victorialogs-query/SKILL.md"
+      ],
+      "tool_set": "mcp-victorialogs-reduced",
+      "response_content": {
+        "bytes": 4052,
+        "chars": 4052,
+        "lines": 38,
+        "o200k_base": 1295,
+        "cl100k_base": 1290
+      },
+      "model_tool_calls": {
+        "bytes": 2104,
+        "chars": 2104,
+        "lines": 11,
+        "o200k_base": 743,
+        "cl100k_base": 740
+      },
+      "jsonrpc_calls": {
+        "bytes": 8317,
+        "chars": 8317,
+        "lines": 22,
+        "o200k_base": 2659,
+        "cl100k_base": 2645
+      },
+      "skills_size": {
+        "bytes": 10724,
+        "chars": 10712,
+        "lines": 282,
+        "o200k_base": 3150,
+        "cl100k_base": 3129
+      },
+      "tool_definitions": {
+        "bytes": 7340,
+        "chars": 7340,
+        "lines": 1,
+        "o200k_base": 2198,
+        "cl100k_base": 2144
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 25205,
+        "chars": 25181,
+        "lines": 343,
+        "o200k_base": 7575,
+        "cl100k_base": 7495
+      },
+      "jsonrpc_total": {
+        "bytes": 28549,
+        "chars": 28525,
+        "lines": 307,
+        "o200k_base": 8578,
+        "cl100k_base": 8478
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.9,
+          "cl100k_base": 99.9
+        },
+        "incident_window": {
+          "o200k_base": 99.425,
+          "cl100k_base": 99.43
+        },
+        "grep_errors": {
+          "o200k_base": 98.882,
+          "cl100k_base": 98.893
+        },
+        "grep_trace": {
+          "o200k_base": -1633.41,
+          "cl100k_base": -1615.103
+        }
+      }
+    },
+    "mcp_small_trace_no_skill": {
+      "calls": [
+        "trace"
+      ],
+      "skills": [],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 628,
+        "chars": 628,
+        "lines": 4,
+        "o200k_base": 193,
+        "cl100k_base": 193
+      },
+      "model_tool_calls": {
+        "bytes": 217,
+        "chars": 217,
+        "lines": 1,
+        "o200k_base": 83,
+        "cl100k_base": 83
+      },
+      "jsonrpc_calls": {
+        "bytes": 1046,
+        "chars": 1046,
+        "lines": 2,
+        "o200k_base": 330,
+        "cl100k_base": 329
+      },
+      "skills_size": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 18470,
+        "chars": 18456,
+        "lines": 17,
+        "o200k_base": 5279,
+        "cl100k_base": 5163
+      },
+      "jsonrpc_total": {
+        "bytes": 20953,
+        "chars": 20939,
+        "lines": 5,
+        "o200k_base": 6024,
+        "cl100k_base": 5876
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.93,
+          "cl100k_base": 99.931
+        },
+        "incident_window": {
+          "o200k_base": 99.6,
+          "cl100k_base": 99.607
+        },
+        "grep_errors": {
+          "o200k_base": 99.221,
+          "cl100k_base": 99.238
+        },
+        "grep_trace": {
+          "o200k_base": -1108.009,
+          "cl100k_base": -1081.465
+        }
+      }
+    },
+    "mcp_small_trace_query_skill": {
+      "calls": [
+        "trace"
+      ],
+      "skills": [
+        "plugins/query/skills/victorialogs-query/SKILL.md"
+      ],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 628,
+        "chars": 628,
+        "lines": 4,
+        "o200k_base": 193,
+        "cl100k_base": 193
+      },
+      "model_tool_calls": {
+        "bytes": 217,
+        "chars": 217,
+        "lines": 1,
+        "o200k_base": 83,
+        "cl100k_base": 83
+      },
+      "jsonrpc_calls": {
+        "bytes": 1046,
+        "chars": 1046,
+        "lines": 2,
+        "o200k_base": 330,
+        "cl100k_base": 329
+      },
+      "skills_size": {
+        "bytes": 10724,
+        "chars": 10712,
+        "lines": 282,
+        "o200k_base": 3150,
+        "cl100k_base": 3129
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 29194,
+        "chars": 29168,
+        "lines": 299,
+        "o200k_base": 8429,
+        "cl100k_base": 8292
+      },
+      "jsonrpc_total": {
+        "bytes": 31677,
+        "chars": 31651,
+        "lines": 287,
+        "o200k_base": 9174,
+        "cl100k_base": 9005
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 99.888,
+          "cl100k_base": 99.889
+        },
+        "incident_window": {
+          "o200k_base": 99.361,
+          "cl100k_base": 99.369
+        },
+        "grep_errors": {
+          "o200k_base": 98.756,
+          "cl100k_base": 98.776
+        },
+        "grep_trace": {
+          "o200k_base": -1828.833,
+          "cl100k_base": -1797.483
+        }
+      }
+    },
+    "mcp_default_raw_no_skill": {
+      "calls": [
+        "mcp_default_raw_query"
+      ],
+      "skills": [],
+      "tool_set": "mcp-victorialogs",
+      "response_content": {
+        "bytes": 436367,
+        "chars": 436367,
+        "lines": 1000,
+        "o200k_base": 148590,
+        "cl100k_base": 148265
+      },
+      "model_tool_calls": {
+        "bytes": 102,
+        "chars": 102,
+        "lines": 1,
+        "o200k_base": 43,
+        "cl100k_base": 43
+      },
+      "jsonrpc_calls": {
+        "bytes": 503062,
+        "chars": 503062,
+        "lines": 2,
+        "o200k_base": 157679,
+        "cl100k_base": 157617
+      },
+      "skills_size": {
+        "bytes": 0,
+        "chars": 0,
+        "lines": 0,
+        "o200k_base": 0,
+        "cl100k_base": 0
+      },
+      "tool_definitions": {
+        "bytes": 16640,
+        "chars": 16638,
+        "lines": 1,
+        "o200k_base": 4814,
+        "cl100k_base": 4695
+      },
+      "server_instructions": {
+        "bytes": 985,
+        "chars": 973,
+        "lines": 11,
+        "o200k_base": 189,
+        "cl100k_base": 192
+      },
+      "context_total": {
+        "bytes": 454094,
+        "chars": 454080,
+        "lines": 1013,
+        "o200k_base": 153636,
+        "cl100k_base": 153195
+      },
+      "jsonrpc_total": {
+        "bytes": 522969,
+        "chars": 522955,
+        "lines": 5,
+        "o200k_base": 163373,
+        "cl100k_base": 163164
+      },
+      "reduction_percent": {
+        "full_dataset": {
+          "o200k_base": 97.963,
+          "cl100k_base": 97.953
+        },
+        "incident_window": {
+          "o200k_base": 88.345,
+          "cl100k_base": 88.345
+        },
+        "grep_errors": {
+          "o200k_base": 77.325,
+          "cl100k_base": 77.383
+        },
+        "grep_trace": {
+          "o200k_base": -35056.979,
+          "cl100k_base": -34956.064
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "victorialogs_exit_code": 0,
+    "victorialogs_stopped": true,
+    "mcp_all_stopped": true,
+    "temporary_storage_removed": true
+  }
+}
