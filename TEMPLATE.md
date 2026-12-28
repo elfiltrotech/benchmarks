@@ -4,17 +4,17 @@ Copia esta plantilla a `benchmarks/<slug>/README.md` y completa cada sección co
 
 Sustituye los marcadores entre corchetes. Borra las notas en cursiva antes de publicar.
 
-Escribe en español directo, como si le explicaras la prueba a otro desarrollador. Usa primera persona del plural: probamos, corrimos, medimos. Explica la jerga la primera vez que aparezca. Conserva cada número, versión, hash, comando y limitación.
+Escribe como si le contaras la prueba a otro desarrollador: qué corriste, qué salió y de qué hay que cuidarse. Usa primera persona del plural cuando hables de la prueba. Si un término técnico hace falta, mételo en la frase con pocas palabras llanas, o explícalo una sola vez en la sección que corresponda. No dejes definiciones sueltas en tablas, tarjetas ni en mitad de un resultado. Conserva cada número, versión, hash, comando y limitación.
 
 ---
 
 # [Nombre de la herramienta]: [pregunta que responde la prueba]
 
-Prueba realizada el [día] de [mes] de [año] (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+[día] de [mes] de [año] · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-[Tres a seis frases. Primera frase: la cifra principal verificada. Segunda: el escenario exacto. Tercera: la limitación que más cambia la interpretación.]
+[Tres a seis frases. Primera: la cifra principal. Segunda: el escenario exacto. Tercera: la limitación que más cambia cómo se lee el resultado.]
 
 Hallazgo principal: **[cifra]**.
 Limitación principal: **[limitación]**.
@@ -37,7 +37,7 @@ Detalle capturado: [`results/environment.txt`](results/environment.txt).
 
 ## Carga de trabajo
 
-Declara de forma explícita si cada carga es **sintética** o **real**.
+Di con claridad si cada carga es **sintética** o **real**.
 
 | Elemento | Tipo | Tamaño | Semilla / origen | SHA-256 |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ Hashes de artefactos externos:
 - [`results/environment.txt`](results/environment.txt): entorno
 - [`scripts/`](scripts/): scripts de la prueba
 - `[slug]-chart.png`: gráfica
-- `[slug]-terminal.png`: recreación de consola con salidas reales
+- `[slug]-terminal.png`: recreación de consola con salidas reales, no una captura del escritorio
 
 ## Imágenes
 
@@ -118,5 +118,5 @@ Hashes de artefactos externos:
 - [ ] No hay nombres internos de máquina, usuarios locales ni rutas `/workspace` o `/home/...` en el README.
 - [ ] `SHA256SUMS` cubre README, PNG, scripts y resultados publicados.
 - [ ] La gráfica y la consola están enlazadas con rutas relativas.
-- [ ] El README usa primera persona del plural y explica la jerga la primera vez.
+- [ ] La prosa cuenta la prueba; no deja definiciones de diccionario en tablas ni tarjetas.
 - [ ] Si un script genera el informe, escribe a un archivo aparte y no pisa este README.

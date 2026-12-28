@@ -1,12 +1,12 @@
 # Sculta frente a Blender: modelado de una placa en Linux
 
-Corrimos esta prueba el 28 de diciembre de 2026, entre las 12:14 y las 12:15 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+28 de diciembre de 2026, entre las 12:14 y las 12:15, hora de Nueva York · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-Sculta 0.5.1 tardó **6,200 ms** en iniciar un proceso nuevo, generar una placa con cinco agujeros y exportarla a GLB. GLB es un formato de malla 3D. Blender 5.3.0, con el solucionador MANIFOLD, tardó **675,239 ms**. La relación medida es **108,91×**. La RAM pico fue 5,26 MiB frente a 302,32 MiB.
+Sculta 0.5.1 tardó **6,200 ms** en abrir un proceso nuevo, generar una placa con cinco agujeros y exportarla a GLB. Blender 5.3.0, con el solucionador MANIFOLD, tardó **675,239 ms**. La relación medida es **108,91×**. La RAM pico fue 5,26 MiB frente a 302,32 MiB.
 
-El CLI de Sculta ocupa **7,346 MB**. El anuncio viral habla de unos 1,2–5 MB. Sculta no sustituye el render fotorrealista, el esculpido orgánico ni la animación de Blender.
+El CLI de Sculta ocupa **7,346 MB**. El anuncio viral habla de unos 1,2–5 MB. Sculta no cubre el render fotorrealista, el esculpido orgánico ni la animación de Blender.
 
 ![Gráfica Sculta](sculta-chart.png)
 
@@ -28,7 +28,7 @@ El CLI de Sculta ocupa **7,346 MB**. El anuncio viral habla de unos 1,2–5 MB. 
 | `sculta-mcp` | 7.104.552 | 7,105 | `c771a2962128d35d452a2ceef003aed8840d7ad2ab6606b237b83002280774d4` |
 | `sculta-server` | 6.830.056 | 6,830 | `98bceb8e4a5f3aafa445ae738e06ad2eacbc70f1b00d600180a88f70da8a8fce` |
 
-CLI + MCP: 14.450.736 bytes. MCP es el protocolo con el que un agente llama herramientas.
+CLI + MCP: 14.450.736 bytes.
 
 Blender **5.3.0**, build `02f0899d78e3`, distribución oficial portable Linux x86_64.
 
@@ -36,21 +36,21 @@ Blender **5.3.0**, build `02f0899d78e3`, distribución oficial portable Linux x8
 - Distribución extraída: 1.304.768.707 bytes
 - Ejecutable: 196.737.184 bytes
 
-La comparación de disco enfrenta un ejecutable especializado con una suite 3D completa.
+En disco comparamos un ejecutable especializado con una suite 3D completa.
 
 ## Entorno
 
-Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Carga media de 1 minuto: 1,84 al inicio y 2,22 al final. Detalle en [`results/environment.txt`](results/environment.txt).
+Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. La carga media de 1 minuto fue 1,84 al inicio y 2,22 al final. El detalle está en [`results/environment.txt`](results/environment.txt).
 
 ## Pieza y método
 
-Carga **sintética**, tomada del ejemplo del README de Sculta: placa de **4 × 2 × 0,4 m**, agujero central de radio 0,5 m y cuatro agujeros de radio 0,25 m. Cilindros de 32 segmentos.
+La carga es **sintética** y sale del ejemplo del README de Sculta: placa de **4 × 2 × 0,4 m**, agujero central de radio 0,5 m y cuatro agujeros de radio 0,25 m. Cilindros de 32 segmentos.
 
-Segunda carga, solo en Sculta: brida con 73 agujeros, 4.928 vértices únicos y 10.144 triángulos. Script: [`artifacts/flange72.sculta`](artifacts/flange72.sculta).
+La segunda carga, solo en Sculta, es una brida con 73 agujeros, 4.928 vértices únicos y 10.144 triángulos. Script: [`artifacts/flange72.sculta`](artifacts/flange72.sculta).
 
-- 11 ejecuciones medidas, 1 de calentamiento, orden intercalado
+- 11 ejecuciones medidas, 1 de calentamiento, en orden intercalado
 - El tiempo incluye crear el proceso, generar la pieza y escribir el archivo
-- RAM en otras 11 ejecuciones con `/usr/bin/time -v`
+- La RAM se midió en otras 11 ejecuciones con `/usr/bin/time -v`
 - No vaciamos las cachés del sistema
 - Todas las salidas repetidas de cada caso tuvieron el mismo SHA-256
 
@@ -79,11 +79,11 @@ Con MANIFOLD, Blender usó 57,5 veces la RAM de Sculta. Con EXACT, la relación 
 | Sculta MCP persistente: eval + exportación GLB | 1,406 |
 | Blender persistente: reiniciar escena + generar + exportar GLB | 68,600 |
 
-La relación fue **48,8×**. La comparación no es perfectamente simétrica: en MCP, el reinicio de la escena quedó fuera del tiempo medido.
+La relación fue **48,8×**. La comparación no queda del todo pareja: en MCP, el reinicio de la escena no entró en el tiempo medido.
 
 ## Verificación de mallas
 
-GLB, STL, OBJ y 3MF de Sculta son mallas cerradas, con orientación consistente, sin triángulos degenerados y con característica de Euler −8. Dimensiones: 4 × 2 × 0,4 m. Volumen: **2,575711 m³**. El volumen ideal con cilindros circulares es 2,571681 m³.
+Los GLB, STL, OBJ y 3MF de Sculta son mallas cerradas, con orientación consistente, sin triángulos degenerados y con característica de Euler −8. Dimensiones: 4 × 2 × 0,4 m. Volumen: **2,575711 m³**. El volumen ideal con cilindros circulares es 2,571681 m³.
 
 Hashes de los archivos exportados en la corrida original (los binarios GLB/STL no se redistribuyen aquí):
 
@@ -101,17 +101,17 @@ Blender importó el GLB de Sculta con 0 aristas no manifold. El STEP contiene un
 
 ## MCP
 
-`sculta-mcp` devolvió 4 herramientas: `eval`, `inspect`, `tx` y `export`. El GLB generado por MCP es idéntico byte a byte al del CLI.
+`sculta-mcp` devolvió 4 herramientas: `eval`, `inspect`, `tx` y `export`. El GLB que genera MCP es idéntico byte a byte al del CLI.
 
 ## Limitaciones
 
-- Una pieza sencilla y una brida. No medimos escenas grandes ni renderizado final.
-- Cada medición lanza un proceso nuevo. Reutilizar Blender reduce mucho su tiempo.
-- El tamaño del CLI (7,346 MB) supera el rango 1,2–5 MB del anuncio viral y también el rango 5,7–7,2 MB del README de v0.5.1.
-- Sculta no ofrece editor interactivo, Cycles, Eevee, esculpido, rigging ni animación.
-- Exportar `.blend` requiere Blender.
+- Una pieza sencilla y una brida. No medimos escenas grandes ni el renderizado final.
+- Cada medición abre un proceso nuevo. Si reutilizas Blender, su tiempo baja mucho.
+- El CLI midió 7,346 MB, por encima del rango 1,2–5 MB del anuncio viral y también del rango 5,7–7,2 MB del README de v0.5.1.
+- Sculta no trae editor interactivo, Cycles, Eevee, esculpido, rigging ni animación.
+- Para exportar `.blend` hace falta Blender.
 - La brida de 73 agujeros no la medimos en Blender.
-- La imagen de consola es una recreación visual de salidas reales.
+- La imagen de consola recrea salidas reales; no es una captura del escritorio.
 
 ## Reproducir
 

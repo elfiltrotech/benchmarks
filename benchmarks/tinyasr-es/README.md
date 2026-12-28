@@ -1,16 +1,18 @@
 # TinyASR frente a faster-whisper en español
 
-Corrimos esta prueba el 28 de diciembre de 2026, de 11:40 a 11:42 (hora de Nueva York), para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+28 de diciembre de 2026, de 11:40 a 11:42, hora de Nueva York · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-En 5 audios en español (77,136 s, 182 palabras de referencia), TinyASR fue el modelo más pequeño, el más rápido, el de menor RAM pico y el de menor WER global: **6,59 %**, frente a 10,62 % de Whisper small, 13,92 % de Whisper base y 22,71 % de Whisper tiny. WER es el porcentaje de palabras mal transcritas. El tiempo total de TinyASR fue 1,95 s (RTF 0,0253; 39,6× tiempo real). RTF es el tiempo de proceso dividido por la duración del audio: por debajo de 1, va más rápido que el tiempo real.
+Pasamos 5 audios en español (77,136 s, 182 palabras de referencia) por TinyASR y por tres tamaños de Whisper. TinyASR fue el más pequeño, el más rápido, el que menos RAM pidió y el que menos palabras falló: WER **6,59 %**, frente a 10,62 % de Whisper small, 13,92 % de Whisper base y 22,71 % de Whisper tiny. Ese WER es el porcentaje de palabras que no coinciden con el texto de referencia. El tiempo total de TinyASR fue 1,95 s. El RTF, tiempo de proceso dividido por la duración del audio, quedó en 0,0253: unas 39,6× más rápido que escuchar el audio en tiempo real.
 
-TinyASR acertó el español cotidiano limpio y la única muestra humana. Falló en varios términos técnicos en inglés y empeoró al combinar esos términos con ruido.
+En español cotidiano limpio y en la única muestra humana, TinyASR acertó. Falló varios términos técnicos en inglés, y le fue peor cuando esos términos iban con ruido.
 
 ![Gráfica TinyASR](tinyasr-es-chart.png)
 
 ![Consola TinyASR](tinyasr-es-terminal.png)
+
+La imagen de consola recrea comandos y salidas reales. No es una captura del escritorio.
 
 ## Proyecto y versiones
 
@@ -18,11 +20,11 @@ El [post de @alvarombt](https://x.com/alvarombt/status/2137294007839396209) del 
 
 - Código: [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr), crate **0.1.0**, API 10, commit **`39021c5372df3d311c9968583c60331e03ab097b`**. Licencia **GPL-3.0-or-later**.
 - Pesos: [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR), revisión **`7a22af6ecb5b28aab96afb92be6b528b079a4d7d`**.
-- Paquete INT4 **en-es-it-pt**: inglés, español, italiano y portugués. Los 75 idiomas se distribuyen en varios paquetes.
+- Paquete INT4 **en-es-it-pt**: inglés, español, italiano y portugués. Los 75 idiomas vienen repartidos en varios paquetes.
 - TinyASR es una biblioteca sin CLI. Compilamos un ejecutable mínimo, `scripts/runner`, contra la API oficial de transcripción de archivos.
 - Comparación: faster-whisper 1.2.1 / CTranslate2 4.9.5, modelos multilingües de Systran, inferencia **int8** en CPU.
 
-Descargamos los modelos opcionales tinylid y tinypar y **no los usamos**.
+Bajamos los modelos opcionales tinylid y tinypar y **no los usamos**.
 
 ## Archivos de modelo
 
@@ -38,11 +40,11 @@ MB = 1.000.000 bytes.
 | models/whisper-base/model.bin | 145.217.532 | 145,22 | `d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9` |
 | models/whisper-small/model.bin | 483.546.902 | 483,55 | `3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671` |
 
-Hashes de audios y tokenizadores: [`results/SHA256SUMS`](results/SHA256SUMS). Los WAV no se redistribuyen en este repositorio; sus hashes permiten verificarlos al regenerarlos o recuperarlos.
+Los hashes de audios y tokenizadores están en [`results/SHA256SUMS`](results/SHA256SUMS). No redistribuimos los WAV; esos hashes sirven para comprobarlos si los regeneras o los recuperas.
 
 ## Entorno
 
-Debian GNU/Linux 13, kernel 6.12.115 x86_64, Intel Xeon 8 vCPU, 15 GiB de RAM, sin swap, solo CPU. Rust 1.101.0. Python 3.13.5. Detalle en [`results/environment.txt`](results/environment.txt).
+Debian GNU/Linux 13, kernel 6.12.115 x86_64, Intel Xeon 8 vCPU, 15 GiB de RAM, sin swap, solo CPU. Rust 1.101.0. Python 3.13.5. El detalle está en [`results/environment.txt`](results/environment.txt).
 
 ## Audios y referencias
 
@@ -56,9 +58,9 @@ WAV PCM 16 bits, 16 kHz, mono. Metadatos: [`audio/ground_truth.json`](audio/grou
 | 04_clean_noisy | 15,288 s | sintético + ruido real | Audio 01 + lluvia y teclado, SNR 5 dB |
 | 05_technical_noisy | 19,080 s | sintético + ruido real | Audio 03 + lluvia y teclado, SNR 5 dB |
 
-La muestra humana fue la primera entrada de FLEURS dev con duración de 8 a 16 segundos, elegida antes de ejecutar los modelos. Revisión de FLEURS: `70bb2e84b976b7e960aa89f1c648e09c59f894dd`.
+La muestra humana fue la primera entrada de FLEURS dev que duraba entre 8 y 16 segundos. La elegimos antes de correr los modelos. Revisión de FLEURS: `70bb2e84b976b7e960aa89f1c648e09c59f894dd`.
 
-El ruido proviene de [ESC-50](https://github.com/karolpiczak/ESC-50), commit `33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6`: `1-17367-A-10.wav` (lluvia) y `1-137-A-32.wav` (teclado). Licencia CC BY-NC 3.0.
+El ruido sale de [ESC-50](https://github.com/karolpiczak/ESC-50), commit `33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6`: `1-17367-A-10.wav` (lluvia) y `1-137-A-32.wav` (teclado). Licencia CC BY-NC 3.0.
 
 SHA-256 de los WAV:
 
@@ -70,14 +72,14 @@ SHA-256 de los WAV:
 
 ## Método
 
-- 4 modelos × 5 audios × 3 repeticiones = **60 ejecuciones**, secuenciales, cada una en un proceso nuevo.
+- 4 modelos × 5 audios × 3 repeticiones = **60 ejecuciones**, una detrás de otra, cada una en un proceso nuevo.
 - Mismos WAV, idioma fijo **es**, 4 hilos. Sin prompts ni sesgo de contexto.
 - TinyASR: beam 4, VAD Silero obligatorio.
 - faster-whisper: beam 5, `vad_filter=False`.
-- Todas las ejecuciones dentro de `unshare -Urn` y con modos offline de Hugging Face.
-- **Tiempo total**: proceso completo, incluido arranque y carga del modelo. Mediana por audio; la tabla suma las medianas de los cinco audios.
-- **WER principal**: acumulado de las **tres repeticiones** (`all_runs` en `results/summary.json`).
-- Normalización: Unicode NFKC, minúsculas, puntuación convertida en espacios. Se conservan las tildes.
+- Todas las ejecuciones dentro de `unshare -Urn` y con los modos offline de Hugging Face.
+- **Tiempo total**: el proceso entero, con arranque y carga del modelo. Tomamos la mediana por audio; la tabla suma las medianas de los cinco.
+- **WER principal**: el acumulado de las **tres repeticiones** (`all_runs` en `results/summary.json`).
+- Normalización: Unicode NFKC, minúsculas, puntuación pasada a espacios. Las tildes se quedan.
 
 ## Recursos
 
@@ -99,7 +101,7 @@ Valores exactos en [`results/summary.json`](results/summary.json): TinyASR `down
 | Whisper base | 1,59 % | 25,00 % | 17,07 % | 3,17 % | 30,08 % | 11,78 % | 16,47 % | 13,92 % | 5,61 % |
 | Whisper small | 1,59 % | 0,00 % | 18,70 % | 2,38 % | 24,39 % | 8,42 % | 13,25 % | 10,62 % | 3,34 % |
 
-CER es el porcentaje de caracteres mal transcritos. Lo publicamos junto al WER.
+El CER mira caracteres, no palabras. Lo publicamos al lado del WER porque un corte como «posgre SQL» dispara el WER aunque el texto se entienda.
 
 ### Variación entre repeticiones
 
@@ -110,18 +112,18 @@ CER es el porcentaje de caracteres mal transcritos. Lo publicamos junto al WER.
 | Whisper base | 17,03 % | 11,54 % | 13,19 % |
 | Whisper small | 10,44 % | 10,44 % | 10,99 % |
 
-Transcripciones literales: [`results/transcripts.md`](results/transcripts.md).
+Las transcripciones literales están en [`results/transcripts.md`](results/transcripts.md).
 
 ## Limitaciones
 
-- Muestra pequeña: tres textos, cinco audios y una sola grabación humana.
-- La mayoría del audio es sintético. La pronunciación de anglicismos por TTS puede perjudicar a todos los modelos.
-- El WER penaliza separaciones como «posgre SQL» u «Open Telemetry». El CER se incluye como medida complementaria.
-- No probamos Whisper Large v3. Esta prueba no confirma ni refuta esa comparación del post original.
+- La muestra es pequeña: tres textos, cinco audios y una sola grabación humana.
+- Casi todo el audio es sintético. Si el TTS pronuncia mal un anglicismo, eso puede perjudicar a todos los modelos.
+- El WER penaliza cortes como «posgre SQL» u «Open Telemetry». El CER va como medida complementaria.
+- No probamos Whisper Large v3. Esta prueba no confirma ni desmiente esa comparación del post original.
 - TinyASR es Rust nativo y faster-whisper usa Python/CTranslate2. En audios cortos, cargar el modelo en cada proceso pesa mucho.
-- La RAM pico de TinyASR (76,9 MiB) mide el proceso completo, no solo los pesos.
+- La RAM pico de TinyASR (76,9 MiB) mide el proceso entero, no solo los pesos.
 - No probamos streaming, otros acentos, un solo hilo ni el sesgo de contexto.
-- TinyASR requiere indicar el idioma o descargar tinylid. La licencia GPL-3.0-or-later importa si se integra en una aplicación distribuida.
+- TinyASR pide el idioma o hay que bajar tinylid. La licencia GPL-3.0-or-later importa si lo metes en una aplicación que vas a distribuir.
 
 ## Reproducir
 
@@ -147,7 +149,7 @@ done
 bash scripts/run_benchmark.sh
 ```
 
-Los WAV de esta corrida deben coincidir con los SHA-256 de arriba. Regenerar la síntesis con edge-tts puede producir bytes distintos. `scripts/make_readme.py`, que llama `run_benchmark.sh`, escribe `README.generated.md` y deja este README como está.
+Los WAV de esta corrida deben coincidir con los SHA-256 de arriba. Si regeneras la síntesis con edge-tts, los bytes pueden salir distintos. `scripts/make_readme.py`, que llama `run_benchmark.sh`, escribe `README.generated.md` y deja este README como está.
 
 ## Verificación
 

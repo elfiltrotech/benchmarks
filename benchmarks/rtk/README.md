@@ -1,12 +1,12 @@
 # rtk: reducción de salida de comandos en Linux
 
-Corrimos esta prueba el 28 de diciembre de 2026 (hora de Nueva York) para Filtro Digital ([@elfiltrotech](https://x.com/elfiltrotech)).
+28 de diciembre de 2026, hora de Nueva York · [Filtro Digital](https://x.com/elfiltrotech)
 
 ## Resumen
 
-En cuatro comandos, rtk 1.4.0 redujo la salida de **3.050 a 994 tokens: −67,41 %** con tiktoken `o200k_base`. Un token es la unidad con la que se parte el texto para medirlo. El total queda dentro del 60–90 % que se difunde, en la parte baja. Por comando, el ahorro fue de **57,07 % a 76,39 %**: `git status` quedó por debajo de 60 % y ninguno llegó a 90 %.
+Pasamos cuatro comandos por rtk 1.4.0 y medimos la salida con tiktoken `o200k_base`. Sin rtk eran **3.050 tokens**; con rtk, **994**: **−67,41 %**. El anuncio habla de un 60–90 %, y este total cae dentro, por la parte baja. Comando a comando el recorte fue de **57,07 % a 76,39 %**. `git status` no llegó al 60 %, y ninguno llegó al 90 %.
 
-rtk conservó los nombres de las pruebas fallidas y la línea del fallo. Recortó una de las dos diferencias de la aserción y 3 de los 5 niveles de la traza del `KeyError`.
+En pytest, rtk dejó los nombres de las pruebas fallidas y la línea del fallo. Recortó una de las dos diferencias de la aserción y 3 de los 5 niveles de la traza del `KeyError`.
 
 ![Gráfica rtk](rtk-chart.png)
 
@@ -22,23 +22,23 @@ rtk conservó los nombres de las pruebas fallidas y la línea del fallo. Recort�
 - Binario: 17.405.944 bytes. SHA-256: `4ee73ed576a0c1a5202d939aad45f80d03e2549f42a5151cbc3f68fd726ecb14`
 - Licencia: el CLI es **Apache-2.0**. El binario estándar incluye `rtk-engine` bajo **BUSL-1.1**. Existe `rtk-oss`, solo Apache-2.0; no lo probamos.
 
-El README oficial de esta versión dice «up to 90% less command output» y aclara que reducir la salida de comandos no equivale a reducir en la misma proporción el costo total de un agente.
+El README oficial de esta versión dice «up to 90% less command output» y aclara que recortar la salida de un comando no recorta en la misma proporción el costo total de un agente.
 
 ## Entorno
 
-Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Python 3.13.5, pytest 9.2.0, git 2.47.3, tiktoken 0.14.0. Detalle en [`results/environment.txt`](results/environment.txt).
+Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Python 3.13.5, pytest 9.2.0, git 2.47.3, tiktoken 0.14.0. El detalle está en [`results/environment.txt`](results/environment.txt).
 
 ## Escenario y método
 
-Carga **sintética**: repositorio Git local generado por `scripts/fixture.py`. Servicio pequeño de facturación en Python, **32 commits**, 3 cambios staged, 5 sin preparar y 6 entradas sin seguimiento.
+La carga del repositorio es **sintética**: la genera `scripts/fixture.py`. Es un servicio pequeño de facturación en Python, con **32 commits**, 3 cambios staged, 5 sin preparar y 6 entradas sin seguimiento.
 
-Suite real de pytest sobre ese repositorio: **14 pruebas, 12 correctas y 2 fallidas**.
+Encima de ese repositorio corre una suite real de pytest: **14 pruebas, 12 correctas y 2 fallidas**.
 
-- Ejecutamos cada comando sin rtk y con `rtk`, mismos argumentos.
-- Por variante: 1 ejecución inicial, 2 de calentamiento y **9 medidas**, orden alternado.
+- Cada comando salió sin rtk y con `rtk`, con los mismos argumentos.
+- Por variante: 1 ejecución inicial, 2 de calentamiento y **9 medidas**, en orden alternado.
 - Tokenizadores: `o200k_base` (principal) y `cl100k_base`.
-- El porcentaje global se calcula sobre la suma de tokens, no como promedio de porcentajes.
-- Configuración predeterminada de rtk, HOME temporal, sin hooks en el sistema.
+- El porcentaje global sale de la suma de tokens, no del promedio de porcentajes.
+- Dejamos la configuración por defecto de rtk, un HOME temporal y ningún hook en el sistema.
 
 ## Tokens: o200k_base
 
@@ -50,7 +50,7 @@ Suite real de pytest sobre ese repositorio: **14 pruebas, 12 correctas y 2 falli
 | `pytest -p no:cacheprovider` | 843 | 199 | 76,39 % | 3.532 → 644 | 81,77 % |
 | **Total** | **3.050** | **994** | **67,41 %** | **9.907 → 3.623** | **63,43 %** |
 
-En pytest con rtk, el conteo varió entre 198 y 200 tokens según el contenido y los tiempos que mostraba pytest. El resto de conteos fue idéntico en las 9 ejecuciones.
+En pytest con rtk el conteo se movió entre 198 y 200 tokens, según el texto y los tiempos que mostraba pytest. El resto de conteos fue igual en las 9 ejecuciones.
 
 ### cl100k_base
 
@@ -71,16 +71,16 @@ En pytest con rtk, el conteo varió entre 198 y 200 tokens según el contenido y
 | `ls -la` | 2,167 | 7,163 | +4,996 |
 | `pytest -p no:cacheprovider` | 215,012 | 210,917 | −4,095 |
 
-rtk añadió entre 4,2 y 6,1 ms a los tres comandos cortos. En pytest los rangos se superponen; esa diferencia no demuestra que rtk acelere las pruebas.
+En los tres comandos cortos, rtk sumó entre 4,2 y 6,1 ms. En pytest los rangos se pisan; esa diferencia no demuestra que rtk acelere las pruebas.
 
 ## Qué conserva y qué recorta en los tests
 
-Salida literal de `rtk pytest -p no:cacheprovider` en [`results/outputs/pytest.rtk.txt`](results/outputs/pytest.rtk.txt).
+La salida literal de `rtk pytest -p no:cacheprovider` está en [`results/outputs/pytest.rtk.txt`](results/outputs/pytest.rtk.txt).
 
-- Conserva los nombres de las dos pruebas fallidas, el archivo y la línea (`tests/test_checkout.py:17` y `billing/invoices.py:8`), el tipo de excepción y el código de salida.
+- Deja los nombres de las dos pruebas fallidas, el archivo y la línea (`tests/test_checkout.py:17` y `billing/invoices.py:8`), el tipo de excepción y el código de salida.
 - Recorta la diferencia de la aserción. El original mostraba `discounted_cents` y `total_cents`. rtk mostró solo uno de los dos en cada ejecución.
-- Recorta la traza del `KeyError`: de 5 niveles conserva el primero y el último.
-- `rtk recall <hash>` devolvió los detalles omitidos. La recuperación costó 334 tokens; junto con los 199 iniciales suma 533, todavía menos que los 843 originales.
+- De la traza del `KeyError` deja el primero y el último de 5 niveles.
+- `rtk recall <hash>` devolvió lo que había omitido. Esa recuperación costó 334 tokens; con los 199 iniciales suma 533, todavía por debajo de los 843 originales.
 
 ## Comparación con opciones compactas nativas
 
@@ -92,20 +92,20 @@ Salida literal de `rtk pytest -p no:cacheprovider` en [`results/outputs/pytest.r
 | `pytest -q --tb=short -p no:cacheprovider` | 378 | 199 |
 | **Total** | **738** | **994** |
 
-Las opciones nativas sumaron 738 tokens, 75,80 % menos que las salidas predeterminadas. No todas son equivalentes: `git log --oneline` omite autor y fecha, y `ls -A` solo muestra nombres.
+Las opciones nativas sumaron 738 tokens, un 75,80 % menos que las salidas por defecto. No todas dicen lo mismo: `git log --oneline` quita autor y fecha, y `ls -A` solo muestra nombres.
 
 ## Diferencia con `rtk gain`
 
-El informe interno `rtk gain` no coincidió con esta comparación directa. Acumuló 52 invocaciones y reportó 42,6 % de ahorro global. Para `git log -20` reportó 17,6 %, mientras que la comparación directa dio 49,94 % menos bytes. No determinamos la causa. Las cifras principales de este informe se calcularon sobre las salidas capturadas.
+El informe interno `rtk gain` no coincidió con esta comparación directa. Juntó 52 invocaciones y habló de un 42,6 % de ahorro global. Para `git log -20` dijo 17,6 %, mientras que la comparación directa dio 49,94 % menos bytes. No encontramos la causa. Las cifras principales de este informe salen de las salidas que capturamos.
 
 ## Limitaciones
 
-- Un único repositorio local creado para la prueba.
+- Un solo repositorio local, creado para la prueba.
 - Solo medimos pytest en Python.
-- No ejecutamos un agente con un modelo de lenguaje.
-- Las fechas relativas de `rtk git log` dependen del día de ejecución.
-- No medimos la latencia de un hook integrado en un agente.
-- La imagen de consola es una recreación visual de comandos reales; la transcripción está en [`results/terminal-transcript.txt`](results/terminal-transcript.txt).
+- No corrimos un agente con un modelo de lenguaje.
+- Las fechas relativas de `rtk git log` cambian según el día.
+- No medimos cuánto tarda un hook metido dentro de un agente.
+- La imagen de consola recrea comandos reales; no es una captura del escritorio. La transcripción está en [`results/terminal-transcript.txt`](results/terminal-transcript.txt).
 
 ## Reproducir
 
