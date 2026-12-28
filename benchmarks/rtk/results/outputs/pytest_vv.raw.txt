@@ -1,0 +1,140 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/backlog-bench/rtk/.venv/bin/python3
+rootdir: /workspace/backlog-bench/rtk/fixture/subscription-billing
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 14 items
+
+tests/test_checkout.py::test_checkout_without_discount PASSED            [  7%]
+tests/test_checkout.py::test_discounted_checkout FAILED                  [ 14%]
+tests/test_checkout.py::test_renewal_requires_customer FAILED            [ 21%]
+tests/test_pricing.py::test_base_price[free-1-0] PASSED                  [ 28%]
+tests/test_pricing.py::test_base_price[pro-1-2000] PASSED                [ 35%]
+tests/test_pricing.py::test_base_price[pro-3-6000] PASSED                [ 42%]
+tests/test_pricing.py::test_base_price[team-2-10000] PASSED              [ 50%]
+tests/test_pricing.py::test_unknown_plan PASSED                          [ 57%]
+tests/test_pricing.py::test_invalid_seats PASSED                         [ 64%]
+tests/test_pricing.py::test_no_discount PASSED                           [ 71%]
+tests/test_pricing.py::test_invalid_discount PASSED                      [ 78%]
+tests/test_pricing.py::test_tax[1000-0-1000] PASSED                      [ 85%]
+tests/test_pricing.py::test_tax[1000-1000-1100] PASSED                   [ 92%]
+tests/test_pricing.py::test_tax[999-500-1049] PASSED                     [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_discounted_checkout ___________________________
+
+    def test_discounted_checkout():
+        print("checkout request: customer=cus_042 plan=team seats=2 discount=25")
+        invoice = checkout({
+            "customer": "cus_042",
+            "plan": "team",
+            "seats": 2,
+            "discount": 25,
+            "tax_bp": 1000,
+        })
+>       assert invoice == {
+            "customer": "cus_042",
+            "currency": "USD",
+            "subtotal_cents": 10000,
+            "discounted_cents": 7500,
+            "total_cents": 8250,
+            "status": "issued",
+        }
+E       AssertionError: assert {'customer': 'cus_042', 'currency': 'USD', 'subtotal_cents': 10000, 'discounted_cents': 9750, 'total_cents': 10725, 'status': 'issued'} == {'customer': 'cus_042', 'currency': 'USD', 'subtotal_cents': 10000, 'discounted_cents': 7500, 'total_cents': 8250, 'status': 'issued'}
+E         
+E         Common items:
+E         {'currency': 'USD',
+E          'customer': 'cus_042',
+E          'status': 'issued',
+E          'subtotal_cents': 10000}
+E         Differing items:
+E         {'discounted_cents': 9750} != {'discounted_cents': 7500}
+E         {'total_cents': 10725} != {'total_cents': 8250}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E               'customer': 'cus_042',
+E               'currency': 'USD',
+E               'subtotal_cents': 10000,
+E         -     'discounted_cents': 7500,
+E         ?                            -
+E         +     'discounted_cents': 9750,
+E         ?                         +
+E         -     'total_cents': 8250,
+E         ?                    ^  -
+E         +     'total_cents': 10725,
+E         ?                    ^^^
+E               'status': 'issued',
+E           }
+
+tests/test_checkout.py:17: AssertionError
+----------------------------- Captured stdout call -----------------------------
+checkout request: customer=cus_042 plan=team seats=2 discount=25
+________________________ test_renewal_requires_customer ________________________
+
+    def test_renewal_requires_customer():
+>       monthly_renewal([
+            {"customer": "cus_001", "plan": "free"},
+            {"plan": "pro", "seats": 1},
+        ])
+
+tests/test_checkout.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+billing/service.py:15: in monthly_renewal
+    return [checkout(request) for request in requests]
+            ^^^^^^^^^^^^^^^^^
+billing/service.py:12: in checkout
+    return finalize_invoice(subscription)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing/invoices.py:17: in finalize_invoice
+    invoice = calculate_invoice(subscription)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subscription = {'plan': 'pro', 'seats': 1, 'discount': 0, 'tax_bp': 0}
+
+    def calculate_invoice(subscription):
+        subtotal = base_price(subscription["plan"], subscription["seats"])
+        discounted = apply_discount(subtotal, subscription.get("discount", 0))
+        total = add_tax(discounted, subscription.get("tax_bp", 0))
+        return {
+>           "customer": subscription["customer"],
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+            "currency": "USD",
+            "subtotal_cents": subtotal,
+            "discounted_cents": discounted,
+            "total_cents": total,
+            "status": "draft",
+        }
+E       KeyError: 'customer'
+
+billing/invoices.py:8: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_checkout.py::test_discounted_checkout - AssertionError: assert {'customer': 'cus_042', 'currency': 'USD', 'subtotal_cents': 10000, 'discounted_cents': 9750, 'total_cents': 10725, 'status': 'issued'} == {'customer': 'cus_042', 'currency': 'USD', 'subtotal_cents': 10000, 'discounted_cents': 7500, 'total_cents': 8250, 'status': 'issued'}
+  
+  Common items:
+  {'currency': 'USD',
+   'customer': 'cus_042',
+   'status': 'issued',
+   'subtotal_cents': 10000}
+  Differing items:
+  {'discounted_cents': 9750} != {'discounted_cents': 7500}
+  {'total_cents': 10725} != {'total_cents': 8250}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+        'customer': 'cus_042',
+        'currency': 'USD',
+        'subtotal_cents': 10000,
+  -     'discounted_cents': 7500,
+  ?                            -
+  +     'discounted_cents': 9750,
+  ?                         +
+  -     'total_cents': 8250,
+  ?                    ^  -
+  +     'total_cents': 10725,
+  ?                    ^^^
+        'status': 'issued',
+    }
+FAILED tests/test_checkout.py::test_renewal_requires_customer - KeyError: 'customer'
+========================= 2 failed, 12 passed in 0.03s =========================

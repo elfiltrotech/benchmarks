@@ -1,0 +1,4 @@
+{"_time":"2026-12-28T14:30:00.24Z","service":"payments","level":"warn","_msg":"slow database query SELECT * FROM payments WHERE order_id=448646 took 2870ms"}
+{"_time":"2026-12-28T14:30:00.245Z","service":"payments","level":"error","_msg":"database connection pool exhausted: timeout acquiring connection after 2870ms order_id=448646"}
+{"_time":"2026-12-28T14:30:00.25Z","service":"checkout","level":"error","_msg":"checkout failed: payments returned 500 for order_id=448646"}
+{"_time":"2026-12-28T14:30:00.255Z","service":"gateway","level":"error","_msg":"POST /api/checkout upstream checkout returned 502 for order_id=448646"}

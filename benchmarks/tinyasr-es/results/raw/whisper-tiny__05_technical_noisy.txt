@@ -1,0 +1,1 @@
+Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en post 3S cuelos. Conocente el enéctrico y revisamos las métricas, y usamos rifrez para buscar errores en los registros. El módulo de vueras en disfinción a sin conexión, antes de instalarlo, verifica el castal, 250 y 6.

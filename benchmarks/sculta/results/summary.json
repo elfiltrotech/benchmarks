@@ -1,0 +1,613 @@
+{
+  "sculta": {
+    "repository": "https://github.com/wrong-nebula/sculta",
+    "version": "0.5.1",
+    "tag": "v0.5.1",
+    "commit": "6b63c235f32a2a57ebeb0b914f04cd6b4e669208",
+    "license": "GPL-3.0-or-later",
+    "platform": "linux-x86_64-musl",
+    "binaries": {
+      "sculta": {
+        "bytes": 7346184,
+        "MB": 7.346184,
+        "MiB": 7.005867,
+        "sha256": "d3bc1158380f010875fdbbeee04011630f69a3f8369b557be520b28473fac797"
+      },
+      "sculta-mcp": {
+        "bytes": 7104552,
+        "MB": 7.104552,
+        "MiB": 6.775429,
+        "sha256": "c771a2962128d35d452a2ceef003aed8840d7ad2ab6606b237b83002280774d4"
+      },
+      "sculta-server": {
+        "bytes": 6830056,
+        "MB": 6.830056,
+        "MiB": 6.513649,
+        "sha256": "98bceb8e4a5f3aafa445ae738e06ad2eacbc70f1b00d600180a88f70da8a8fce"
+      }
+    },
+    "release_archive": {
+      "bytes": 6748125,
+      "MB": 6.748125,
+      "MiB": 6.435513,
+      "sha256": "21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d"
+    },
+    "cli_plus_mcp_bytes": 14450736
+  },
+  "blender": {
+    "version": "5.3.0",
+    "build_hash": "02f0899d78e3",
+    "license": "GPL-2.0-or-later (Blender copyright notice)",
+    "source": "https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz",
+    "archive_bytes": 406944100,
+    "archive_sha256": "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05",
+    "executable": {
+      "bytes": 196737184,
+      "MB": 196.737184,
+      "MiB": 187.623199,
+      "sha256": "baaa36cb5d7a35092388e6d123739b0829012c252b0705bc2debec292e4ebffb"
+    },
+    "distribution_apparent_bytes": 1304768707
+  },
+  "model": {
+    "description": "Placa de 4 x 2 x 0,4 m con un agujero central de radio 0,5 m y cuatro agujeros de radio 0,25 m; cilindros de 32 segmentos.",
+    "analytic_volume_m3": 2.5716814692820416
+  },
+  "artifacts": {
+    "blender-EXACT.glb": {
+      "path": "artifacts/blender-EXACT.glb",
+      "bytes": 28936,
+      "sha256": "ec068edc936450cc6a410425aba2bdf03020e327457288f96d8d91e5ce1119bd",
+      "stored_vertices": 1000,
+      "unique_vertices": 336,
+      "triangles": 688,
+      "bbox_min": [
+        -2.0,
+        -0.20000000298023224,
+        -1.0
+      ],
+      "bbox_max": [
+        2.0,
+        0.20000000298023224,
+        1.0
+      ],
+      "dimensions": [
+        4.0,
+        0.4000000059604645,
+        2.0
+      ],
+      "signed_volume": 2.5757110273278565,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8,
+      "nodes": [
+        {
+          "mesh": 0,
+          "name": "flange"
+        }
+      ],
+      "materials": 0
+    },
+    "blender-MANIFOLD.glb": {
+      "path": "artifacts/blender-MANIFOLD.glb",
+      "bytes": 28452,
+      "sha256": "b2995353444eda13a2ed9b5f835c3b12c526cda2dead81d612d7886feea6f33e",
+      "stored_vertices": 984,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -0.20000000298023224,
+        -1.0
+      ],
+      "bbox_max": [
+        2.0,
+        0.20000000298023224,
+        1.0
+      ],
+      "dimensions": [
+        4.0,
+        0.4000000059604645,
+        2.0
+      ],
+      "signed_volume": 2.5757110272427575,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8,
+      "nodes": [
+        {
+          "mesh": 0,
+          "name": "flange"
+        }
+      ],
+      "materials": 0
+    },
+    "flange-mcp.glb": {
+      "path": "artifacts/flange-mcp.glb",
+      "bytes": 24804,
+      "sha256": "c624e68a2e13f70000c0df88966bf343da0a9dd0eab7163145a7b31c96c63282",
+      "stored_vertices": 664,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -0.20000000298023224,
+        -1.0
+      ],
+      "bbox_max": [
+        2.0,
+        0.20000000298023224,
+        1.0
+      ],
+      "dimensions": [
+        4.0,
+        0.4000000059604645,
+        2.0
+      ],
+      "signed_volume": 2.575711006659457,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8,
+      "nodes": [
+        {
+          "mesh": 0,
+          "name": "flange"
+        }
+      ],
+      "materials": 1
+    },
+    "flange.3mf": {
+      "path": "artifacts/flange.3mf",
+      "bytes": 42251,
+      "sha256": "0fc9f00c6ea23100fbc6d270175f4023134358e7f23b414c82fe22772a3870e1",
+      "stored_vertices": 328,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -1.0,
+        -0.2
+      ],
+      "bbox_max": [
+        2.0,
+        1.0,
+        0.2
+      ],
+      "dimensions": [
+        4.0,
+        2.0,
+        0.4
+      ],
+      "signed_volume": 2.5757107890975943,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8,
+      "unit": "meter"
+    },
+    "flange.blend": {
+      "path": "artifacts/flange.blend",
+      "bytes": 102274,
+      "sha256": "117695cff1ad1311aca61211d72515ec373a2f390fe40881da5c38352dde656d",
+      "header_hex": "28b52ffda041060100353700"
+    },
+    "flange.glb": {
+      "path": "artifacts/flange.glb",
+      "bytes": 24804,
+      "sha256": "c624e68a2e13f70000c0df88966bf343da0a9dd0eab7163145a7b31c96c63282",
+      "stored_vertices": 664,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -0.20000000298023224,
+        -1.0
+      ],
+      "bbox_max": [
+        2.0,
+        0.20000000298023224,
+        1.0
+      ],
+      "dimensions": [
+        4.0,
+        0.4000000059604645,
+        2.0
+      ],
+      "signed_volume": 2.575711006659457,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8,
+      "nodes": [
+        {
+          "mesh": 0,
+          "name": "flange"
+        }
+      ],
+      "materials": 1
+    },
+    "flange.obj": {
+      "path": "artifacts/flange.obj",
+      "bytes": 26573,
+      "sha256": "6dadda5f8286b917c051b5b8529b92a37b346a8a108b8f86e883a8b3f95a750e",
+      "stored_vertices": 328,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -1.0,
+        -0.2
+      ],
+      "bbox_max": [
+        2.0,
+        1.0,
+        0.2
+      ],
+      "dimensions": [
+        4.0,
+        2.0,
+        0.4
+      ],
+      "signed_volume": 2.5757107890975943,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8
+    },
+    "flange.step": {
+      "path": "artifacts/flange.step",
+      "bytes": 14461,
+      "sha256": "36796b16cf82f1cc6b4fa5f12f84f95bdb0edfbd76298ffe0972605ccbf097ff",
+      "structural_check": "STEP header/end markers and entity counts; no independent CAD kernel validation",
+      "entity_counts": {
+        "MANIFOLD_SOLID_BREP": 1,
+        "CLOSED_SHELL": 1,
+        "ADVANCED_FACE": 11,
+        "CYLINDRICAL_SURFACE": 5,
+        "PLANE": 6,
+        "VERTEX_POINT": 18
+      }
+    },
+    "flange.stl": {
+      "path": "artifacts/flange.stl",
+      "bytes": 33684,
+      "sha256": "a9b3d840b541943c02f972e8a2cb14bd98b8bbfee3be8fa197aefdb5bfbc5b8d",
+      "stored_vertices": 2016,
+      "unique_vertices": 328,
+      "triangles": 672,
+      "bbox_min": [
+        -2.0,
+        -1.0,
+        -0.20000000298023224
+      ],
+      "bbox_max": [
+        2.0,
+        1.0,
+        0.20000000298023224
+      ],
+      "dimensions": [
+        4.0,
+        2.0,
+        0.4000000059604645
+      ],
+      "signed_volume": 2.575711006659457,
+      "watertight_after_welding": true,
+      "consistent_winding_after_welding": true,
+      "degenerate_triangles": 0,
+      "euler_characteristic": -8
+    }
+  },
+  "started_at": "2026-12-28T12:14:54.846584-05:00",
+  "finished_at": "2026-12-28T12:15:38.129994-05:00",
+  "methodology": {
+    "runs": 11,
+    "warmup_runs": 1,
+    "timing": "Wall time of a fresh process, including startup, generation and writing output. OS filesystem caches were not dropped.",
+    "memory": "Separate runs under GNU /usr/bin/time -v; maximum resident set size.",
+    "order": "Interleaved, rotating and alternating order."
+  },
+  "measurements": {
+    "sculta_glb": {
+      "time_ms": {
+        "n": 11,
+        "median": 6.200112,
+        "min": 5.919219,
+        "max": 8.31191,
+        "mean": 6.671277909090909
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 5384,
+        "min": 5380,
+        "max": 5384,
+        "mean": 5382.181818181818
+      },
+      "deterministic_output": true
+    },
+    "sculta_stl": {
+      "time_ms": {
+        "n": 11,
+        "median": 4.972641,
+        "min": 4.736159,
+        "max": 7.786666,
+        "mean": 5.545901363636363
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 5124,
+        "min": 5124,
+        "max": 5128,
+        "mean": 5125.454545454545
+      },
+      "deterministic_output": true
+    },
+    "sculta_obj": {
+      "time_ms": {
+        "n": 11,
+        "median": 5.367162,
+        "min": 5.081415,
+        "max": 6.210486,
+        "mean": 5.459735090909091
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 5128,
+        "min": 5124,
+        "max": 5128,
+        "mean": 5126.181818181818
+      },
+      "deterministic_output": true
+    },
+    "sculta_step": {
+      "time_ms": {
+        "n": 11,
+        "median": 5.180711,
+        "min": 4.928496,
+        "max": 6.457833,
+        "mean": 5.318031
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 5380,
+        "min": 5380,
+        "max": 5384,
+        "mean": 5380.363636363636
+      },
+      "deterministic_output": true
+    },
+    "sculta_3mf": {
+      "time_ms": {
+        "n": 11,
+        "median": 5.17031,
+        "min": 4.765713,
+        "max": 6.532751,
+        "mean": 5.3327172727272725
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 5128,
+        "min": 5124,
+        "max": 5128,
+        "mean": 5126.181818181818
+      },
+      "deterministic_output": true
+    },
+    "sculta_glb_preview": {
+      "time_ms": {
+        "n": 11,
+        "median": 11.009688,
+        "min": 10.38369,
+        "max": 14.810446,
+        "mean": 11.948016727272728
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 7684,
+        "min": 7684,
+        "max": 7688,
+        "mean": 7685.090909090909
+      },
+      "deterministic_output": true
+    },
+    "sculta_flange72_glb": {
+      "time_ms": {
+        "n": 11,
+        "median": 95.615901,
+        "min": 88.47054,
+        "max": 126.59992,
+        "mean": 97.51742054545454
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 17600,
+        "min": 17452,
+        "max": 17736,
+        "mean": 17608.727272727272
+      },
+      "deterministic_output": true
+    },
+    "blender_glb_manifold": {
+      "time_ms": {
+        "n": 11,
+        "median": 675.239137,
+        "min": 626.756888,
+        "max": 776.146815,
+        "mean": 688.3100092727273
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 309580,
+        "min": 308760,
+        "max": 310000,
+        "mean": 309550.9090909091
+      },
+      "internal_time_ms": {
+        "n": 11,
+        "median": 142.429911,
+        "min": 126.773652,
+        "max": 163.135808,
+        "mean": 142.489999
+      },
+      "deterministic_output": true
+    },
+    "blender_glb_exact": {
+      "time_ms": {
+        "n": 11,
+        "median": 761.444412,
+        "min": 687.059733,
+        "max": 866.041379,
+        "mean": 768.7239630909091
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 314808,
+        "min": 312592,
+        "max": 315120,
+        "mean": 314645.8181818182
+      },
+      "internal_time_ms": {
+        "n": 11,
+        "median": 231.010692,
+        "min": 195.160651,
+        "max": 272.02496,
+        "mean": 225.73423754545456
+      },
+      "deterministic_output": true
+    },
+    "blender_version": {
+      "time_ms": {
+        "n": 11,
+        "median": 118.955554,
+        "min": 114.256228,
+        "max": 140.423686,
+        "mean": 121.44507290909091
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 171192,
+        "min": 170876,
+        "max": 171284,
+        "mean": 171133.0909090909
+      }
+    },
+    "sculta_version": {
+      "time_ms": {
+        "n": 11,
+        "median": 0.728119,
+        "min": 0.548736,
+        "max": 1.457824,
+        "mean": 0.7758370909090909
+      },
+      "rss_kib": {
+        "n": 11,
+        "median": 1108,
+        "min": 1108,
+        "max": 1108,
+        "mean": 1108
+      }
+    }
+  },
+  "mcp": {
+    "server": {
+      "name": "sculta-mcp",
+      "version": "0.5.1"
+    },
+    "tool_count": 4,
+    "tools": [
+      "eval",
+      "inspect",
+      "tx",
+      "export"
+    ],
+    "tools_json_compact_bytes": 3942,
+    "initialize_ms": 0.831872,
+    "persistent_eval_export_ms": {
+      "n": 11,
+      "median": 1.406005,
+      "min": 1.279796,
+      "max": 1.474023,
+      "mean": 1.3747323636363635
+    },
+    "runs_ms": [
+      1.460694,
+      1.313521,
+      1.279796,
+      1.308842,
+      1.288337,
+      1.284976,
+      1.441909,
+      1.474023,
+      1.438174,
+      1.406005,
+      1.425779
+    ],
+    "memory_kib_after_runs": {
+      "VmHWM": 5700,
+      "VmRSS": 5480
+    }
+  },
+  "blender_persistent": {
+    "runs_ms": [
+      72.854954,
+      70.975495,
+      69.480405,
+      67.914578,
+      68.7886,
+      67.313235,
+      77.215116,
+      67.74017,
+      67.921731,
+      68.600147,
+      67.624565
+    ],
+    "median_ms": 68.600147,
+    "time_ms": {
+      "n": 11,
+      "median": 68.600147,
+      "min": 67.313235,
+      "max": 77.215116,
+      "mean": 69.67536327272728
+    }
+  },
+  "blender_import_sculta_glb": [
+    {
+      "name": "flange",
+      "vertices_welded": 328,
+      "triangles": 672,
+      "non_manifold_edges": 0,
+      "volume": 2.575711006659457,
+      "dimensions": [
+        4.0,
+        2.0,
+        0.4000000059604645
+      ]
+    }
+  ],
+  "comparison": {
+    "blender_manifold_over_sculta_time": 108.90757086323603,
+    "blender_exact_over_sculta_time": 122.8113963102602,
+    "blender_manifold_over_sculta_rss": 57.5,
+    "blender_persistent_over_sculta_mcp_time": 48.790827201894736
+  },
+  "load_average_start": [
+    1.841796875,
+    0.73828125,
+    0.40576171875
+  ],
+  "load_average_end": [
+    2.220703125,
+    1.0068359375,
+    0.51416015625
+  ],
+  "upstream_claims": {
+    "github_description_size": "1.2 MB",
+    "viral_size": "~1.2–5 MB",
+    "viral_speedup": "77–89×",
+    "upstream_blender_size": "953 MB (macOS application bundle)",
+    "v0.5.1_readme_native_size": "~5.7–7.2 MB"
+  },
+  "raw_results": "results/benchmark.json"
+}

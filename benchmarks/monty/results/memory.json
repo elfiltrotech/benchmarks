@@ -1,0 +1,1439 @@
+{
+  "repetitions": 5,
+  "workloads": {
+    "fibonacci": {
+      "monty_cli": {
+        "median_max_rss_kib": 11236,
+        "min_max_rss_kib": 11100,
+        "max_max_rss_kib": 11300,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 11300,
+            "raw_file": "results/time-v/fibonacci-monty_cli-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11244,
+            "raw_file": "results/time-v/fibonacci-monty_cli-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11100,
+            "raw_file": "results/time-v/fibonacci-monty_cli-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11228,
+            "raw_file": "results/time-v/fibonacci-monty_cli-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11236,
+            "raw_file": "results/time-v/fibonacci-monty_cli-5.txt"
+          }
+        ]
+      },
+      "python3_subprocess": {
+        "median_max_rss_kib": 8444,
+        "min_max_rss_kib": 8360,
+        "max_max_rss_kib": 8496,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 8480,
+            "raw_file": "results/time-v/fibonacci-python3_subprocess-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8360,
+            "raw_file": "results/time-v/fibonacci-python3_subprocess-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8496,
+            "raw_file": "results/time-v/fibonacci-python3_subprocess-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8428,
+            "raw_file": "results/time-v/fibonacci-python3_subprocess-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8444,
+            "raw_file": "results/time-v/fibonacci-python3_subprocess-5.txt"
+          }
+        ]
+      },
+      "monty_bindings_single": {
+        "median_max_rss_kib": 27556,
+        "min_max_rss_kib": 27524,
+        "max_max_rss_kib": 27628,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27524,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_single-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25436,
+                  "VmRSS": 25436,
+                  "smaps_Pss": 17306,
+                  "smaps_Rss": 25440
+                },
+                "workers": [],
+                "combined_rss_kib": 25436,
+                "combined_pss_kib": 17306
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27436,
+                  "VmRSS": 27436,
+                  "smaps_Pss": 19301,
+                  "smaps_Rss": 27436
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10572,
+                    "VmRSS": 10572,
+                    "smaps_Pss": 8654,
+                    "smaps_Rss": 10572
+                  }
+                ],
+                "combined_rss_kib": 38008,
+                "combined_pss_kib": 27955
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27628,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_single-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25600,
+                  "VmRSS": 25600,
+                  "smaps_Pss": 17363,
+                  "smaps_Rss": 25604
+                },
+                "workers": [],
+                "combined_rss_kib": 25600,
+                "combined_pss_kib": 17363
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27600,
+                  "VmRSS": 27600,
+                  "smaps_Pss": 19357,
+                  "smaps_Rss": 27600
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10596,
+                    "VmRSS": 10596,
+                    "smaps_Pss": 8532,
+                    "smaps_Rss": 10596
+                  }
+                ],
+                "combined_rss_kib": 38196,
+                "combined_pss_kib": 27889
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27628,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_single-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25600,
+                  "VmRSS": 25600,
+                  "smaps_Pss": 17362,
+                  "smaps_Rss": 25604
+                },
+                "workers": [],
+                "combined_rss_kib": 25600,
+                "combined_pss_kib": 17362
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27600,
+                  "VmRSS": 27600,
+                  "smaps_Pss": 19357,
+                  "smaps_Rss": 27600
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10532,
+                    "VmRSS": 10532,
+                    "smaps_Pss": 8468,
+                    "smaps_Rss": 10532
+                  }
+                ],
+                "combined_rss_kib": 38132,
+                "combined_pss_kib": 27825
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27532,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_single-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25364,
+                  "VmRSS": 25364,
+                  "smaps_Pss": 17308,
+                  "smaps_Rss": 25368
+                },
+                "workers": [],
+                "combined_rss_kib": 25364,
+                "combined_pss_kib": 17308
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27428,
+                  "VmRSS": 27428,
+                  "smaps_Pss": 19304,
+                  "smaps_Rss": 27428
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10392,
+                    "VmRSS": 10392,
+                    "smaps_Pss": 8336,
+                    "smaps_Rss": 10392
+                  }
+                ],
+                "combined_rss_kib": 37820,
+                "combined_pss_kib": 27640
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27556,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_single-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25512,
+                  "VmRSS": 25512,
+                  "smaps_Pss": 17311,
+                  "smaps_Rss": 25512
+                },
+                "workers": [],
+                "combined_rss_kib": 25512,
+                "combined_pss_kib": 17311
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27512,
+                  "VmRSS": 27512,
+                  "smaps_Pss": 19310,
+                  "smaps_Rss": 27512
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10584,
+                    "VmRSS": 10584,
+                    "smaps_Pss": 8528,
+                    "smaps_Rss": 10584
+                  }
+                ],
+                "combined_rss_kib": 38096,
+                "combined_pss_kib": 27838
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 38096,
+        "median_combined_pss_kib": 27838,
+        "median_host_rss_kib": 27512,
+        "median_workers_rss_kib": 10572
+      },
+      "monty_bindings_30_runs": {
+        "median_max_rss_kib": 27444,
+        "min_max_rss_kib": 27372,
+        "max_max_rss_kib": 27668,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27432,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_30_runs-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25344,
+                  "VmRSS": 25344,
+                  "smaps_Pss": 17306,
+                  "smaps_Rss": 25344
+                },
+                "workers": [],
+                "combined_rss_kib": 25344,
+                "combined_pss_kib": 17306
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27344,
+                  "VmRSS": 27344,
+                  "smaps_Pss": 19305,
+                  "smaps_Rss": 27344
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10740,
+                    "VmRSS": 10740,
+                    "smaps_Pss": 8684,
+                    "smaps_Rss": 10740
+                  }
+                ],
+                "combined_rss_kib": 38084,
+                "combined_pss_kib": 27989
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27520,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_30_runs-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25352,
+                  "VmRSS": 25352,
+                  "smaps_Pss": 17307,
+                  "smaps_Rss": 25356
+                },
+                "workers": [],
+                "combined_rss_kib": 25352,
+                "combined_pss_kib": 17307
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27352,
+                  "VmRSS": 27352,
+                  "smaps_Pss": 19303,
+                  "smaps_Rss": 27352
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10436,
+                    "VmRSS": 10436,
+                    "smaps_Pss": 8428,
+                    "smaps_Rss": 10436
+                  }
+                ],
+                "combined_rss_kib": 37788,
+                "combined_pss_kib": 27731
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27444,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_30_runs-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25368,
+                  "VmRSS": 25368,
+                  "smaps_Pss": 17311,
+                  "smaps_Rss": 25368
+                },
+                "workers": [],
+                "combined_rss_kib": 25368,
+                "combined_pss_kib": 17311
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27432,
+                  "VmRSS": 27432,
+                  "smaps_Pss": 19311,
+                  "smaps_Rss": 27432
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10728,
+                    "VmRSS": 10728,
+                    "smaps_Pss": 8689,
+                    "smaps_Rss": 10728
+                  }
+                ],
+                "combined_rss_kib": 38160,
+                "combined_pss_kib": 28000
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27668,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_30_runs-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25528,
+                  "VmRSS": 25528,
+                  "smaps_Pss": 17327,
+                  "smaps_Rss": 25528
+                },
+                "workers": [],
+                "combined_rss_kib": 25528,
+                "combined_pss_kib": 17327
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27528,
+                  "VmRSS": 27528,
+                  "smaps_Pss": 19326,
+                  "smaps_Rss": 27528
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10736,
+                    "VmRSS": 10736,
+                    "smaps_Pss": 8680,
+                    "smaps_Rss": 10736
+                  }
+                ],
+                "combined_rss_kib": 38264,
+                "combined_pss_kib": 28006
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27372,
+            "raw_file": "results/time-v/fibonacci-monty_bindings_30_runs-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25468,
+                  "VmRSS": 25468,
+                  "smaps_Pss": 17310,
+                  "smaps_Rss": 25472
+                },
+                "workers": [],
+                "combined_rss_kib": 25468,
+                "combined_pss_kib": 17310
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27468,
+                  "VmRSS": 27468,
+                  "smaps_Pss": 19305,
+                  "smaps_Rss": 27468
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10860,
+                    "VmRSS": 10860,
+                    "smaps_Pss": 8812,
+                    "smaps_Rss": 10860
+                  }
+                ],
+                "combined_rss_kib": 38328,
+                "combined_pss_kib": 28117
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 38160,
+        "median_combined_pss_kib": 28000,
+        "median_host_rss_kib": 27432,
+        "median_workers_rss_kib": 10736
+      }
+    },
+    "json_lists": {
+      "monty_cli": {
+        "median_max_rss_kib": 12208,
+        "min_max_rss_kib": 11916,
+        "max_max_rss_kib": 12344,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 12252,
+            "raw_file": "results/time-v/json_lists-monty_cli-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11916,
+            "raw_file": "results/time-v/json_lists-monty_cli-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 12344,
+            "raw_file": "results/time-v/json_lists-monty_cli-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 12208,
+            "raw_file": "results/time-v/json_lists-monty_cli-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11996,
+            "raw_file": "results/time-v/json_lists-monty_cli-5.txt"
+          }
+        ]
+      },
+      "python3_subprocess": {
+        "median_max_rss_kib": 10236,
+        "min_max_rss_kib": 10196,
+        "max_max_rss_kib": 10260,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 10196,
+            "raw_file": "results/time-v/json_lists-python3_subprocess-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 10260,
+            "raw_file": "results/time-v/json_lists-python3_subprocess-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 10244,
+            "raw_file": "results/time-v/json_lists-python3_subprocess-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 10236,
+            "raw_file": "results/time-v/json_lists-python3_subprocess-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 10208,
+            "raw_file": "results/time-v/json_lists-python3_subprocess-5.txt"
+          }
+        ]
+      },
+      "monty_bindings_single": {
+        "median_max_rss_kib": 27464,
+        "min_max_rss_kib": 27256,
+        "max_max_rss_kib": 27580,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27580,
+            "raw_file": "results/time-v/json_lists-monty_bindings_single-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25432,
+                  "VmRSS": 25432,
+                  "smaps_Pss": 17310,
+                  "smaps_Rss": 25432
+                },
+                "workers": [],
+                "combined_rss_kib": 25432,
+                "combined_pss_kib": 17310
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27432,
+                  "VmRSS": 27432,
+                  "smaps_Pss": 19310,
+                  "smaps_Rss": 27432
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10988,
+                    "VmRSS": 10988,
+                    "smaps_Pss": 8993,
+                    "smaps_Rss": 10988
+                  }
+                ],
+                "combined_rss_kib": 38420,
+                "combined_pss_kib": 28303
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27444,
+            "raw_file": "results/time-v/json_lists-monty_bindings_single-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25420,
+                  "VmRSS": 25420,
+                  "smaps_Pss": 17322,
+                  "smaps_Rss": 25424
+                },
+                "workers": [],
+                "combined_rss_kib": 25420,
+                "combined_pss_kib": 17322
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27420,
+                  "VmRSS": 27420,
+                  "smaps_Pss": 19318,
+                  "smaps_Rss": 27420
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11144,
+                    "VmRSS": 11144,
+                    "smaps_Pss": 9179,
+                    "smaps_Rss": 11144
+                  }
+                ],
+                "combined_rss_kib": 38564,
+                "combined_pss_kib": 28497
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27552,
+            "raw_file": "results/time-v/json_lists-monty_bindings_single-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25424,
+                  "VmRSS": 25424,
+                  "smaps_Pss": 17330,
+                  "smaps_Rss": 25424
+                },
+                "workers": [],
+                "combined_rss_kib": 25424,
+                "combined_pss_kib": 17330
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27420,
+                  "VmRSS": 27420,
+                  "smaps_Pss": 19325,
+                  "smaps_Rss": 27420
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11336,
+                    "VmRSS": 11336,
+                    "smaps_Pss": 9371,
+                    "smaps_Rss": 11336
+                  }
+                ],
+                "combined_rss_kib": 38756,
+                "combined_pss_kib": 28696
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27256,
+            "raw_file": "results/time-v/json_lists-monty_bindings_single-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25292,
+                  "VmRSS": 25292,
+                  "smaps_Pss": 17322,
+                  "smaps_Rss": 25296
+                },
+                "workers": [],
+                "combined_rss_kib": 25292,
+                "combined_pss_kib": 17322
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27292,
+                  "VmRSS": 27292,
+                  "smaps_Pss": 19317,
+                  "smaps_Rss": 27292
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10976,
+                    "VmRSS": 10976,
+                    "smaps_Pss": 8921,
+                    "smaps_Rss": 10976
+                  }
+                ],
+                "combined_rss_kib": 38268,
+                "combined_pss_kib": 28238
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27464,
+            "raw_file": "results/time-v/json_lists-monty_bindings_single-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25324,
+                  "VmRSS": 25324,
+                  "smaps_Pss": 17307,
+                  "smaps_Rss": 25328
+                },
+                "workers": [],
+                "combined_rss_kib": 25324,
+                "combined_pss_kib": 17307
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27324,
+                  "VmRSS": 27324,
+                  "smaps_Pss": 19302,
+                  "smaps_Rss": 27324
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10908,
+                    "VmRSS": 10908,
+                    "smaps_Pss": 8990,
+                    "smaps_Rss": 10908
+                  }
+                ],
+                "combined_rss_kib": 38232,
+                "combined_pss_kib": 28292
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 38420,
+        "median_combined_pss_kib": 28303,
+        "median_host_rss_kib": 27420,
+        "median_workers_rss_kib": 10988
+      },
+      "monty_bindings_30_runs": {
+        "median_max_rss_kib": 27520,
+        "min_max_rss_kib": 27272,
+        "max_max_rss_kib": 27624,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27520,
+            "raw_file": "results/time-v/json_lists-monty_bindings_30_runs-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25360,
+                  "VmRSS": 25360,
+                  "smaps_Pss": 17311,
+                  "smaps_Rss": 25360
+                },
+                "workers": [],
+                "combined_rss_kib": 25360,
+                "combined_pss_kib": 17311
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27364,
+                  "VmRSS": 27364,
+                  "smaps_Pss": 19315,
+                  "smaps_Rss": 27364
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11240,
+                    "VmRSS": 11240,
+                    "smaps_Pss": 9275,
+                    "smaps_Rss": 11240
+                  }
+                ],
+                "combined_rss_kib": 38604,
+                "combined_pss_kib": 28590
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27540,
+            "raw_file": "results/time-v/json_lists-monty_bindings_30_runs-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25440,
+                  "VmRSS": 25440,
+                  "smaps_Pss": 17315,
+                  "smaps_Rss": 25444
+                },
+                "workers": [],
+                "combined_rss_kib": 25440,
+                "combined_pss_kib": 17315
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27444,
+                  "VmRSS": 27444,
+                  "smaps_Pss": 19314,
+                  "smaps_Rss": 27444
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11616,
+                    "VmRSS": 11616,
+                    "smaps_Pss": 9597,
+                    "smaps_Rss": 11616
+                  }
+                ],
+                "combined_rss_kib": 39060,
+                "combined_pss_kib": 28911
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27272,
+            "raw_file": "results/time-v/json_lists-monty_bindings_30_runs-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25436,
+                  "VmRSS": 25436,
+                  "smaps_Pss": 17308,
+                  "smaps_Rss": 25436
+                },
+                "workers": [],
+                "combined_rss_kib": 25436,
+                "combined_pss_kib": 17308
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27436,
+                  "VmRSS": 27436,
+                  "smaps_Pss": 19308,
+                  "smaps_Rss": 27436
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11816,
+                    "VmRSS": 11816,
+                    "smaps_Pss": 9782,
+                    "smaps_Rss": 11816
+                  }
+                ],
+                "combined_rss_kib": 39252,
+                "combined_pss_kib": 29090
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27624,
+            "raw_file": "results/time-v/json_lists-monty_bindings_30_runs-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25500,
+                  "VmRSS": 25500,
+                  "smaps_Pss": 17327,
+                  "smaps_Rss": 25500
+                },
+                "workers": [],
+                "combined_rss_kib": 25500,
+                "combined_pss_kib": 17327
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27500,
+                  "VmRSS": 27500,
+                  "smaps_Pss": 19326,
+                  "smaps_Rss": 27500
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11608,
+                    "VmRSS": 11608,
+                    "smaps_Pss": 9592,
+                    "smaps_Rss": 11608
+                  }
+                ],
+                "combined_rss_kib": 39108,
+                "combined_pss_kib": 28918
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27516,
+            "raw_file": "results/time-v/json_lists-monty_bindings_30_runs-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25476,
+                  "VmRSS": 25476,
+                  "smaps_Pss": 17314,
+                  "smaps_Rss": 25476
+                },
+                "workers": [],
+                "combined_rss_kib": 25476,
+                "combined_pss_kib": 17314
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27476,
+                  "VmRSS": 27476,
+                  "smaps_Pss": 19313,
+                  "smaps_Rss": 27476
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11608,
+                    "VmRSS": 11608,
+                    "smaps_Pss": 9589,
+                    "smaps_Rss": 11608
+                  }
+                ],
+                "combined_rss_kib": 39084,
+                "combined_pss_kib": 28902
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 39084,
+        "median_combined_pss_kib": 28911,
+        "median_host_rss_kib": 27444,
+        "median_workers_rss_kib": 11608
+      }
+    },
+    "strings": {
+      "monty_cli": {
+        "median_max_rss_kib": 11876,
+        "min_max_rss_kib": 11760,
+        "max_max_rss_kib": 12156,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 11876,
+            "raw_file": "results/time-v/strings-monty_cli-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11884,
+            "raw_file": "results/time-v/strings-monty_cli-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11760,
+            "raw_file": "results/time-v/strings-monty_cli-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 12156,
+            "raw_file": "results/time-v/strings-monty_cli-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 11764,
+            "raw_file": "results/time-v/strings-monty_cli-5.txt"
+          }
+        ]
+      },
+      "python3_subprocess": {
+        "median_max_rss_kib": 8512,
+        "min_max_rss_kib": 8472,
+        "max_max_rss_kib": 8656,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 8472,
+            "raw_file": "results/time-v/strings-python3_subprocess-1.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8624,
+            "raw_file": "results/time-v/strings-python3_subprocess-2.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8512,
+            "raw_file": "results/time-v/strings-python3_subprocess-3.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8512,
+            "raw_file": "results/time-v/strings-python3_subprocess-4.txt"
+          },
+          {
+            "gnu_time_max_rss_kib": 8656,
+            "raw_file": "results/time-v/strings-python3_subprocess-5.txt"
+          }
+        ]
+      },
+      "monty_bindings_single": {
+        "median_max_rss_kib": 27508,
+        "min_max_rss_kib": 27420,
+        "max_max_rss_kib": 27588,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27508,
+            "raw_file": "results/time-v/strings-monty_bindings_single-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25376,
+                  "VmRSS": 25376,
+                  "smaps_Pss": 17308,
+                  "smaps_Rss": 25376
+                },
+                "workers": [],
+                "combined_rss_kib": 25376,
+                "combined_pss_kib": 17308
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27376,
+                  "VmRSS": 27376,
+                  "smaps_Pss": 19307,
+                  "smaps_Rss": 27376
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10764,
+                    "VmRSS": 10764,
+                    "smaps_Pss": 8725,
+                    "smaps_Rss": 10764
+                  }
+                ],
+                "combined_rss_kib": 38140,
+                "combined_pss_kib": 28032
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27588,
+            "raw_file": "results/time-v/strings-monty_bindings_single-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25296,
+                  "VmRSS": 25296,
+                  "smaps_Pss": 17310,
+                  "smaps_Rss": 25300
+                },
+                "workers": [],
+                "combined_rss_kib": 25296,
+                "combined_pss_kib": 17310
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27300,
+                  "VmRSS": 27300,
+                  "smaps_Pss": 19309,
+                  "smaps_Rss": 27300
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11208,
+                    "VmRSS": 11208,
+                    "smaps_Pss": 9175,
+                    "smaps_Rss": 11208
+                  }
+                ],
+                "combined_rss_kib": 38508,
+                "combined_pss_kib": 28484
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27420,
+            "raw_file": "results/time-v/strings-monty_bindings_single-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25416,
+                  "VmRSS": 25416,
+                  "smaps_Pss": 17314,
+                  "smaps_Rss": 25416
+                },
+                "workers": [],
+                "combined_rss_kib": 25416,
+                "combined_pss_kib": 17314
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27412,
+                  "VmRSS": 27412,
+                  "smaps_Pss": 19310,
+                  "smaps_Rss": 27412
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10740,
+                    "VmRSS": 10740,
+                    "smaps_Pss": 8725,
+                    "smaps_Rss": 10740
+                  }
+                ],
+                "combined_rss_kib": 38152,
+                "combined_pss_kib": 28035
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27436,
+            "raw_file": "results/time-v/strings-monty_bindings_single-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25344,
+                  "VmRSS": 25344,
+                  "smaps_Pss": 17306,
+                  "smaps_Rss": 25344
+                },
+                "workers": [],
+                "combined_rss_kib": 25344,
+                "combined_pss_kib": 17306
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27340,
+                  "VmRSS": 27340,
+                  "smaps_Pss": 19301,
+                  "smaps_Rss": 27340
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11060,
+                    "VmRSS": 11060,
+                    "smaps_Pss": 9041,
+                    "smaps_Rss": 11060
+                  }
+                ],
+                "combined_rss_kib": 38400,
+                "combined_pss_kib": 28342
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27556,
+            "raw_file": "results/time-v/strings-monty_bindings_single-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25472,
+                  "VmRSS": 25472,
+                  "smaps_Pss": 17314,
+                  "smaps_Rss": 25476
+                },
+                "workers": [],
+                "combined_rss_kib": 25472,
+                "combined_pss_kib": 17314
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27476,
+                  "VmRSS": 27476,
+                  "smaps_Pss": 19313,
+                  "smaps_Rss": 27476
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11140,
+                    "VmRSS": 11140,
+                    "smaps_Pss": 9107,
+                    "smaps_Rss": 11140
+                  }
+                ],
+                "combined_rss_kib": 38616,
+                "combined_pss_kib": 28420
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 38400,
+        "median_combined_pss_kib": 28342,
+        "median_host_rss_kib": 27376,
+        "median_workers_rss_kib": 11060
+      },
+      "monty_bindings_30_runs": {
+        "median_max_rss_kib": 27544,
+        "min_max_rss_kib": 27444,
+        "max_max_rss_kib": 27632,
+        "runs": [
+          {
+            "gnu_time_max_rss_kib": 27444,
+            "raw_file": "results/time-v/strings-monty_bindings_30_runs-1.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25416,
+                  "VmRSS": 25416,
+                  "smaps_Pss": 17314,
+                  "smaps_Rss": 25416
+                },
+                "workers": [],
+                "combined_rss_kib": 25416,
+                "combined_pss_kib": 17314
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27412,
+                  "VmRSS": 27412,
+                  "smaps_Pss": 19310,
+                  "smaps_Rss": 27412
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 10884,
+                    "VmRSS": 10884,
+                    "smaps_Pss": 8852,
+                    "smaps_Rss": 10884
+                  }
+                ],
+                "combined_rss_kib": 38296,
+                "combined_pss_kib": 28162
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27544,
+            "raw_file": "results/time-v/strings-monty_bindings_30_runs-2.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25452,
+                  "VmRSS": 25452,
+                  "smaps_Pss": 17318,
+                  "smaps_Rss": 25452
+                },
+                "workers": [],
+                "combined_rss_kib": 25452,
+                "combined_pss_kib": 17318
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27448,
+                  "VmRSS": 27448,
+                  "smaps_Pss": 19313,
+                  "smaps_Rss": 27448
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11004,
+                    "VmRSS": 11004,
+                    "smaps_Pss": 8984,
+                    "smaps_Rss": 11004
+                  }
+                ],
+                "combined_rss_kib": 38452,
+                "combined_pss_kib": 28297
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27632,
+            "raw_file": "results/time-v/strings-monty_bindings_30_runs-3.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25504,
+                  "VmRSS": 25504,
+                  "smaps_Pss": 17328,
+                  "smaps_Rss": 25508
+                },
+                "workers": [],
+                "combined_rss_kib": 25504,
+                "combined_pss_kib": 17328
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27504,
+                  "VmRSS": 27504,
+                  "smaps_Pss": 19323,
+                  "smaps_Rss": 27504
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11176,
+                    "VmRSS": 11176,
+                    "smaps_Pss": 9170,
+                    "smaps_Rss": 11176
+                  }
+                ],
+                "combined_rss_kib": 38680,
+                "combined_pss_kib": 28493
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27516,
+            "raw_file": "results/time-v/strings-monty_bindings_30_runs-4.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25352,
+                  "VmRSS": 25352,
+                  "smaps_Pss": 17303,
+                  "smaps_Rss": 25352
+                },
+                "workers": [],
+                "combined_rss_kib": 25352,
+                "combined_pss_kib": 17303
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27352,
+                  "VmRSS": 27352,
+                  "smaps_Pss": 19302,
+                  "smaps_Rss": 27352
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11000,
+                    "VmRSS": 11000,
+                    "smaps_Pss": 8981,
+                    "smaps_Rss": 11000
+                  }
+                ],
+                "combined_rss_kib": 38352,
+                "combined_pss_kib": 28283
+              }
+            ]
+          },
+          {
+            "gnu_time_max_rss_kib": 27632,
+            "raw_file": "results/time-v/strings-monty_bindings_30_runs-5.txt",
+            "snapshots": [
+              {
+                "stage": "after_import",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 25604,
+                  "VmRSS": 25604,
+                  "smaps_Pss": 17362,
+                  "smaps_Rss": 25604
+                },
+                "workers": [],
+                "combined_rss_kib": 25604,
+                "combined_pss_kib": 17362
+              },
+              {
+                "stage": "after_execution",
+                "host": {
+                  "Name": "python",
+                  "VmHWM": 27600,
+                  "VmRSS": 27600,
+                  "smaps_Pss": 19357,
+                  "smaps_Rss": 27600
+                },
+                "workers": [
+                  {
+                    "Name": "monty",
+                    "VmHWM": 11168,
+                    "VmRSS": 11168,
+                    "smaps_Pss": 9240,
+                    "smaps_Rss": 11168
+                  }
+                ],
+                "combined_rss_kib": 38768,
+                "combined_pss_kib": 28597
+              }
+            ]
+          }
+        ],
+        "median_combined_rss_kib": 38452,
+        "median_combined_pss_kib": 28297,
+        "median_host_rss_kib": 27448,
+        "median_workers_rss_kib": 11004
+      }
+    }
+  }
+}

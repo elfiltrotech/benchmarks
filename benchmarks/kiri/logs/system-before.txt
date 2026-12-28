@@ -1,0 +1,109 @@
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             82:2b:38:3d:bc:d0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           c2:45:0a:50:9b:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+1
+/dev/vdc on / type ext4 (rw,relatime)
+proc on /proc type proc (rw,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=8191116k,nr_inodes=2047779,mode=755)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,size=262144k)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,relatime,pagesize=2M)
+shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=1048576k)
+sysfs on /sys type sysfs (rw,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+selinuxfs on /sys/fs/selinux type selinuxfs (rw,nosuid,noexec,relatime)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+pstore on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+/dev/vdb on /mnt/bot type ext4 (rw,relatime)
+/dev/vdb on /home/box type ext4 (rw,relatime)
+/dev/vdb on /workspace type ext4 (rw,relatime)
+/dev/vdc on /var/lib/sand-box-runtime/allow type ext4 (ro,relatime)
+cursor-agent-store on /cursor/stores type fuse.agent-store (rw,nosuid,nodev,relatime,user_id=0,group_id=0,default_permissions,allow_other)
+/run:
+total 60
+drwxr-xr-x  13 root      root      4096 Dec 25 12:37 .
+drwxr-xr-x. 21 root      root      4096 Dec 27 17:06 ..
+drwxrwxrwt   2 root      root      4096 Dec 28 12:12 agent-store-fuse
+-rwxr-xr-x   1 root      root       100 Dec 25 12:36 anyrun-hibernate-hook
+drwxr-xr-x   2 root      root      4096 Dec 25 12:36 cursor
+drwxr-xr-x   2 root      root      4096 Dec 25 12:36 host-services
+drwxr-xr-x   2 root      root      4096 Dec 25 12:36 mount
+drwxr-x---   2 orbitd    orbitd    4096 Dec 25 12:36 orbitd
+drwxr-s---   2 sand-host box       4096 Dec 28 11:09 orbitd-proxy
+drwxr-xr-x   2 box       box       4096 Dec 28 11:09 sand
+drwx-wx-wt   2 sand-host sand-host 4096 Dec 28 11:09 sand-box-store-flush
+drwxr-xr-x   3 root      root      4096 Dec 25 12:36 sand-daemon-supervisor
+drwxr-s---   2 sand-host box       4096 Dec 28 11:09 sand-desktop-telemetry
+-rw-r--r--   1 root      root        67 Dec 25 12:36 sand-user-data-drive-status.json
+drwxr-xr-x   2 sand-host sand-host 4096 Dec 28 11:09 sand-webauthn-proxy
+
+/sys/fs/cgroup:
+total 0
+dr-xr-xr-x 14 root root 0 Dec 25 12:36 .
+drwxr-xr-x 11 root root 0 Dec 25 09:38 ..
+drwxr-xr-x  4 root root 0 Dec 27 23:43 agent
+drwxr-xr-x  3 root root 0 Dec 27 23:42 background
+-r--r--r--  1 root root 0 Dec 27 23:42 cgroup.controllers
+-rw-r--r--  1 root root 0 Dec 28 12:13 cgroup.max.depth
+-rw-r--r--  1 root root 0 Dec 28 12:13 cgroup.max.descendants
+-rw-r--r--  1 root root 0 Dec 28 12:13 cgroup.pressure
+-rw-r--r--  1 root root 0 Dec 28 12:13 cgroup.procs
+-r--r--r--  1 root root 0 Dec 28 12:13 cgroup.stat
+-rw-r--r--  1 root root 0 Dec 25 12:36 cgroup.subtree_control
+-rw-r--r--  1 root root 0 Dec 28 12:13 cgroup.threads
+-rw-r--r--  1 root root 0 Dec 28 12:13 cpu.pressure
+-r--r--r--  1 root root 0 Dec 28 12:13 cpu.stat
+-r--r--r--  1 root root 0 Dec 28 12:13 cpu.stat.local
+-r--r--r--  1 root root 0 Dec 25 12:36 cpuset.cpus.effective
+-r--r--r--  1 root root 0 Dec 28 12:13 cpuset.cpus.isolated
+-r--r--r--  1 root root 0 Dec 25 12:36 cpuset.mems.effective
+drwxr-xr-x  2 root root 0 Dec 25 12:36 dev-hugepages.mount
+drwxr-xr-x  2 root root 0 Dec 25 12:36 dev-mqueue.mount
+drwxr-xr-x  2 root root 0 Dec 25 12:36 init.scope
+drwxr-xr-x  2 root root 0 Dec 27 18:20 interactive
+-rw-r--r--  1 root root 0 Dec 28 12:13 io.cost.model
+-rw-r--r--  1 root root 0 Dec 28 12:13 io.cost.qos
+-rw-r--r--  1 root root 0 Dec 25 12:36 io.pressure
+-r--r--r--  1 root root 0 Dec 28 12:13 io.stat
+-r--r--r--  1 root root 0 Dec 28 12:13 memory.numa_stat
+-rw-r--r--  1 root root 0 Dec 25 12:36 memory.pressure
+--w-------  1 root root 0 Dec 28 12:13 memory.reclaim
+-r--r--r--  1 root root 0 Dec 25 12:36 memory.stat
+-rw-r--r--  1 root root 0 Dec 28 12:13 memory.zswap.writeback
+drwxr-xr-x  2 root root 0 Dec 25 12:36 sys-fs-fuse-connections.mount
+drwxr-xr-x  2 root root 0 Dec 25 12:36 sys-kernel-debug.mount
+drwxr-xr-x  2 root root 0 Dec 25 12:36 sys-kernel-tracing.mount
+drwxr-xr-x  2 root root 0 Dec 25 12:36 system
+drwxr-xr-x 16 root root 0 Dec 28 07:56 system.slice
+drwxr-xr-x  2 root root 0 Dec 25 12:36 user.slice
+
+/var/lib:
+total 92
+drwxr-xr-x. 22 root   root   4096 Dec 25 12:36 .
+drwxr-xr-x. 11 root   root   4096 Dec 25 12:36 ..
+drwxr-xr-x.  5 root   root   4096 Dec 27 23:43 apt
+drwxr-xr-x.  2 root   root   4096 Dec 21 11:30 dbus
+drwxr-xr-x.  7 root   root   4096 Dec 27 23:43 dpkg
+drwxr-xr-x.  3 root   root   4096 Dec 21 11:28 ghostscript
+drwxr-xr-x.  2 root   root   4096 Jul 30  2025 git
+drwxr-xr-x.  3 root   root   4096 Dec 21 11:30 libreoffice
+drwxr-xr-x.  2 root   root   4096 Jul 17 13:05 misc
+drwx------   3 orbitd orbitd 4096 Dec 25 12:36 orbitd
+drwxr-xr-x.  2 root   root   4096 Dec 21 11:30 pam
+drwx------.  2 root   root   4096 Dec 21 11:30 private
+drwxr-xr-x.  2 root   root   4096 Dec 21 11:28 python
+drwxr-xr-x.  3 root   root   4096 Dec 25 12:36 sand
+drwxr-xr-x   4 root   root   4096 Dec 28 11:14 sand-box-runtime
+drwxr-xr-x.  3 root   root   4096 Dec 21 11:20 sand-daemon-supervisor
+drwx--x--x   4 root   root   4096 Dec 25 12:36 sand-wall-evidence
+-rw-r--r--.  1 root   root     98 Dec 21 11:28 shells.state
+drwxr-xr-x.  3 root   root   4096 Dec 21 11:28 sudo
+drwxr-xr-x.  9 root   root   4096 Dec 21 11:30 systemd
+drwxr-xr-x.  3 root   root   4096 Dec 21 11:30 ucf
+drwxr-xr-x.  2 root   root   4096 Dec 21 11:28 xfonts
+drwxr-xr-x.  2 root   root   4096 Dec 21 11:28 xkb

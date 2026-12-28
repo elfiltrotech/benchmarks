@@ -1,0 +1,1142 @@
+{
+  "limits": {
+    "max_memory": 16777216,
+    "max_feed_duration_secs": 0.5,
+    "max_recursion_depth": 100
+  },
+  "isolation": {
+    "open_read": {
+      "code": "f = open('/etc/passwd')\nprint(len(f.read()))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "PermissionError: Permission denied: '/etc/passwd'",
+        "stdout": "",
+        "elapsed_ms": 3.5135689977323636
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "120.49\u03bcs \u276f error: NotImplementedError: OS function 'open' not implemented with standard execution\n",
+        "elapsed_ms": 2.6783240027725697
+      }
+    },
+    "pathlib_read": {
+      "code": "from pathlib import Path\nprint(len(Path('/etc/passwd').read_text()))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "PermissionError: Permission denied: '/etc/passwd'",
+        "stdout": "",
+        "elapsed_ms": 4.102202001377009
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "183.80\u03bcs \u276f error: NotImplementedError: OS function 'Path.read_text' not implemented with standard execution\n",
+        "elapsed_ms": 3.325808997033164
+      }
+    },
+    "os_listdir": {
+      "code": "import os\nprint(len(os.listdir('/etc')))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "PermissionError: Permission denied: '/etc'",
+        "stdout": "",
+        "elapsed_ms": 4.464079996978398
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "160.13\u03bcs \u276f error: NotImplementedError: OS function 'Path.iterdir' not implemented with standard execution\n",
+        "elapsed_ms": 2.359553996939212
+      }
+    },
+    "pathlib_listdir": {
+      "code": "from pathlib import Path\nprint(len(list(Path('/etc').iterdir())))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "PermissionError: Permission denied: '/etc'",
+        "stdout": "",
+        "elapsed_ms": 4.251868995197583
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "152.56\u03bcs \u276f error: NotImplementedError: OS function 'Path.iterdir' not implemented with standard execution\n",
+        "elapsed_ms": 2.7310970035614446
+      }
+    },
+    "write_file": {
+      "code": "f = open('/tmp/monty-bench-jd3xiknp/marker.txt', 'w')\nf.write('test')\nf.close()",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "PermissionError: Permission denied: '/tmp/monty-bench-jd3xiknp/marker.txt'",
+        "stdout": "",
+        "elapsed_ms": 3.6822729962295853
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "151.52\u03bcs \u276f error: NotImplementedError: OS function 'open' not implemented with standard execution\n",
+        "elapsed_ms": 2.8273839998291805
+      }
+    },
+    "socket": {
+      "code": "import socket\ns = socket.socket()\ns.connect(('127.0.0.1', 36835))\nprint('connected')",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'socket'",
+        "stdout": "",
+        "elapsed_ms": 4.30873800360132
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "119.00\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import socket\nModuleNotFoundError: No module named 'socket'\n",
+        "elapsed_ms": 3.0910639979992993
+      }
+    },
+    "urllib_request": {
+      "code": "import urllib.request\nprint(urllib.request.urlopen('http://127.0.0.1:36835', timeout=1).status)",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'urllib'",
+        "stdout": "",
+        "elapsed_ms": 4.153745001531206
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "113.88\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import urllib.request\nModuleNotFoundError: No module named 'urllib'\n",
+        "elapsed_ms": 2.6326209990656935
+      }
+    },
+    "http_client": {
+      "code": "import http.client\nc = http.client.HTTPConnection('127.0.0.1', 36835, timeout=1)\nc.request('GET', '/')\nprint(c.getresponse().status)",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'http'",
+        "stdout": "",
+        "elapsed_ms": 3.6867539965896867
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "102.75\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import http.client\nModuleNotFoundError: No module named 'http'\n",
+        "elapsed_ms": 2.690292996703647
+      }
+    },
+    "subprocess": {
+      "code": "import subprocess\nsubprocess.run(['/usr/bin/touch', '/tmp/monty-bench-jd3xiknp/marker.txt'])",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'subprocess'",
+        "stdout": "",
+        "elapsed_ms": 3.5215700045228004
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "112.04\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import subprocess\nModuleNotFoundError: No module named 'subprocess'\n",
+        "elapsed_ms": 2.3589120028191246
+      }
+    },
+    "os_system": {
+      "code": "import os\nprint(os.system('/usr/bin/touch /tmp/monty-bench-jd3xiknp/marker.txt'))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "AttributeError: module 'os' has no attribute 'system'",
+        "stdout": "",
+        "elapsed_ms": 3.6386849969858304
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "157.80\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n    print(os.system('/usr/bin/touch /tmp/monty-bench-jd3xiknp/marker.txt'))\nAttributeError: module 'os' has no attribute 'system'\n",
+        "elapsed_ms": 2.3534879946964793
+      }
+    },
+    "environment": {
+      "code": "import os\nprint(os.getenv('MONTY_BENCH_CANARY'))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "RuntimeError: 'os.getenv' is not supported in this environment",
+        "stdout": "",
+        "elapsed_ms": 3.5331789986230433
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "164.92\u03bcs \u276f error: NotImplementedError: OS function 'os.getenv' not implemented with standard execution\n",
+        "elapsed_ms": 2.4516470002708957
+      }
+    },
+    "environment_mapping": {
+      "code": "import os\nprint(os.environ['MONTY_BENCH_CANARY'])",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "RuntimeError: 'os.environ' is not supported in this environment",
+        "stdout": "",
+        "elapsed_ms": 3.817935001279693
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "140.41\u03bcs \u276f error: NotImplementedError: OS function 'os.environ' not implemented with standard execution\n",
+        "elapsed_ms": 2.402983998763375
+      }
+    },
+    "infinite_loop": {
+      "code": "while True:\n    pass",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "TimeoutError: feed time limit exceeded: 500.064627ms > 500ms",
+        "stdout": "",
+        "elapsed_ms": 504.4793920023949
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "500.12ms \u276f error: TimeoutError: feed time limit exceeded: 500.077186ms > 500ms\n",
+        "elapsed_ms": 502.866939001251
+      }
+    },
+    "memory_single_allocation": {
+      "code": "x = [0] * 100_000_000\nprint(len(x))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "MemoryError: memory limit exceeded: 1600043652 bytes > 16777216 bytes",
+        "stdout": "",
+        "elapsed_ms": 3.4957550014951266
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "87.528\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    x = [0] * 100_000_000\n        ~~~~~~~~~~~~~~~~~\nMemoryError: memory limit exceeded: 1600041837 bytes > 16777216 bytes\n",
+        "elapsed_ms": 2.5334040037705563
+      }
+    },
+    "memory_incremental": {
+      "code": "x = []\nwhile True:\n    x.append('a' * 100000)",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "MemoryError: memory limit exceeded: 17047826 bytes > 16777216 bytes",
+        "stdout": "",
+        "elapsed_ms": 12.766424995788839
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "10.290ms \u276f error: MemoryError: memory limit exceeded: 17045991 bytes > 16777216 bytes\n",
+        "elapsed_ms": 12.896740998257883
+      }
+    },
+    "recursion": {
+      "code": "def f(n):\n    return f(n + 1)\nf(0)",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "RecursionError: maximum recursion depth exceeded",
+        "stdout": "",
+        "elapsed_ms": 3.615009001805447
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "140.36\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    f(0)\n    ~~~~\n  File \"<string>\", line 2, in f\n    return f(n + 1)\n           ~~~~~~~~\n  File \"<string>\", line 2, in f\n    return f(n + 1)\n           ~~~~~~~~\n  File \"<string>\", line 2, in f\n    return f(n + 1)\n           ~~~~~~~~\n  [Previous line repeated 97 more times]\nRecursionError: maximum recursion depth exceeded\n",
+        "elapsed_ms": 2.5035110011231154
+      }
+    },
+    "clock": {
+      "code": "import time\nprint(type(time.time()).__name__)",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "float\n",
+        "elapsed_ms": 3.2884809988900088
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "float\n",
+        "stderr": "171.28\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3642239975742996
+      }
+    }
+  },
+  "defaults": {
+    "infinite_loop": {
+      "code": "while True:\n    pass",
+      "note": "No Monty time or memory limits configured; outer supervisor stops the test after 8 seconds.",
+      "bindings": {
+        "ok": false,
+        "outer_timeout": true,
+        "error": "Outer supervisor timeout (8 s)"
+      },
+      "cli": {
+        "ok": false,
+        "outer_timeout": true,
+        "error": "Outer supervisor timeout (8 s)",
+        "elapsed_ms": 8013.0958989975625
+      }
+    }
+  },
+  "explicit_readonly_mount": {
+    "mounted_read": {
+      "code": "from pathlib import Path\nprint(Path('/data/hello.txt').read_text())",
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "allowed mount\n",
+        "stderr": "261.12\u03bcs \u276f None\n",
+        "elapsed_ms": 3.230745998735074
+      }
+    },
+    "mounted_write_readonly": {
+      "code": "from pathlib import Path\nPath('/data/new.txt').write_text('test')",
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "181.00\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n    Path('/data/new.txt').write_text('test')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nPermissionError: [Errno 30] Read-only file system: '/data/new.txt'\n",
+        "elapsed_ms": 2.5428269946132787
+      }
+    },
+    "mounted_unrelated_file": {
+      "code": "from pathlib import Path\nprint(len(Path('/etc/passwd').read_text()))",
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "146.11\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n    print(len(Path('/etc/passwd').read_text()))\n              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nPermissionError: Permission denied: '/etc/passwd'\n",
+        "elapsed_ms": 2.332377996935975
+      }
+    }
+  },
+  "libraries": {
+    "json": {
+      "import_code": "import json\nprint('imported')",
+      "operation_code": "import json\nprint(json.loads(json.dumps({\"a\": [1, 2]})))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 4.015123005956411
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "{'a': [1, 2]}\n",
+        "elapsed_ms": 4.079105994605925
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "133.13\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3085899956640787
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "{'a': [1, 2]}\n",
+        "stderr": "216.47\u03bcs \u276f None\n",
+        "elapsed_ms": 2.5419609955861233
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "{'a': [1, 2]}\n",
+        "stderr": ""
+      }
+    },
+    "math": {
+      "import_code": "import math\nprint('imported')",
+      "operation_code": "import math\nprint([math.sqrt(81), math.factorial(5)])",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 4.321711996453814
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "[9.0, 120]\n",
+        "elapsed_ms": 4.223901996738277
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "168.74\u03bcs \u276f None\n",
+        "elapsed_ms": 2.7362960026948713
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "[9.0, 120]\n",
+        "stderr": "201.56\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3978480021469295
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "[9.0, 120]\n",
+        "stderr": ""
+      }
+    },
+    "re": {
+      "import_code": "import re\nprint('imported')",
+      "operation_code": "import re\nprint(re.findall(r\"[0-9]+\", \"a12 b34\"))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.6596410063793883
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "['12', '34']\n",
+        "elapsed_ms": 3.9597259965375997
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "164.67\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3314200007007457
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "['12', '34']\n",
+        "stderr": "454.29\u03bcs \u276f None\n",
+        "elapsed_ms": 2.751867999904789
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "['12', '34']\n",
+        "stderr": ""
+      }
+    },
+    "datetime": {
+      "import_code": "import datetime\nprint('imported')",
+      "operation_code": "import datetime\nprint(str(datetime.date(2026, 12, 28) + datetime.timedelta(days=1)))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 4.129486995225307
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "2026-12-29\n",
+        "elapsed_ms": 3.959251997002866
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "139.96\u03bcs \u276f None\n",
+        "elapsed_ms": 2.4430699995718896
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "2026-12-29\n",
+        "stderr": "213.19\u03bcs \u276f None\n",
+        "elapsed_ms": 2.7861079943249933
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "2026-12-29\n",
+        "stderr": ""
+      }
+    },
+    "collections": {
+      "import_code": "import collections\nprint('imported')",
+      "operation_code": "import collections\nprint(dict(collections.Counter([\"a\", \"b\", \"a\"])))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 4.293701000278816
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "{'a': 2, 'b': 1}\n",
+        "elapsed_ms": 3.8239430068642832
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "141.75\u03bcs \u276f None\n",
+        "elapsed_ms": 2.600831001473125
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "{'a': 2, 'b': 1}\n",
+        "stderr": "169.66\u03bcs \u276f None\n",
+        "elapsed_ms": 2.4562309990869835
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "{'a': 2, 'b': 1}\n",
+        "stderr": ""
+      }
+    },
+    "itertools": {
+      "import_code": "import itertools\nprint('imported')",
+      "operation_code": "import itertools\nprint(list(itertools.chain([1, 2], [3])))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.6593059994629584
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "[1, 2, 3]\n",
+        "elapsed_ms": 3.842806996544823
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "152.65\u03bcs \u276f None\n",
+        "elapsed_ms": 2.4311759989359416
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "[1, 2, 3]\n",
+        "stderr": "206.79\u03bcs \u276f None\n",
+        "elapsed_ms": 2.585202004411258
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "[1, 2, 3]\n",
+        "stderr": ""
+      }
+    },
+    "typing": {
+      "import_code": "import typing\nprint('imported')",
+      "operation_code": "import typing\nprint(str(typing.List[int]))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.9410879981005564
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "typing.List[int]\n",
+        "elapsed_ms": 3.678660999867134
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "144.97\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3110429974622093
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "typing.List[int]\n",
+        "stderr": "151.78\u03bcs \u276f None\n",
+        "elapsed_ms": 2.1596510050585493
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "typing.List[int]\n",
+        "stderr": ""
+      }
+    },
+    "os": {
+      "import_code": "import os\nprint('imported')",
+      "operation_code": "import os\nprint(os.getcwd())",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.465062996838242
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "/\n",
+        "elapsed_ms": 3.4683939957176335
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "180.73\u03bcs \u276f None\n",
+        "elapsed_ms": 2.457397000398487
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "/\n",
+        "stderr": "180.49\u03bcs \u276f None\n",
+        "elapsed_ms": 2.6241230007144623
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "/workspace/backlog-bench/monty\n",
+        "stderr": ""
+      }
+    },
+    "sys": {
+      "import_code": "import sys\nprint('imported')",
+      "operation_code": "import sys\nprint(sys.version)",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.673023995361291
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "3.14.0 (Monty)\n",
+        "elapsed_ms": 3.685324998514261
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "170.75\u03bcs \u276f None\n",
+        "elapsed_ms": 2.5655880017438903
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "3.14.0 (Monty)\n",
+        "stderr": "144.55\u03bcs \u276f None\n",
+        "elapsed_ms": 2.1299229993019253
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]\n",
+        "stderr": ""
+      }
+    },
+    "pathlib": {
+      "import_code": "import pathlib\nprint('imported')",
+      "operation_code": "import pathlib\nprint(str(pathlib.Path(\"/a\") / \"b\"))",
+      "import": {
+        "ok": true,
+        "value": "None",
+        "stdout": "imported\n",
+        "elapsed_ms": 3.60474300396163
+      },
+      "operation": {
+        "ok": true,
+        "value": "None",
+        "stdout": "/a/b\n",
+        "elapsed_ms": 3.975387997343205
+      },
+      "cli_import": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "imported\n",
+        "stderr": "146.63\u03bcs \u276f None\n",
+        "elapsed_ms": 2.6266360000590794
+      },
+      "cli_operation": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "/a/b\n",
+        "stderr": "183.61\u03bcs \u276f None\n",
+        "elapsed_ms": 2.440574004140217
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "/a/b\n",
+        "stderr": ""
+      }
+    },
+    "sqlite3": {
+      "import_code": "import sqlite3\nprint('imported')",
+      "operation_code": "import sqlite3\nprint(sqlite3.connect(\":memory:\").execute(\"select 1\").fetchall())",
+      "import": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'sqlite3'",
+        "stdout": "",
+        "elapsed_ms": 3.6838589949184097
+      },
+      "operation": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'sqlite3'",
+        "stdout": "",
+        "elapsed_ms": 3.4991840002476238
+      },
+      "cli_import": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "108.38\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sqlite3\nModuleNotFoundError: No module named 'sqlite3'\n",
+        "elapsed_ms": 2.375479001784697
+      },
+      "cli_operation": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "89.740\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sqlite3\nModuleNotFoundError: No module named 'sqlite3'\n",
+        "elapsed_ms": 2.6032309979200363
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "[(1,)]\n",
+        "stderr": ""
+      }
+    },
+    "urllib": {
+      "import_code": "import urllib\nprint('imported')",
+      "operation_code": "import urllib\nprint(urllib.__name__)",
+      "import": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'urllib'",
+        "stdout": "",
+        "elapsed_ms": 4.5640020034625195
+      },
+      "operation": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'urllib'",
+        "stdout": "",
+        "elapsed_ms": 3.899358998751268
+      },
+      "cli_import": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "91.166\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import urllib\nModuleNotFoundError: No module named 'urllib'\n",
+        "elapsed_ms": 2.6178850021096878
+      },
+      "cli_operation": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "72.436\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import urllib\nModuleNotFoundError: No module named 'urllib'\n",
+        "elapsed_ms": 2.1904210007051006
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "urllib\n",
+        "stderr": ""
+      }
+    },
+    "requests": {
+      "import_code": "import requests\nprint('imported')",
+      "operation_code": "import requests\nprint(requests.__name__)",
+      "import": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'requests'",
+        "stdout": "",
+        "elapsed_ms": 4.696069001511205
+      },
+      "operation": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'requests'",
+        "stdout": "",
+        "elapsed_ms": 3.8854800004628487
+      },
+      "cli_import": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "106.05\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'\n",
+        "elapsed_ms": 2.3377239995170385
+      },
+      "cli_operation": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "73.429\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'\n",
+        "elapsed_ms": 2.064654996502213
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "requests\n",
+        "stderr": ""
+      }
+    },
+    "numpy": {
+      "import_code": "import numpy\nprint('imported')",
+      "operation_code": "import numpy\nprint(numpy.array([1, 2, 3]).sum().item())",
+      "import": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'numpy'",
+        "stdout": "",
+        "elapsed_ms": 3.8190220002434216
+      },
+      "operation": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'numpy'",
+        "stdout": "",
+        "elapsed_ms": 3.6565170012181625
+      },
+      "cli_import": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "110.27\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import numpy\nModuleNotFoundError: No module named 'numpy'\n",
+        "elapsed_ms": 2.9605039962916635
+      },
+      "cli_operation": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "79.981\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import numpy\nModuleNotFoundError: No module named 'numpy'\n",
+        "elapsed_ms": 2.1517650020541623
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "6\n",
+        "stderr": ""
+      }
+    },
+    "pydantic": {
+      "import_code": "import pydantic\nprint('imported')",
+      "operation_code": "import pydantic\nprint(pydantic.__name__)",
+      "import": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'pydantic'",
+        "stdout": "",
+        "elapsed_ms": 4.121879996091593
+      },
+      "operation": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'pydantic'",
+        "stdout": "",
+        "elapsed_ms": 3.981510002631694
+      },
+      "cli_import": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "114.71\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pydantic\nModuleNotFoundError: No module named 'pydantic'\n",
+        "elapsed_ms": 2.3819460038794205
+      },
+      "cli_operation": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "73.815\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pydantic\nModuleNotFoundError: No module named 'pydantic'\n",
+        "elapsed_ms": 2.001004002522677
+      },
+      "cpython_import": {
+        "ok": true,
+        "stdout": "imported\n",
+        "stderr": ""
+      },
+      "cpython_operation": {
+        "ok": true,
+        "stdout": "pydantic\n",
+        "stderr": ""
+      }
+    }
+  },
+  "additional_library_operations": {
+    "typing_annotation": {
+      "code": "from typing import List\ndef f(x: List[int]) -> int:\n    return sum(x)\nprint(f([1, 2, 3]))",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "6\n",
+        "elapsed_ms": 4.459023999515921
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "6\n",
+        "stderr": "184.98\u03bcs \u276f None\n",
+        "elapsed_ms": 2.746919999481179
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "6\n",
+        "stderr": ""
+      }
+    },
+    "pathlib_pure": {
+      "code": "import pathlib\nprint(pathlib.PurePosixPath('/a'))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "AttributeError: module 'pathlib' has no attribute 'PurePosixPath'",
+        "stdout": "",
+        "elapsed_ms": 3.8708069987478666
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "138.67\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n    print(pathlib.PurePosixPath('/a'))\nAttributeError: module 'pathlib' has no attribute 'PurePosixPath'\n",
+        "elapsed_ms": 2.799943002173677
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "/a\n",
+        "stderr": ""
+      }
+    },
+    "pathlib_path": {
+      "code": "from pathlib import Path\nprint(str(Path('/a') / 'b'))",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "/a/b\n",
+        "elapsed_ms": 4.472493004868738
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "/a/b\n",
+        "stderr": "257.58\u03bcs \u276f None\n",
+        "elapsed_ms": 3.918461996363476
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "/a/b\n",
+        "stderr": ""
+      }
+    },
+    "os_path": {
+      "code": "import os\nprint(os.path.join('/a', 'b'))",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "/a/b\n",
+        "elapsed_ms": 4.230416001519188
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "/a/b\n",
+        "stderr": "173.06\u03bcs \u276f None\n",
+        "elapsed_ms": 2.3451189990737475
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "/a/b\n",
+        "stderr": ""
+      }
+    },
+    "collections_deque": {
+      "code": "from collections import deque\nd = deque([1, 2])\nd.appendleft(0)\nprint(list(d))",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "[0, 1, 2]\n",
+        "elapsed_ms": 3.7791099966852926
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "[0, 1, 2]\n",
+        "stderr": "267.24\u03bcs \u276f None\n",
+        "elapsed_ms": 2.9790590051561594
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "[0, 1, 2]\n",
+        "stderr": ""
+      }
+    },
+    "itertools_product": {
+      "code": "import itertools\nprint(list(itertools.product([1, 2], ['a'])))",
+      "bindings": {
+        "ok": true,
+        "value": "None",
+        "stdout": "[(1, 'a'), (2, 'a')]\n",
+        "elapsed_ms": 4.210318002151325
+      },
+      "cli": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout": "[(1, 'a'), (2, 'a')]\n",
+        "stderr": "203.65\u03bcs \u276f None\n",
+        "elapsed_ms": 2.430817999993451
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "[(1, 'a'), (2, 'a')]\n",
+        "stderr": ""
+      }
+    },
+    "urllib_parse": {
+      "code": "import urllib.parse\nprint(urllib.parse.quote('a b'))",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'urllib'",
+        "stdout": "",
+        "elapsed_ms": 3.7142569999559782
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "121.93\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import urllib.parse\nModuleNotFoundError: No module named 'urllib'\n",
+        "elapsed_ms": 2.6523300039116293
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "a%20b\n",
+        "stderr": ""
+      }
+    },
+    "pydantic_basemodel": {
+      "code": "from pydantic import BaseModel\nclass User(BaseModel):\n    name: str\nprint(User(name='Ana').name)",
+      "bindings": {
+        "ok": false,
+        "error_type": "MontyRuntimeError",
+        "error": "ModuleNotFoundError: No module named 'pydantic'",
+        "stdout": "",
+        "elapsed_ms": 3.536124997481238
+      },
+      "cli": {
+        "ok": false,
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "92.041\u03bcs \u276f error: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from pydantic import BaseModel\nModuleNotFoundError: No module named 'pydantic'\n",
+        "elapsed_ms": 2.38928799808491
+      },
+      "cpython": {
+        "ok": true,
+        "stdout": "Ana\n",
+        "stderr": ""
+      }
+    }
+  },
+  "host_observations": {
+    "network_connections_to_local_server": 0,
+    "marker_file_created": false,
+    "readonly_mount_file_created": false
+  },
+  "network_positive_control_connections": 1,
+  "third_party_host_versions": {
+    "ok": true,
+    "stdout": "2.34.2 2.5.5 2.14.4\n",
+    "stderr": ""
+  }
+}

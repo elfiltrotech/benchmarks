@@ -1,0 +1,69 @@
+Query "compiler type error":
+build-test.log #30: 2026-12-28T14:00:50.727Z DEBUG [deps] resolved package @fixture/users-utils@1.6.0
+2026-12-28T14:00:50.764Z INFO  [build] running TypeScript type check
+src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.
+2026-12-28T14:00:50.838Z INFO  [build] type check finished; continuing other CI jobs
+2026-12-28T14:00:50.875Z INFO  [build] compiling src/catalog/catalog-52.ts (6 ms)
+2026-12-28T14:00:50.912Z DEBUG [cache] hit key=payments:0915 size=34513 bytes
+2026-12-28T14:00:50.949Z INFO  [build] src/payments/request-handler.ts compiled successfully; 0 issues
+2026-12-28T14:00:50.986Z DEBUG [deps] resolved package @fixture/auth-utils@1.19.5
+2026-12-28T14:00:51.023Z DEBUG [cache] hit key=notifications:0787 size=31531 bytes
+2026-12-28T14:00:51.060Z DEBUG [cache] hit key=n
+build-test.log #25: 2026-12-28T14:00:41.181Z INFO  [build] compiling src/catalog/catalog-935.ts (264 ms)
+2026-12-28T14:00:41.218Z INFO  [bundle] emitted chunk notifications.609.js (124 KiB)
+2026-12-28T14:00:41.255Z INFO  [build] compiling src/notifications/notifications-184.ts (43 ms)
+2026-12-28T14:00:41.292Z WARN  [bundle] sourcemap for notifications-890.js exceeds advisory size; continuing
+2026-12-28T14:00:41.329Z INFO  [build] src/catalog/request-handler.ts compiled successfully; 0 issues
+2026-12-28T14:00:41.366Z INFO  [build] compiling src/inventory/inventory-785.ts (85 ms)
+2026-12-28T14:00:41.403Z WARN  [lint] src/auth/auth-66.ts:78 unused variable draft66; auto-fix available
+2026-12-28T14:00:41.440Z INFO  [build] compiling src/shipping/shipping-271.ts (233 ms)
+build-test.log #84: AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity
+2026-12-28T14:02:21.414Z INFO  [test] inventory worker finished; remaining workers continue
+2026-12-28T14:02:21.451Z INFO  [test] notifications case 664: checks passed in 392 ms
+2026-12-28T14:02:21.488Z DEBUG [http] GET /api/auth/320 status=200 duration=392ms
+2026-12-28T14:02:21.525Z INFO  [test] notifications case 776: checks passed in 390 ms
+2026-12-28T14:02:21.562Z PASS  tests/users/users-47.test.ts (881 ms)
+2026-12-28T14:02:21.599Z DEBUG [test] setup database fixture shipping_675 transaction=tx-78636
+2026-12-28T14:02:21.636Z WARN  [test] slow fixture cleanup for orders_246: 427 ms
+2026-12-28T14:02:21.673Z DEBUG [worker-0] teardown billing fixture 640; retry count=0
+Query "failed test assertion":
+build-test.log #94: s/orders-888.test.ts (239 ms)
+2026-12-28T14:02:38.656Z DEBUG [test] setup database fixture shipping_52 transaction=tx-33312
+2026-12-28T14:02:38.693Z INFO  [test] notifications case 809: checks passed in 465 ms
+2026-12-28T14:02:38.730Z DEBUG [http] GET /api/notifications/499 status=200 duration=728ms
+2026-12-28T14:02:38.767Z PASS  tests/catalog/catalog-24.test.ts (66 ms)
+2026-12-28T14:02:38.804Z PASS  tests/users/users-837.test.ts (353 ms)
+2026-12-28T14:02:38.841Z INFO  [test] search handles invalid input and returns expected rejection response
+2026-12-28T14:02:38.878Z PASS  tests/billing/billing-543.test.ts (580 ms)
+2026-12-28T14:02:38.915Z DEBUG [worker-5] teardown orders fixture 685; retry count=0
+2026-12-28T14:02:38.952Z PASS  tests/orders/orders-969.test.ts (308 ms)
+build-test.log #66: 8T14:01:50.038Z INFO  [test] shipping case 321: checks passed in 513 ms
+2026-12-28T14:01:50.075Z INFO  [test] catalog case 107: checks passed in 773 ms
+2026-12-28T14:01:50.112Z DEBUG [test] setup database fixture search_696 transaction=tx-77738
+2026-12-28T14:01:50.149Z DEBUG [worker-4] teardown payments fixture 500; retry count=0
+2026-12-28T14:01:50.186Z PASS  tests/inventory/inventory-822.test.ts (19 ms)
+2026-12-28T14:01:50.223Z DEBUG [test] setup database fixture payments_18 transaction=tx-32970
+2026-12-28T14:01:50.260Z DEBUG [test] setup database fixture users_640 transaction=tx-82908
+2026-12-28T14:01:50.297Z DEBUG [test] setup database fixture users_995 transaction=tx-37260
+2026-12-28T14:01:50.334Z DEBUG [test] setup database fixture billing_373 transaction=tx-95296
+build-test.log #74: 2026-12-28T14:02:04.024Z INFO  [test] search handles invalid input and returns expected rejection response
+2026-12-28T14:02:04.061Z INFO  [test] notifications case 424: checks passed in 414 ms
+2026-12-28T14:02:04.098Z INFO  [test] notifications handles invalid input and returns expected rejection response
+2026-12-28T14:02:04.135Z PASS  tests/inventory/inventory-381.test.ts (512 ms)
+2026-12-28T14:02:04.172Z PASS  tests/notifications/notifications-864.test.ts (472 ms)
+2026-12-28T14:02:04.209Z INFO  [test] notifications handles invalid input and returns expected rejection response
+2026-12-28T14:02:04.246Z DEBUG [http] GET /api/orders/751 status=200 duration=759ms
+2026-12-28T14:02:04.283Z INFO  [test] search case 973: checks passed in 457 ms
+build-test.log #59: /auth/auth-306.test.ts (342 ms)
+2026-12-28T14:01:37.828Z INFO  [test] notifications case 289: checks passed in 763 ms
+2026-12-28T14:01:37.865Z WARN  [test] slow fixture cleanup for inventory_988: 254 ms
+2026-12-28T14:01:37.902Z DEBUG [http] GET /api/payments/260 status=200 duration=676ms
+2026-12-28T14:01:37.939Z DEBUG [test] setup database fixture users_828 transaction=tx-14637
+2026-12-28T14:01:37.976Z INFO  [test] search case 908: checks passed in 123 ms
+2026-12-28T14:01:38.013Z PASS  tests/notifications/notifications-906.test.ts (289 ms)
+2026-12-28T14:01:38.050Z DEBUG [worker-0] teardown payments fixture 232; retry count=0
+2026-12-28T14:01:38.087Z WARN  [test] slow fixture cleanup for auth_526: 372 ms
+2026-12-28T14:01:38.124Z PASS  tests/shipping/shipping-514.test.ts (36 ms)
+Same as above: build-test.log (chunk 84)
+More: ctx_search({queries:["compiler type error"], scope:"worktree", offset:3})
+More: ctx_search({queries:["failed test assertion"], scope:"worktree", offset:5})

@@ -1,0 +1,178 @@
+date: 2026-12-28T12:16:24-05:00
+os: Debian GNU/Linux 13 (trixie)
+kernel: Linux-6.12.115+-x86_64-with-glibc2.41
+cpu: Intel(R) Xeon(R) Processor
+cpu_count: 8
+memory_total: MemTotal:       16386408 kB
+python: Python 3.13.5
+monty_version: monty-runtime 1.7.0
+monty_binary_bytes: 36355056
+monty_binary_sha256: 8b82cdca3d0caf1be04df071f4fa349e7d033cff83393cc7fc850ac2b59fd4ba
+monty_binary_file: /tmp/monty-venv/bin/monty: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=b27debfe709d0a783cc6a37540375de7b6d7a42e, stripped
+monty_binary_ldd: linux-vdso.so.1 (0x00007fcc2e066000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fcc2e027000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fcc2e022000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fcc2df32000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fcc2df2d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fcc2ba0c000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fcc2e068000)
+release_tag: v1.7.0
+release_commit: 46a2daa8a6273216bd3969d23576bfcfa998b460
+installation: Prebuilt PyPI wheels installed with uv; not compiled from source.
+containers: {'docker': None, 'podman': None, 'nerdctl': None, 'ctr': None, 'runc': None}
+docker_socket_exists: False
+chrome: Google Chrome 157.0.8103.78
+gnu_time: time (GNU Time) UNKNOWN
+uv: uv 0.13.8 (x86_64-unknown-linux-gnu)
+
+[pydantic-monty]
+{
+  "version": "1.7.0",
+  "license": "MIT",
+  "license_classifiers": [],
+  "installed_bytes_excluding_pycache": 19861,
+  "largest_files": [
+    {
+      "path": "pydantic_monty-1.7.0.dist-info/METADATA",
+      "bytes": 18800
+    },
+    {
+      "path": "pydantic_monty-1.7.0.dist-info/RECORD",
+      "bytes": 601
+    },
+    {
+      "path": "../../../bin/pydantic-monty",
+      "bytes": 311
+    },
+    {
+      "path": "pydantic_monty-1.7.0.dist-info/WHEEL",
+      "bytes": 87
+    },
+    {
+      "path": "pydantic_monty-1.7.0.dist-info/entry_points.txt",
+      "bytes": 60
+    }
+  ],
+  "pypi_compatible_wheel_candidates": [
+    {
+      "filename": "pydantic_monty-1.7.0-py3-none-any.whl",
+      "bytes": 7680,
+      "sha256": "e74fb9dc4f0b28dc600816ffc39a5aae5e67275b5b71152cb9e21a1dfd6e0665"
+    }
+  ]
+}
+
+[pydantic-monty-client]
+{
+  "version": "1.7.0",
+  "license": "MIT",
+  "license_classifiers": [
+    "License :: OSI Approved :: MIT License"
+  ],
+  "installed_bytes_excluding_pycache": 11739383,
+  "largest_files": [
+    {
+      "path": "pydantic_monty/_monty.cpython-313-x86_64-linux-gnu.so",
+      "bytes": 11083808
+    },
+    {
+      "path": "pydantic_monty_client-1.7.0.dist-info/sboms/pydantic-monty-client.cyclonedx.json",
+      "bytes": 452871
+    },
+    {
+      "path": "pydantic_monty/_monty.pyi",
+      "bytes": 83154
+    },
+    {
+      "path": "pydantic_monty/os_access.py",
+      "bytes": 64325
+    },
+    {
+      "path": "pydantic_monty/class_instance.py",
+      "bytes": 17808
+    }
+  ],
+  "pypi_compatible_wheel_candidates": [
+    {
+      "filename": "pydantic_monty_client-1.7.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "bytes": 4831256,
+      "sha256": "e625bb7d8c9f76081806d46cb4bd0de05a312d9ff703031887d698c0ab1a51b2"
+    }
+  ]
+}
+
+[pydantic-monty-runtime]
+{
+  "version": "1.7.0",
+  "license": "MIT AND Python-2.0.1 AND Apache-2.0",
+  "license_classifiers": [],
+  "installed_bytes_excluding_pycache": 36824604,
+  "largest_files": [
+    {
+      "path": "../../../bin/monty",
+      "bytes": 36355056
+    },
+    {
+      "path": "pydantic_monty_runtime-1.7.0.dist-info/sboms/monty-runtime.cyclonedx.json",
+      "bytes": 435947
+    },
+    {
+      "path": "pydantic_monty_runtime-1.7.0.dist-info/licenses/LICENSE",
+      "bytes": 28106
+    },
+    {
+      "path": "pydantic_monty_runtime-1.7.0.dist-info/METADATA",
+      "bytes": 4607
+    },
+    {
+      "path": "pydantic_monty_runtime-1.7.0.dist-info/RECORD",
+      "bytes": 780
+    }
+  ],
+  "pypi_compatible_wheel_candidates": [
+    {
+      "filename": "pydantic_monty_runtime-1.7.0-py3-none-manylinux_2_28_x86_64.whl",
+      "bytes": 17120254,
+      "sha256": "e7636925b62abb56d411ca49c9be243858e2725c70658d8bd8bd87414901024a"
+    }
+  ]
+}
+
+[typing-extensions]
+{
+  "version": "4.16.0",
+  "license": "PSF-2.0",
+  "license_classifiers": [],
+  "installed_bytes_excluding_pycache": 182965,
+  "largest_files": [
+    {
+      "path": "typing_extensions.py",
+      "bytes": 165012
+    },
+    {
+      "path": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+      "bytes": 13936
+    },
+    {
+      "path": "typing_extensions-4.16.0.dist-info/METADATA",
+      "bytes": 3310
+    },
+    {
+      "path": "typing_extensions-4.16.0.dist-info/RECORD",
+      "bytes": 623
+    },
+    {
+      "path": "typing_extensions-4.16.0.dist-info/WHEEL",
+      "bytes": 82
+    }
+  ],
+  "pypi_compatible_wheel_candidates": [
+    {
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    }
+  ]
+}
+
+Benchmark timing interval: 2026-12-28T12:14:53-05:00 to 2026-12-28T12:15:25-05:00

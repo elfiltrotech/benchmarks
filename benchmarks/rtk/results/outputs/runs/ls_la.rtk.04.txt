@@ -1,0 +1,22 @@
+755  .git/
+755  .github/
+755  billing/
+755  docs/
+755  experiments/
+755  scripts/
+755  tests/
+644  .editorconfig  16B
+644  .env.example  25B
+644  .gitignore  39B
+644  CHANGELOG.md  1.1K
+644  CONTRIBUTING.md  18B
+644  Dockerfile  13B
+644  LICENSE  10B
+644  Makefile  11B
+644  NOTES.md  49B
+644  README.md  130B
+644  benchmark-notes.txt  32B
+644  docker-compose.yml  21B
+644  pyproject.toml  153B
+644  requirements.txt  19B
+644  todo-release.txt  38B

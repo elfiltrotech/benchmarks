@@ -1,0 +1,21 @@
+box:/workspace/backlog-bench/kiri$ uname -sm
+Linux x86_64
+box:/workspace/backlog-bench/kiri$ artifacts/lite/usr/bin/kiri --version
+kiri 0.3.4
+box:/workspace/backlog-bench/kiri$ artifacts/lite/usr/bin/kiri daemon
+2026-12-28T17:17:33.137Z WARN  command failed command=daemon error=on Linux, Kiri runs containers on this machine's kernel and needs root: run `sudo kiri host-access $USER` (or `sudo kiri daemon`)
+box:/workspace/backlog-bench/kiri$ sudo ./kiri-cli run --rm alpine:latest echo ok
+ok
+box:/workspace/backlog-bench/kiri$ sudo ./kiri-cli run --rm --network none alpine:latest cat /etc/alpine-release
+3.25.1
+box:/workspace/backlog-bench/kiri$ sudo ./kiri-cli run --rm alpine:latest nslookup example.com
+;; connection timed out; no servers could be reached
+
+box:/workspace/backlog-bench/kiri$ python3 print_results.py
+API bridge    60.600 ms   n=30
+API none       5.604 ms   n=30
+CLI bridge    66.822 ms   n=15
+CLI none      25.541 ms   n=15
+Idle daemon  RSS 12.738 MiB   PSS 12.734 MiB
+box:/workspace/backlog-bench/kiri$ pgrep -af '[a]rtifacts/lite/usr/bin/kiri' || echo 'Kiri stopped'
+Kiri stopped

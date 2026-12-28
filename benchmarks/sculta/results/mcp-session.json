@@ -1,0 +1,915 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "filtro-digital-bench",
+          "version": "1.0"
+        }
+      }
+    },
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "prompts": {},
+          "resources": {},
+          "tools": {}
+        },
+        "protocolVersion": "2024-11-05",
+        "serverInfo": {
+          "name": "sculta-mcp",
+          "version": "0.5.1"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list",
+      "params": {}
+    },
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "description": "Run Sculta-Pipe (strict=true auto-rolls back; auto-lints; out[] exports; inline=false skips .png embed).\nSculta-Pipe (Z-up, watertight, default m; scalars persist; # comment, // floor-div):\nname = expr | op (multi-line |; _tmp local; del(\"name\"); def f(a=1)=expr; a if c else b; [e for i in range(n) if c], [e for i in xs], [e for (x,z) in pairs]; mesh lists union; [..]+[..]; add/cut/union([..]); len/sum; math +-*/ // % < <= > >= == != and or not sqrt sin cos tan asin acos atan atan2 abs pi; \"+\" joins str+num; last exports, pass --scene/scene=true for all).\nPrims (at=(x,y,z)|[...], z0=Z, rot=(rx,ry,rz)):\nbox(sx,sy,sz) cyl(r,h,segs=32,axis=z) [6:k*60deg] cone(r0,r1,h,segs=32) sphere(r,segs=32,rings=) icosphere(r,subdiv=1) torus(R,r,segs=32,rings=) pipe(ro,ri,h)\nrevolve([(r,z),...],segs=32) extrude2d([(x,y),...],d0,d1,holes=,plane=\"xy\"|\"xz\"|\"yz\") loft([(z,[(x,y),...]),...],t=0) sheet([[(x,y,z),...],...],t=0.02,closed=false) gear(z,m=,h=,bore=)\narc_tube(center=,rx=,rz=,start=-90,end=90,r=) tube([(x,y,z),...],r=) thread(r0,r1,pitch,turns) text3d(\"T\",height=,depth=)\nOps (| or op(m,...); add/cut take at=):\nadd(b,at=) cut(b,at=) intersect(b) mirror(x|y|z) array(n,step) radial(n,r=,axis=z) shell(t,open_top=true) subsurf(levels=1,crease=false)\nbevel(edges,w,segs=1) [vertical|top_rim|bottom_rim|outer_rim|sharp|seam|between(a,b)|all] extrude(faces,d) inset(faces,amt,depth=0) [top|bottom|sides|all]\nmove(x,y,z) rot(rx,ry,rz) scale(sx,sy,sz) align(x|y|z,min|center|max,val) on(base) align_z0(z)\nmat(name,color=(r,g,b[,a]),metallic=0,roughness=0.5,alpha=1,emissive=(r,g,b),transmission=0,double_sided=false) color(r,g,b[,a]) smooth(angle=35) flat() group(path) inst(p,at=,rot=,group=) units(\"mm\") [m|cm|mm|um|in|ft] clearance(a,b) section(part,z) features(part)\nLimits: 4096 stmts, 200k faces/part, 512 range/at/batch, 8192 comp, 16/2048 macro, 256 array (64 overlap); inst() for copies.\nTopics: patterns(multi-part hero props,visual refinement) deform(solidify,deform,map_surface,smooth_add/cut) curves(bezier,nurbs,sweep,rect2d/fillet2d/cut2d) uv(unwrap,tangents,decimate,vcolor) remesh(remesh,repair,bisect,load) scene(group,inst,assert,swing_clear) stdlib(cbore,heatset,snap,gusset,hinge,d_shaft,oring) limits",
+            "inputSchema": {
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "inline": {
+                  "type": "boolean"
+                },
+                "mode": {
+                  "enum": [
+                    "shaded",
+                    "section",
+                    "wire",
+                    "scale"
+                  ],
+                  "type": "string"
+                },
+                "out": {
+                  "description": "Export/render paths (.png return inline).",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "scene": {
+                  "description": "All parts.",
+                  "type": "boolean"
+                },
+                "size": {
+                  "type": "integer"
+                },
+                "strict": {
+                  "type": "boolean"
+                },
+                "view": {
+                  "enum": [
+                    "quad",
+                    "front",
+                    "back",
+                    "right",
+                    "left",
+                    "top",
+                    "iso"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "type": "object"
+            },
+            "name": "eval"
+          },
+          {
+            "description": "Scene invariants, single-part features, full lint/contacts, or topic spec.",
+            "inputSchema": {
+              "properties": {
+                "lint": {
+                  "type": "boolean"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "topic": {
+                  "description": "Spec topic.",
+                  "enum": [
+                    "patterns",
+                    "deform",
+                    "curves",
+                    "uv",
+                    "normals",
+                    "remesh",
+                    "scene",
+                    "stdlib",
+                    "limits"
+                  ],
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "name": "inspect"
+          },
+          {
+            "description": "CoW snapshot (eval strict=true auto-rolls back errors).",
+            "inputSchema": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "checkpoint",
+                    "rollback",
+                    "undo",
+                    "reset"
+                  ],
+                  "type": "string"
+                },
+                "tag": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            },
+            "name": "tx"
+          },
+          {
+            "description": "Export .glb/.step/.3mf/.stl/.obj/.svg/.blend/.png (inline=false skips image embed).",
+            "inputSchema": {
+              "properties": {
+                "inline": {
+                  "type": "boolean"
+                },
+                "mode": {
+                  "enum": [
+                    "shaded",
+                    "section",
+                    "wire",
+                    "scale"
+                  ],
+                  "type": "string"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "paths": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "scene": {
+                  "description": "All parts.",
+                  "type": "boolean"
+                },
+                "size": {
+                  "description": "Preview px.",
+                  "type": "integer"
+                },
+                "view": {
+                  "description": "quad|front|back|right|left|top|iso",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "name": "export"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [4.69ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.23ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.25ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.20ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.24ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.21ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "tx",
+        "arguments": {
+          "action": "reset"
+        }
+      }
+    },
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK scene reset",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "eval",
+        "arguments": {
+          "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\n",
+          "strict": true,
+          "inline": false,
+          "out": [
+            "/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.22ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\ndiff: +flange (vol=2.576)\nOK exported '/workspace/backlog-bench/sculta/artifacts/flange-mcp.glb' V=328 F=672 WT=ok NM=0 vol=2.576",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "OK [0.00ms] parts=1\n- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]\n  tags: back(2) bottom(172) front(2) left(2) right(2) side(320) top(172)\nsync: rev=r1 render=none export=r1(ok)",
+            "type": "text"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

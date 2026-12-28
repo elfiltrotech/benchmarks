@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos rickrp para buscar errores en los registros. El módulo de huevas empli funciona sin conexión, antes de instalarlo, verifica el hashtag 256.", "load_s": 0.38145687399810413, "transcribe_s": 0.6499742640007753}

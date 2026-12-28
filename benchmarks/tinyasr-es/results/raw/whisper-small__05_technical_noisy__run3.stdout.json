@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postre SQL. Con Open Telemetry revisamos las métricas y usamos repredes errores en los repredes. El módulo de web assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.", "load_s": 0.8658660079963738, "transcribe_s": 1.6652475650043925}

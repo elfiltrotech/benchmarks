@@ -1,0 +1,1 @@
+{"text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos RigGrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.", "load_s": 0.887895022999146, "transcribe_s": 1.8754433210051502}

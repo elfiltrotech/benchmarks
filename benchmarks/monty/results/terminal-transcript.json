@@ -1,0 +1,37 @@
+[
+  {
+    "command": "monty --version",
+    "output": "monty-runtime 1.7.0\n",
+    "exit_code": 0
+  },
+  {
+    "command": "python scripts/show_results.py",
+    "output": "Monty 1.7.0 | mediana de 30 ejecuciones | ms\nMODO                                FIBONACCI       JSON      TEXTO\nMonty caliente / misma sesion           0.453      0.450      0.370\nMonty caliente / sesion nueva           0.584      0.527      0.453\nMonty CLI / proceso nuevo               2.240      2.547      2.207\nPython 3.13.5 / proceso nuevo          11.981     19.432     11.335\n",
+    "exit_code": 0
+  },
+  {
+    "command": "monty -c \"print(open('/etc/passwd').read())\" 2>&1",
+    "output": "131.09μs ❯ error: NotImplementedError: OS function 'open' not implemented with standard execution\n",
+    "exit_code": 1
+  },
+  {
+    "command": "monty -c \"import socket\" 2>&1 | tail -n 1",
+    "output": "ModuleNotFoundError: No module named 'socket'\n",
+    "exit_code": 1
+  },
+  {
+    "command": "monty -c \"import subprocess\" 2>&1 | tail -n 1",
+    "output": "ModuleNotFoundError: No module named 'subprocess'\n",
+    "exit_code": 1
+  },
+  {
+    "command": "monty --max-feed-duration 0.5 -c $'while True:\\n pass' 2>&1",
+    "output": "500.13ms ❯ error: TimeoutError: feed time limit exceeded: 500.087069ms > 500ms\n",
+    "exit_code": 1
+  },
+  {
+    "command": "monty --max-memory 16MB -c \"x = [0] * 100_000_000\" 2>&1 | tail -n 1",
+    "output": "MemoryError: memory limit exceeded: 1600041675 bytes > 16777216 bytes\n",
+    "exit_code": 1
+  }
+]

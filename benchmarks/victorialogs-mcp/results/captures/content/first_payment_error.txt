@@ -1,0 +1,1 @@
+{"_time":"2026-12-28T14:30:00.245Z","service":"payments","version":"2.4.1","_msg":"database connection pool exhausted: timeout acquiring connection after 2870ms order_id=448646","trace_id":"f77492323b1dc8d4"}

@@ -1,0 +1,1666 @@
+{
+  "tool": {
+    "repository": "https://github.com/rtk-ai/rtk",
+    "release": "v1.4.0",
+    "tag_commit": "53db0fe8254ac6589b4c7f8ff8e4d00b880a3a56",
+    "commit_source": "git ls-remote --tags https://github.com/rtk-ai/rtk (lightweight tag v1.4.0)",
+    "download_url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz",
+    "checksum_verification": "Archive SHA-256 matched the checksums.txt published with the same GitHub release",
+    "version_output": "rtk 1.4.0",
+    "binary_bytes": 17405944,
+    "binary_mb_decimal": 17.406,
+    "binary_mib": 16.6,
+    "binary_sha256": "4ee73ed576a0c1a5202d939aad45f80d03e2549f42a5151cbc3f68fd726ecb14",
+    "archive_bytes": 7622285,
+    "archive_sha256": "de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9",
+    "license": "CLI Apache-2.0; linked rtk-engine BUSL-1.1 (source-available)"
+  },
+  "environment": {
+    "date": "2026-12-28T12:13:40-05:00",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "kernel": "6.12.115+",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "logical_cpus": 8,
+    "load_average_before": [
+      0.6884765625,
+      0.2861328125,
+      0.2421875
+    ],
+    "load_average_after": [
+      0.8740234375,
+      0.33154296875,
+      0.25732421875
+    ],
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "rtk": "rtk 1.4.0",
+    "python": "3.13.5",
+    "pytest": "pytest 9.2.0",
+    "git": "git version 2.47.3",
+    "ls": "ls (GNU coreutils) 9.7",
+    "tiktoken": "0.14.0"
+  },
+  "method": {
+    "measured_runs_per_variant": 9,
+    "initial_runs_excluded": 1,
+    "warmup_runs_excluded": 2,
+    "order": "Alternating raw/rtk order on each measured run",
+    "capture": "stdout and stderr merged into one pipe; exact bytes, no normalization",
+    "tokenizers": [
+      "o200k_base",
+      "cl100k_base"
+    ],
+    "primary_tokenizer": "o200k_base",
+    "canonical_output": "First measured run; ranges across all measured runs are also recorded",
+    "overall_reduction": "1 - sum(rtk tokens) / sum(raw tokens), one invocation of each of the four commands",
+    "latency": "Wall-clock time of subprocess.run, including process startup and output capture",
+    "rtk_configuration": "Default configuration, isolated HOME, no hooks installed; telemetry left at default (disabled)"
+  },
+  "fixture": {
+    "path": "/workspace/backlog-bench/rtk/fixture/subscription-billing",
+    "description": "Locally generated subscription billing Python project",
+    "commits": 32,
+    "head": "a01698ddbd4f80a70e7449ec31563f9072fe2348",
+    "root_entries_excluding_dot_and_dotdot": 22,
+    "git_status_porcelain": [
+      " M README.md",
+      "M  billing/audit.py",
+      " M billing/coupons.py",
+      "M  billing/customers.py",
+      "A  billing/export.py",
+      " D billing/legacy.py",
+      " M billing/webhooks.py",
+      " M docs/deployment.md",
+      "?? .env.example",
+      "?? NOTES.md",
+      "?? benchmark-notes.txt",
+      "?? experiments/",
+      "?? scripts/check_invoices.py",
+      "?? todo-release.txt"
+    ],
+    "tests": {
+      "total": 14,
+      "passed": 12,
+      "failed": 2
+    }
+  },
+  "commands": {
+    "git_status": {
+      "initial_run_excluded": {
+        "raw": {
+          "ms": 1.902,
+          "exit_code": 0,
+          "bytes": 694,
+          "lines": 25,
+          "o200k_base": 191,
+          "cl100k_base": 189,
+          "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+        },
+        "rtk": {
+          "ms": 17.913,
+          "exit_code": 0,
+          "bytes": 289,
+          "lines": 15,
+          "o200k_base": 82,
+          "cl100k_base": 81,
+          "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+        }
+      },
+      "raw": {
+        "command": "git status",
+        "median_ms": 1.645,
+        "min_ms": 1.584,
+        "max_ms": 2.022,
+        "canonical_file": "results/outputs/git_status.raw.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 694,
+          "lines": 25,
+          "o200k_base": 191,
+          "cl100k_base": 189,
+          "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 694,
+            "max": 694,
+            "median": 694
+          },
+          "lines": {
+            "min": 25,
+            "max": 25,
+            "median": 25
+          },
+          "o200k_base": {
+            "min": 191,
+            "max": 191,
+            "median": 191
+          },
+          "cl100k_base": {
+            "min": 189,
+            "max": 189,
+            "median": 189
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 1.645,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.01.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 2,
+            "ms": 1.637,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.02.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 3,
+            "ms": 1.589,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.03.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 4,
+            "ms": 2.022,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.04.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 5,
+            "ms": 1.668,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.05.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 6,
+            "ms": 1.981,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.06.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 7,
+            "ms": 1.785,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.07.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 8,
+            "ms": 1.605,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.08.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          },
+          {
+            "run": 9,
+            "ms": 1.584,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.raw.09.txt",
+            "bytes": 694,
+            "lines": 25,
+            "o200k_base": 191,
+            "cl100k_base": 189,
+            "sha256": "50afbefb18bec4aa598b7ea30320bbd9cb17795c5c2711c1899f93e1a3d61790"
+          }
+        ]
+      },
+      "rtk": {
+        "command": "rtk git status",
+        "median_ms": 7.743,
+        "min_ms": 7.209,
+        "max_ms": 8.767,
+        "canonical_file": "results/outputs/git_status.rtk.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 289,
+          "lines": 15,
+          "o200k_base": 82,
+          "cl100k_base": 81,
+          "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 289,
+            "max": 289,
+            "median": 289
+          },
+          "lines": {
+            "min": 15,
+            "max": 15,
+            "median": 15
+          },
+          "o200k_base": {
+            "min": 82,
+            "max": 82,
+            "median": 82
+          },
+          "cl100k_base": {
+            "min": 81,
+            "max": 81,
+            "median": 81
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 7.584,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.01.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 2,
+            "ms": 7.528,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.02.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 3,
+            "ms": 8.428,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.03.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 4,
+            "ms": 7.209,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.04.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 5,
+            "ms": 8.767,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.05.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 6,
+            "ms": 7.743,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.06.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 7,
+            "ms": 8.155,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.07.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 8,
+            "ms": 8.223,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.08.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          },
+          {
+            "run": 9,
+            "ms": 7.707,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_status.rtk.09.txt",
+            "bytes": 289,
+            "lines": 15,
+            "o200k_base": 82,
+            "cl100k_base": 81,
+            "sha256": "7ee3eda5b54620948d13d88629911060b8b9fb1a2b997890a5369f208f8f7c4a"
+          }
+        ]
+      },
+      "reduction_percent": {
+        "bytes": 58.36,
+        "lines": 40.0,
+        "o200k_base": 57.07,
+        "cl100k_base": 57.14
+      },
+      "median_latency_overhead_ms": 6.098,
+      "median_paired_latency_overhead_ms": 6.123,
+      "exit_codes_match": true
+    },
+    "git_log": {
+      "initial_run_excluded": {
+        "raw": {
+          "ms": 1.706,
+          "exit_code": 0,
+          "bytes": 4477,
+          "lines": 133,
+          "o200k_base": 1459,
+          "cl100k_base": 1473,
+          "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+        },
+        "rtk": {
+          "ms": 7.047,
+          "exit_code": 0,
+          "bytes": 2241,
+          "lines": 27,
+          "o200k_base": 536,
+          "cl100k_base": 550,
+          "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+        }
+      },
+      "raw": {
+        "command": "git log -20",
+        "median_ms": 1.697,
+        "min_ms": 1.621,
+        "max_ms": 2.098,
+        "canonical_file": "results/outputs/git_log.raw.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 4477,
+          "lines": 133,
+          "o200k_base": 1459,
+          "cl100k_base": 1473,
+          "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 4477,
+            "max": 4477,
+            "median": 4477
+          },
+          "lines": {
+            "min": 133,
+            "max": 133,
+            "median": 133
+          },
+          "o200k_base": {
+            "min": 1459,
+            "max": 1459,
+            "median": 1459
+          },
+          "cl100k_base": {
+            "min": 1473,
+            "max": 1473,
+            "median": 1473
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 1.621,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.01.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 2,
+            "ms": 1.939,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.02.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 3,
+            "ms": 2.098,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.03.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 4,
+            "ms": 1.928,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.04.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 5,
+            "ms": 1.697,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.05.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 6,
+            "ms": 1.695,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.06.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 7,
+            "ms": 1.693,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.07.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 8,
+            "ms": 1.696,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.08.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          },
+          {
+            "run": 9,
+            "ms": 2.033,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.raw.09.txt",
+            "bytes": 4477,
+            "lines": 133,
+            "o200k_base": 1459,
+            "cl100k_base": 1473,
+            "sha256": "ef2593a20736ba90057fefde7869b0c25f1156ac490d6548e734a6fbe5c48752"
+          }
+        ]
+      },
+      "rtk": {
+        "command": "rtk git log -20",
+        "median_ms": 5.912,
+        "min_ms": 5.502,
+        "max_ms": 6.7,
+        "canonical_file": "results/outputs/git_log.rtk.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 2241,
+          "lines": 27,
+          "o200k_base": 536,
+          "cl100k_base": 550,
+          "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 2241,
+            "max": 2241,
+            "median": 2241
+          },
+          "lines": {
+            "min": 27,
+            "max": 27,
+            "median": 27
+          },
+          "o200k_base": {
+            "min": 536,
+            "max": 536,
+            "median": 536
+          },
+          "cl100k_base": {
+            "min": 550,
+            "max": 550,
+            "median": 550
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 6.409,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.01.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 2,
+            "ms": 5.912,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.02.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 3,
+            "ms": 6.33,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.03.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 4,
+            "ms": 5.82,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.04.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 5,
+            "ms": 5.592,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.05.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 6,
+            "ms": 5.757,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.06.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 7,
+            "ms": 5.502,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.07.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 8,
+            "ms": 6.7,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.08.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          },
+          {
+            "run": 9,
+            "ms": 6.452,
+            "exit_code": 0,
+            "file": "results/outputs/runs/git_log.rtk.09.txt",
+            "bytes": 2241,
+            "lines": 27,
+            "o200k_base": 536,
+            "cl100k_base": 550,
+            "sha256": "39b713004bc1da0964801a4b8ceacb3b4e7797def0df0468438413ded7051193"
+          }
+        ]
+      },
+      "reduction_percent": {
+        "bytes": 49.94,
+        "lines": 79.7,
+        "o200k_base": 63.26,
+        "cl100k_base": 62.66
+      },
+      "median_latency_overhead_ms": 4.215,
+      "median_paired_latency_overhead_ms": 4.062,
+      "exit_codes_match": true
+    },
+    "ls_la": {
+      "initial_run_excluded": {
+        "raw": {
+          "ms": 2.414,
+          "exit_code": 0,
+          "bytes": 1204,
+          "lines": 25,
+          "o200k_base": 557,
+          "cl100k_base": 556,
+          "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+        },
+        "rtk": {
+          "ms": 7.106,
+          "exit_code": 0,
+          "bytes": 449,
+          "lines": 22,
+          "o200k_base": 177,
+          "cl100k_base": 176,
+          "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+        }
+      },
+      "raw": {
+        "command": "ls -la",
+        "median_ms": 2.167,
+        "min_ms": 1.969,
+        "max_ms": 2.363,
+        "canonical_file": "results/outputs/ls_la.raw.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 1204,
+          "lines": 25,
+          "o200k_base": 557,
+          "cl100k_base": 556,
+          "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 1204,
+            "max": 1204,
+            "median": 1204
+          },
+          "lines": {
+            "min": 25,
+            "max": 25,
+            "median": 25
+          },
+          "o200k_base": {
+            "min": 557,
+            "max": 557,
+            "median": 557
+          },
+          "cl100k_base": {
+            "min": 556,
+            "max": 556,
+            "median": 556
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 2.363,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.01.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 2,
+            "ms": 1.997,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.02.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 3,
+            "ms": 2.267,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.03.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 4,
+            "ms": 2.25,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.04.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 5,
+            "ms": 1.995,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.05.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 6,
+            "ms": 1.969,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.06.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 7,
+            "ms": 2.167,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.07.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 8,
+            "ms": 2.295,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.08.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          },
+          {
+            "run": 9,
+            "ms": 2.053,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.raw.09.txt",
+            "bytes": 1204,
+            "lines": 25,
+            "o200k_base": 557,
+            "cl100k_base": 556,
+            "sha256": "88be1c88224e57b5f5d92b20002b8d0bea4aca784479577b7b6ca9b4e91ec598"
+          }
+        ]
+      },
+      "rtk": {
+        "command": "rtk ls -la",
+        "median_ms": 7.163,
+        "min_ms": 6.508,
+        "max_ms": 8.036,
+        "canonical_file": "results/outputs/ls_la.rtk.txt",
+        "exit_codes": [
+          0
+        ],
+        "canonical": {
+          "bytes": 449,
+          "lines": 22,
+          "o200k_base": 177,
+          "cl100k_base": 176,
+          "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 449,
+            "max": 449,
+            "median": 449
+          },
+          "lines": {
+            "min": 22,
+            "max": 22,
+            "median": 22
+          },
+          "o200k_base": {
+            "min": 177,
+            "max": 177,
+            "median": 177
+          },
+          "cl100k_base": {
+            "min": 176,
+            "max": 176,
+            "median": 176
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 7.735,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.01.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 2,
+            "ms": 6.508,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.02.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 3,
+            "ms": 7.303,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.03.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 4,
+            "ms": 6.911,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.04.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 5,
+            "ms": 7.163,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.05.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 6,
+            "ms": 7.505,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.06.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 7,
+            "ms": 8.036,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.07.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 8,
+            "ms": 6.799,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.08.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          },
+          {
+            "run": 9,
+            "ms": 7.149,
+            "exit_code": 0,
+            "file": "results/outputs/runs/ls_la.rtk.09.txt",
+            "bytes": 449,
+            "lines": 22,
+            "o200k_base": 177,
+            "cl100k_base": 176,
+            "sha256": "96b1fba067ff9903c53482daa5a280be338986f63e4b62852c1884d9d064562f"
+          }
+        ]
+      },
+      "reduction_percent": {
+        "bytes": 62.71,
+        "lines": 12.0,
+        "o200k_base": 68.22,
+        "cl100k_base": 68.35
+      },
+      "median_latency_overhead_ms": 4.996,
+      "median_paired_latency_overhead_ms": 5.096,
+      "exit_codes_match": true
+    },
+    "pytest": {
+      "initial_run_excluded": {
+        "raw": {
+          "ms": 237.94,
+          "exit_code": 1,
+          "bytes": 3532,
+          "lines": 84,
+          "o200k_base": 843,
+          "cl100k_base": 850,
+          "sha256": "09b3974988d2e55385bba7c8be1f604a6a076480fb5f0401505fb2ce3d0d3cac"
+        },
+        "rtk": {
+          "ms": 215.179,
+          "exit_code": 1,
+          "bytes": 644,
+          "lines": 16,
+          "o200k_base": 198,
+          "cl100k_base": 198,
+          "sha256": "4de36a367b8f261dbad5f73c03393346a7e193f2b4fd332cb55d9d726e83ab3d"
+        }
+      },
+      "raw": {
+        "command": "pytest -p no:cacheprovider",
+        "median_ms": 215.012,
+        "min_ms": 205.166,
+        "max_ms": 243.287,
+        "canonical_file": "results/outputs/pytest.raw.txt",
+        "exit_codes": [
+          1
+        ],
+        "canonical": {
+          "bytes": 3532,
+          "lines": 84,
+          "o200k_base": 843,
+          "cl100k_base": 850,
+          "sha256": "59cbdd58700b84b4d5c919982f168efd1c260a9ff4df1516bf719699b3e63eac"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 3532,
+            "max": 3532,
+            "median": 3532
+          },
+          "lines": {
+            "min": 84,
+            "max": 84,
+            "median": 84
+          },
+          "o200k_base": {
+            "min": 843,
+            "max": 843,
+            "median": 843
+          },
+          "cl100k_base": {
+            "min": 850,
+            "max": 850,
+            "median": 850
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 219.785,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.01.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "59cbdd58700b84b4d5c919982f168efd1c260a9ff4df1516bf719699b3e63eac"
+          },
+          {
+            "run": 2,
+            "ms": 243.287,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.02.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "42222f900415f4d1e2bb86a9dbfc704d49ba22037921945afc8b5777431cd9a9"
+          },
+          {
+            "run": 3,
+            "ms": 205.166,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.03.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "33ecb2375a4312ffbea01dbae59d84b912b863a28711364eba5e154b54a62f30"
+          },
+          {
+            "run": 4,
+            "ms": 215.012,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.04.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "33ecb2375a4312ffbea01dbae59d84b912b863a28711364eba5e154b54a62f30"
+          },
+          {
+            "run": 5,
+            "ms": 210.428,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.05.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "33ecb2375a4312ffbea01dbae59d84b912b863a28711364eba5e154b54a62f30"
+          },
+          {
+            "run": 6,
+            "ms": 214.65,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.06.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "33ecb2375a4312ffbea01dbae59d84b912b863a28711364eba5e154b54a62f30"
+          },
+          {
+            "run": 7,
+            "ms": 207.605,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.07.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "33ecb2375a4312ffbea01dbae59d84b912b863a28711364eba5e154b54a62f30"
+          },
+          {
+            "run": 8,
+            "ms": 222.347,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.08.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "59cbdd58700b84b4d5c919982f168efd1c260a9ff4df1516bf719699b3e63eac"
+          },
+          {
+            "run": 9,
+            "ms": 229.958,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.raw.09.txt",
+            "bytes": 3532,
+            "lines": 84,
+            "o200k_base": 843,
+            "cl100k_base": 850,
+            "sha256": "09b3974988d2e55385bba7c8be1f604a6a076480fb5f0401505fb2ce3d0d3cac"
+          }
+        ]
+      },
+      "rtk": {
+        "command": "rtk pytest -p no:cacheprovider",
+        "median_ms": 210.917,
+        "min_ms": 199.311,
+        "max_ms": 231.54,
+        "canonical_file": "results/outputs/pytest.rtk.txt",
+        "exit_codes": [
+          1
+        ],
+        "canonical": {
+          "bytes": 644,
+          "lines": 16,
+          "o200k_base": 199,
+          "cl100k_base": 199,
+          "sha256": "39f5786c6991329499c5074d0e8c3776d684a27ecf10d8a8b4fa7342ee5ab413"
+        },
+        "ranges": {
+          "bytes": {
+            "min": 644,
+            "max": 653,
+            "median": 644
+          },
+          "lines": {
+            "min": 16,
+            "max": 16,
+            "median": 16
+          },
+          "o200k_base": {
+            "min": 198,
+            "max": 200,
+            "median": 199
+          },
+          "cl100k_base": {
+            "min": 198,
+            "max": 200,
+            "median": 199
+          }
+        },
+        "runs": [
+          {
+            "run": 1,
+            "ms": 210.917,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.01.txt",
+            "bytes": 644,
+            "lines": 16,
+            "o200k_base": 199,
+            "cl100k_base": 199,
+            "sha256": "39f5786c6991329499c5074d0e8c3776d684a27ecf10d8a8b4fa7342ee5ab413"
+          },
+          {
+            "run": 2,
+            "ms": 216.188,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.02.txt",
+            "bytes": 653,
+            "lines": 16,
+            "o200k_base": 200,
+            "cl100k_base": 200,
+            "sha256": "2fd2bff2daa9c038cd9b87ff645d6f59a85965c639de749926e57677c2e1d50f"
+          },
+          {
+            "run": 3,
+            "ms": 214.68,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.03.txt",
+            "bytes": 653,
+            "lines": 16,
+            "o200k_base": 200,
+            "cl100k_base": 200,
+            "sha256": "2fd2bff2daa9c038cd9b87ff645d6f59a85965c639de749926e57677c2e1d50f"
+          },
+          {
+            "run": 4,
+            "ms": 213.082,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.04.txt",
+            "bytes": 644,
+            "lines": 16,
+            "o200k_base": 198,
+            "cl100k_base": 198,
+            "sha256": "4de36a367b8f261dbad5f73c03393346a7e193f2b4fd332cb55d9d726e83ab3d"
+          },
+          {
+            "run": 5,
+            "ms": 205.925,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.05.txt",
+            "bytes": 644,
+            "lines": 16,
+            "o200k_base": 198,
+            "cl100k_base": 198,
+            "sha256": "4de36a367b8f261dbad5f73c03393346a7e193f2b4fd332cb55d9d726e83ab3d"
+          },
+          {
+            "run": 6,
+            "ms": 231.54,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.06.txt",
+            "bytes": 644,
+            "lines": 16,
+            "o200k_base": 199,
+            "cl100k_base": 199,
+            "sha256": "39f5786c6991329499c5074d0e8c3776d684a27ecf10d8a8b4fa7342ee5ab413"
+          },
+          {
+            "run": 7,
+            "ms": 205.924,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.07.txt",
+            "bytes": 653,
+            "lines": 16,
+            "o200k_base": 200,
+            "cl100k_base": 200,
+            "sha256": "2fd2bff2daa9c038cd9b87ff645d6f59a85965c639de749926e57677c2e1d50f"
+          },
+          {
+            "run": 8,
+            "ms": 201.666,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.08.txt",
+            "bytes": 644,
+            "lines": 16,
+            "o200k_base": 198,
+            "cl100k_base": 198,
+            "sha256": "4de36a367b8f261dbad5f73c03393346a7e193f2b4fd332cb55d9d726e83ab3d"
+          },
+          {
+            "run": 9,
+            "ms": 199.311,
+            "exit_code": 1,
+            "file": "results/outputs/runs/pytest.rtk.09.txt",
+            "bytes": 653,
+            "lines": 16,
+            "o200k_base": 200,
+            "cl100k_base": 200,
+            "sha256": "2fd2bff2daa9c038cd9b87ff645d6f59a85965c639de749926e57677c2e1d50f"
+          }
+        ]
+      },
+      "reduction_percent": {
+        "bytes": 81.77,
+        "lines": 80.95,
+        "o200k_base": 76.39,
+        "cl100k_base": 76.59
+      },
+      "median_latency_overhead_ms": -4.095,
+      "median_paired_latency_overhead_ms": -4.503,
+      "exit_codes_match": true
+    }
+  },
+  "totals": {
+    "bytes": {
+      "raw": 9907,
+      "rtk": 3623,
+      "saved": 6284,
+      "reduction_percent": 63.43
+    },
+    "lines": {
+      "raw": 267,
+      "rtk": 80,
+      "saved": 187,
+      "reduction_percent": 70.04
+    },
+    "o200k_base": {
+      "raw": 3050,
+      "rtk": 994,
+      "saved": 2056,
+      "reduction_percent": 67.41
+    },
+    "cl100k_base": {
+      "raw": 3068,
+      "rtk": 1006,
+      "saved": 2062,
+      "reduction_percent": 67.21
+    },
+    "sum_of_median_ms": {
+      "raw": 220.521,
+      "rtk": 231.735,
+      "overhead": 11.214
+    }
+  },
+  "failure_details": {
+    "assertion_file_and_line": {
+      "text": "tests/test_checkout.py:17",
+      "in_raw": true,
+      "in_rtk": true
+    },
+    "assertion_test_name": {
+      "text": "test_discounted_checkout",
+      "in_raw": true,
+      "in_rtk": true
+    },
+    "discount_diff": {
+      "text": "{'discounted_cents': 9750} != {'discounted_cents': 7500}",
+      "in_raw": true,
+      "in_rtk": false
+    },
+    "total_diff": {
+      "text": "{'total_cents': 10725} != {'total_cents': 8250}",
+      "in_raw": true,
+      "in_rtk": true
+    },
+    "captured_stdout": {
+      "text": "checkout request: customer=cus_042 plan=team seats=2 discount=25",
+      "in_raw": true,
+      "in_rtk": false
+    },
+    "exception_test_frame": {
+      "text": "tests/test_checkout.py:27",
+      "in_raw": true,
+      "in_rtk": true
+    },
+    "exception_monthly_renewal_frame": {
+      "text": "billing/service.py:15",
+      "in_raw": true,
+      "in_rtk": false
+    },
+    "exception_checkout_frame": {
+      "text": "billing/service.py:12",
+      "in_raw": true,
+      "in_rtk": false
+    },
+    "exception_finalize_invoice_frame": {
+      "text": "billing/invoices.py:17",
+      "in_raw": true,
+      "in_rtk": false
+    },
+    "exception_exact_file_and_line": {
+      "text": "billing/invoices.py:8",
+      "in_raw": true,
+      "in_rtk": true
+    },
+    "exception_message": {
+      "text": "KeyError: 'customer'",
+      "in_raw": true,
+      "in_rtk": true
+    }
+  },
+  "recall": {
+    "default": {
+      "command": "rtk recall 2334763706b7d11a",
+      "exit_code": 0,
+      "file": "results/outputs/pytest.recall_default.txt",
+      "bytes": 1513,
+      "lines": 31,
+      "o200k_base": 334,
+      "cl100k_base": 346,
+      "sha256": "d7fc4e104a43e264304ac6ee45a59d2a4d51f21fdb82ff7110af51c45b927f00"
+    },
+    "full": {
+      "command": "rtk recall 2334763706b7d11a --full",
+      "exit_code": 0,
+      "file": "results/outputs/pytest.recall_full.txt",
+      "bytes": 1513,
+      "lines": 31,
+      "o200k_base": 334,
+      "cl100k_base": 346,
+      "sha256": "d7fc4e104a43e264304ac6ee45a59d2a4d51f21fdb82ff7110af51c45b927f00"
+    },
+    "full_checks": {
+      "assertion_file_and_line": true,
+      "assertion_test_name": true,
+      "discount_diff": true,
+      "total_diff": true,
+      "captured_stdout": true,
+      "exception_test_frame": true,
+      "exception_monthly_renewal_frame": true,
+      "exception_checkout_frame": true,
+      "exception_finalize_invoice_frame": true,
+      "exception_exact_file_and_line": true,
+      "exception_message": true
+    }
+  },
+  "information_retention": {
+    "git_status_paths": {
+      "total": 14,
+      "retained": 14
+    },
+    "git_log_commits": {
+      "total": 20,
+      "retained": 20
+    },
+    "ls_entries": {
+      "total": 22,
+      "retained": 22
+    }
+  },
+  "supplementary": {
+    "native_compact": {
+      "git_status": {
+        "command": "git status --short --branch",
+        "exit_code": 0,
+        "file": "results/outputs/git_status.native_compact.txt",
+        "median_ms": 1.62,
+        "bytes": 290,
+        "lines": 15,
+        "o200k_base": 82,
+        "cl100k_base": 81,
+        "sha256": "701b7f3012e5776088a85ebdacfc2956e276bcbd811c7f33b646f3240978de17",
+        "reduction_vs_default_percent": {
+          "o200k_base": 57.07,
+          "cl100k_base": 57.14
+        },
+        "rtk_reduction_vs_native_compact_percent": {
+          "o200k_base": 0.0,
+          "cl100k_base": 0.0
+        }
+      },
+      "git_log": {
+        "command": "git log --oneline -20",
+        "exit_code": 0,
+        "file": "results/outputs/git_log.native_compact.txt",
+        "median_ms": 1.791,
+        "bytes": 836,
+        "lines": 20,
+        "o200k_base": 208,
+        "cl100k_base": 208,
+        "sha256": "2155aadb159da6c7f6c853d167a18a35f419f6b719fd3ac994602f4f8d9a31d2",
+        "reduction_vs_default_percent": {
+          "o200k_base": 85.74,
+          "cl100k_base": 85.88
+        },
+        "rtk_reduction_vs_native_compact_percent": {
+          "o200k_base": -157.69,
+          "cl100k_base": -164.42
+        }
+      },
+      "ls_la": {
+        "command": "ls -A",
+        "exit_code": 0,
+        "file": "results/outputs/ls_la.native_compact.txt",
+        "median_ms": 1.926,
+        "bytes": 254,
+        "lines": 22,
+        "o200k_base": 70,
+        "cl100k_base": 70,
+        "sha256": "324b7cf080f286bf1588fd9f205e94c3e2190ee4337aa149428c8512fd37a990",
+        "reduction_vs_default_percent": {
+          "o200k_base": 87.43,
+          "cl100k_base": 87.41
+        },
+        "rtk_reduction_vs_native_compact_percent": {
+          "o200k_base": -152.86,
+          "cl100k_base": -151.43
+        }
+      },
+      "pytest": {
+        "command": "pytest -q --tb=short -p no:cacheprovider",
+        "exit_code": 1,
+        "file": "results/outputs/pytest.native_compact.txt",
+        "median_ms": 203.519,
+        "bytes": 1756,
+        "lines": 34,
+        "o200k_base": 378,
+        "cl100k_base": 387,
+        "sha256": "101a80d6b1e19200f7cbd3747ab46e4aa70258295c295b04ac069ee8febce23d",
+        "reduction_vs_default_percent": {
+          "o200k_base": 55.16,
+          "cl100k_base": 54.47
+        },
+        "rtk_reduction_vs_native_compact_percent": {
+          "o200k_base": 47.35,
+          "cl100k_base": 48.58
+        }
+      }
+    },
+    "native_compact_total_o200k_base": 738,
+    "native_compact_reduction_vs_default_percent": 75.8,
+    "rtk_reduction_vs_native_compact_percent": -34.69,
+    "small_outputs": {
+      "small_ls": {
+        "raw": {
+          "command": "ls README.md",
+          "exit_code": 0,
+          "file": "results/outputs/small_ls.raw.txt",
+          "bytes": 10,
+          "lines": 1,
+          "o200k_base": 3,
+          "cl100k_base": 3,
+          "sha256": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d"
+        },
+        "rtk": {
+          "command": "rtk ls README.md",
+          "exit_code": 0,
+          "file": "results/outputs/small_ls.rtk.txt",
+          "bytes": 10,
+          "lines": 1,
+          "o200k_base": 3,
+          "cl100k_base": 3,
+          "sha256": "d0919d5bb7576d4b1a495856f1e561985d1063a8e22c74dfb90a5267c165331d"
+        },
+        "reduction_percent_o200k_base": 0.0
+      },
+      "small_git_branch": {
+        "raw": {
+          "command": "git branch --show-current",
+          "exit_code": 0,
+          "file": "results/outputs/small_git_branch.raw.txt",
+          "bytes": 5,
+          "lines": 1,
+          "o200k_base": 2,
+          "cl100k_base": 2,
+          "sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"
+        },
+        "rtk": {
+          "command": "rtk git branch --show-current",
+          "exit_code": 0,
+          "file": "results/outputs/small_git_branch.rtk.txt",
+          "bytes": 5,
+          "lines": 1,
+          "o200k_base": 2,
+          "cl100k_base": 2,
+          "sha256": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"
+        },
+        "reduction_percent_o200k_base": 0.0
+      }
+    },
+    "rtk_verbose_pytest": {
+      "command": "rtk -v pytest -p no:cacheprovider",
+      "exit_code": 1,
+      "file": "results/outputs/pytest.rtk_verbose.txt",
+      "bytes": 708,
+      "lines": 17,
+      "o200k_base": 219,
+      "cl100k_base": 221,
+      "sha256": "1768cbd540cd7612cf7bee90e4233c3090d6dd9e25f940a205c0d12e599b2926"
+    },
+    "pytest_vv": {
+      "raw": {
+        "command": "pytest -vv -p no:cacheprovider",
+        "exit_code": 1,
+        "file": "results/outputs/pytest_vv.raw.txt",
+        "bytes": 6367,
+        "lines": 140,
+        "o200k_base": 1669,
+        "cl100k_base": 1676,
+        "sha256": "994748f24d9d0316d6437107b806ffad74f3d397aaba824d43e0f14eff7ee0df"
+      },
+      "rtk": {
+        "command": "rtk pytest -vv -p no:cacheprovider",
+        "exit_code": 1,
+        "file": "results/outputs/pytest_vv.rtk.txt",
+        "bytes": 679,
+        "lines": 16,
+        "o200k_base": 201,
+        "cl100k_base": 201,
+        "sha256": "bd56cf7284849d991897e74e0cfa46d51571f8fbf1dfbd43250e439d80cc28ae"
+      }
+    }
+  },
+  "hook_rewrites": {
+    "git_status": {
+      "input": "git status",
+      "exit_code": 3,
+      "output": "rtk git status"
+    },
+    "git_log": {
+      "input": "git log -20",
+      "exit_code": 3,
+      "output": "rtk git log -20"
+    },
+    "ls_la": {
+      "input": "ls -la",
+      "exit_code": 3,
+      "output": "rtk ls -la"
+    },
+    "pytest": {
+      "input": "pytest -p no:cacheprovider",
+      "exit_code": 3,
+      "output": "rtk pytest -p no:cacheprovider"
+    }
+  },
+  "rtk_gain": {
+    "command": "rtk gain",
+    "exit_code": 0,
+    "file": "results/outputs/rtk_gain.txt",
+    "bytes": 1822,
+    "lines": 23,
+    "o200k_base": 412,
+    "cl100k_base": 442,
+    "sha256": "5eaf662ffc31a406ddfb15e16ddbf945a91b62c5b95025bed571392e8a68bdd8"
+  },
+  "telemetry": "Telemetry status:\n  consent:       never asked\n  enabled:       no\n  device hash:   (telemetry not enabled; run `rtk telemetry enable` to opt in)\n\nData controller: RTK AI Labs, contact@rtk-ai.app\nDetails: https://github.com/rtk-ai/rtk/blob/master/docs/TELEMETRY.md\n"
+}

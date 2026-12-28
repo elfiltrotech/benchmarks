@@ -1,0 +1,41 @@
+2026-12-28T12:13:04-05:00
+Linux grok-bot-vm-350974100 6.12.115+ #1 SMP PREEMPT_DYNAMIC Thu Dec  3 10:58:39 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+Architecture:                            x86_64
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+Hypervisor vendor:                       KVM
+               total        used        free      shared  buff/cache   available
+Mem:           16002        1719        4925          20        9748       14283
+Swap:              0           0           0
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdc       ext4  128G  9.0G  119G   8% /
+/dev/vdc       ext4  128G  9.0G  119G   8% /
+/dev/vdb       ext4  125G   13G  107G  11% /workspace
+uid=1000(box) gid=1000(box) groups=1000(box)
+ls: cannot access '/dev/kvm': No such file or directory
+ls: cannot access '/var/run/docker.sock': No such file or directory
+cgroup2fs
+0::/agent/workload
+cpuset cpu io memory hugetlb pids
+0.54 0.23 0.22 1/525 426542
+rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)
+Python 3.13.5
+docker: not found
+dockerd: not found
+podman: not found
+runc: not found
+crun: not found
+nft: not found
+iptables: not found
+apparmor_parser: not found
+cat: /sys/module/apparmor/parameters/enabled: No such file or directory

@@ -1,0 +1,152 @@
+no kiri processes
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             82:2b:38:3d:bc:d0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           c2:45:0a:50:9b:03 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+no kiri mounts
+/run/kiri:
+total 12
+drwxr-xr-x  3 root root 4096 Dec 28 12:17 .
+drwxr-xr-x 28 root root 4096 Dec 28 12:17 ..
+drwx------  2 root root 4096 Dec 28 12:17 host-services
+
+/sys/fs/cgroup/agent/workload:
+total 0
+drwxr-xr-x 2 root root 0 Dec 27 23:43 .
+drwxr-xr-x 4 root root 0 Dec 27 23:43 ..
+-r--r--r-- 1 root root 0 Dec 27 23:43 cgroup.controllers
+-r--r--r-- 1 root root 0 Dec 27 23:43 cgroup.events
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.freeze
+--w------- 1 root root 0 Dec 27 23:43 cgroup.kill
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.max.depth
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.max.descendants
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.pressure
+-rw-r--r-- 1 box  root 0 Dec 28 12:17 cgroup.procs
+-r--r--r-- 1 root root 0 Dec 27 23:43 cgroup.stat
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.subtree_control
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.threads
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cgroup.type
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.idle
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.max
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.max.burst
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.pressure
+-r--r--r-- 1 root root 0 Dec 27 23:43 cpu.stat
+-r--r--r-- 1 root root 0 Dec 27 23:43 cpu.stat.local
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.weight
+-rw-r--r-- 1 root root 0 Dec 27 23:43 cpu.weight.nice
+-rw-r--r-- 1 root root 0 Dec 27 23:43 io.pressure
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.current
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.events
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.events.local
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.high
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.low
+-rw-r--r-- 1 root root 0 Dec 25 12:36 memory.max
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.min
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.numa_stat
+-rw-r--r-- 1 root root 0 Dec 25 12:36 memory.oom.group
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.peak
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.pressure
+--w------- 1 root root 0 Dec 27 23:43 memory.reclaim
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.stat
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.swap.current
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.swap.events
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.swap.high
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.swap.max
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.swap.peak
+-r--r--r-- 1 root root 0 Dec 27 23:43 memory.zswap.current
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.zswap.max
+-rw-r--r-- 1 root root 0 Dec 27 23:43 memory.zswap.writeback
+-r--r--r-- 1 root root 0 Dec 27 23:43 pids.current
+-r--r--r-- 1 root root 0 Dec 27 23:43 pids.events
+-r--r--r-- 1 root root 0 Dec 27 23:43 pids.events.local
+-rw-r--r-- 1 root root 0 Dec 25 12:36 pids.max
+-r--r--r-- 1 root root 0 Dec 27 23:43 pids.peak
+
+/sys/fs/cgroup/kiri:
+total 0
+drwxr-xr-x  2 root root 0 Dec 28 12:17 .
+dr-xr-xr-x 15 root root 0 Dec 28 12:13 ..
+-r--r--r--  1 root root 0 Dec 28 12:17 cgroup.controllers
+-r--r--r--  1 root root 0 Dec 28 12:17 cgroup.events
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.freeze
+--w-------  1 root root 0 Dec 28 12:17 cgroup.kill
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.max.depth
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.max.descendants
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.pressure
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.procs
+-r--r--r--  1 root root 0 Dec 28 12:17 cgroup.stat
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.subtree_control
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.threads
+-rw-r--r--  1 root root 0 Dec 28 12:17 cgroup.type
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.idle
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.max.burst
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.pressure
+-r--r--r--  1 root root 0 Dec 28 12:17 cpu.stat
+-r--r--r--  1 root root 0 Dec 28 12:17 cpu.stat.local
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.weight
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpu.weight.nice
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpuset.cpus
+-r--r--r--  1 root root 0 Dec 28 12:17 cpuset.cpus.effective
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpuset.cpus.exclusive
+-r--r--r--  1 root root 0 Dec 28 12:17 cpuset.cpus.exclusive.effective
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpuset.cpus.partition
+-rw-r--r--  1 root root 0 Dec 28 12:17 cpuset.mems
+-r--r--r--  1 root root 0 Dec 28 12:17 cpuset.mems.effective
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.current
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.events
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.events.local
+-rw-r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.max
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.numa_stat
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 28 12:17 hugetlb.1GB.rsvd.max
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.current
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.events
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.events.local
+-rw-r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.max
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.numa_stat
+-r--r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.rsvd.current
+-rw-r--r--  1 root root 0 Dec 28 12:17 hugetlb.2MB.rsvd.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 io.bfq.weight
+-rw-r--r--  1 root root 0 Dec 28 12:17 io.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 io.pressure
+-r--r--r--  1 root root 0 Dec 28 12:17 io.stat
+-rw-r--r--  1 root root 0 Dec 28 12:17 io.weight
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.current
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.events
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.events.local
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.high
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.low
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.min
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.numa_stat
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.oom.group
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.peak
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.pressure
+--w-------  1 root root 0 Dec 28 12:17 memory.reclaim
+-r--r--r--  1 root root 0 Dec 28 12:13 memory.stat
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.swap.current
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.swap.events
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.swap.high
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.swap.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.swap.peak
+-r--r--r--  1 root root 0 Dec 28 12:17 memory.zswap.current
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.zswap.max
+-rw-r--r--  1 root root 0 Dec 28 12:17 memory.zswap.writeback
+-r--r--r--  1 root root 0 Dec 28 12:17 pids.current
+-r--r--r--  1 root root 0 Dec 28 12:17 pids.events
+-r--r--r--  1 root root 0 Dec 28 12:17 pids.events.local
+-rw-r--r--  1 root root 0 Dec 28 12:17 pids.max
+-r--r--r--  1 root root 0 Dec 28 12:17 pids.peak
+
+/var/lib/kiri:
+total 36
+drwx--x---   6 root root 4096 Dec 28 12:13 .
+drwxr-xr-x. 23 root root 4096 Dec 28 12:13 ..
+-rw-------   1 root root   32 Dec 28 12:13 .store-id
+drwx------   2 root root 4096 Dec 28 12:13 .trash
+-rw-r--r--   1 root root   19 Dec 28 12:17 agent.cgroup
+-rw-------   1 root root    7 Dec 28 12:17 agent.lock
+drwx------   2 root root 4096 Dec 28 12:17 containers
+drwx------   3 root root 4096 Dec 28 12:13 layers
+drwx------   2 root root 4096 Dec 28 12:13 volumes
+1

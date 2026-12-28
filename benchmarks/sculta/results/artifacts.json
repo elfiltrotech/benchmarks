@@ -1,0 +1,247 @@
+{
+  "blender-EXACT.glb": {
+    "path": "artifacts/blender-EXACT.glb",
+    "bytes": 28936,
+    "sha256": "ec068edc936450cc6a410425aba2bdf03020e327457288f96d8d91e5ce1119bd",
+    "stored_vertices": 1000,
+    "unique_vertices": 336,
+    "triangles": 688,
+    "bbox_min": [
+      -2.0,
+      -0.20000000298023224,
+      -1.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.20000000298023224,
+      1.0
+    ],
+    "dimensions": [
+      4.0,
+      0.4000000059604645,
+      2.0
+    ],
+    "signed_volume": 2.5757110273278565,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8,
+    "nodes": [
+      {
+        "mesh": 0,
+        "name": "flange"
+      }
+    ],
+    "materials": 0
+  },
+  "blender-MANIFOLD.glb": {
+    "path": "artifacts/blender-MANIFOLD.glb",
+    "bytes": 28452,
+    "sha256": "b2995353444eda13a2ed9b5f835c3b12c526cda2dead81d612d7886feea6f33e",
+    "stored_vertices": 984,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -0.20000000298023224,
+      -1.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.20000000298023224,
+      1.0
+    ],
+    "dimensions": [
+      4.0,
+      0.4000000059604645,
+      2.0
+    ],
+    "signed_volume": 2.5757110272427575,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8,
+    "nodes": [
+      {
+        "mesh": 0,
+        "name": "flange"
+      }
+    ],
+    "materials": 0
+  },
+  "flange-mcp.glb": {
+    "path": "artifacts/flange-mcp.glb",
+    "bytes": 24804,
+    "sha256": "c624e68a2e13f70000c0df88966bf343da0a9dd0eab7163145a7b31c96c63282",
+    "stored_vertices": 664,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -0.20000000298023224,
+      -1.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.20000000298023224,
+      1.0
+    ],
+    "dimensions": [
+      4.0,
+      0.4000000059604645,
+      2.0
+    ],
+    "signed_volume": 2.575711006659457,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8,
+    "nodes": [
+      {
+        "mesh": 0,
+        "name": "flange"
+      }
+    ],
+    "materials": 1
+  },
+  "flange.3mf": {
+    "path": "artifacts/flange.3mf",
+    "bytes": 42251,
+    "sha256": "0fc9f00c6ea23100fbc6d270175f4023134358e7f23b414c82fe22772a3870e1",
+    "stored_vertices": 328,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -1.0,
+      -0.2
+    ],
+    "bbox_max": [
+      2.0,
+      1.0,
+      0.2
+    ],
+    "dimensions": [
+      4.0,
+      2.0,
+      0.4
+    ],
+    "signed_volume": 2.5757107890975943,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8,
+    "unit": "meter"
+  },
+  "flange.blend": {
+    "path": "artifacts/flange.blend",
+    "bytes": 102274,
+    "sha256": "117695cff1ad1311aca61211d72515ec373a2f390fe40881da5c38352dde656d",
+    "header_hex": "28b52ffda041060100353700"
+  },
+  "flange.glb": {
+    "path": "artifacts/flange.glb",
+    "bytes": 24804,
+    "sha256": "c624e68a2e13f70000c0df88966bf343da0a9dd0eab7163145a7b31c96c63282",
+    "stored_vertices": 664,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -0.20000000298023224,
+      -1.0
+    ],
+    "bbox_max": [
+      2.0,
+      0.20000000298023224,
+      1.0
+    ],
+    "dimensions": [
+      4.0,
+      0.4000000059604645,
+      2.0
+    ],
+    "signed_volume": 2.575711006659457,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8,
+    "nodes": [
+      {
+        "mesh": 0,
+        "name": "flange"
+      }
+    ],
+    "materials": 1
+  },
+  "flange.obj": {
+    "path": "artifacts/flange.obj",
+    "bytes": 26573,
+    "sha256": "6dadda5f8286b917c051b5b8529b92a37b346a8a108b8f86e883a8b3f95a750e",
+    "stored_vertices": 328,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -1.0,
+      -0.2
+    ],
+    "bbox_max": [
+      2.0,
+      1.0,
+      0.2
+    ],
+    "dimensions": [
+      4.0,
+      2.0,
+      0.4
+    ],
+    "signed_volume": 2.5757107890975943,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8
+  },
+  "flange.step": {
+    "path": "artifacts/flange.step",
+    "bytes": 14461,
+    "sha256": "36796b16cf82f1cc6b4fa5f12f84f95bdb0edfbd76298ffe0972605ccbf097ff",
+    "structural_check": "STEP header/end markers and entity counts; no independent CAD kernel validation",
+    "entity_counts": {
+      "MANIFOLD_SOLID_BREP": 1,
+      "CLOSED_SHELL": 1,
+      "ADVANCED_FACE": 11,
+      "CYLINDRICAL_SURFACE": 5,
+      "PLANE": 6,
+      "VERTEX_POINT": 18
+    }
+  },
+  "flange.stl": {
+    "path": "artifacts/flange.stl",
+    "bytes": 33684,
+    "sha256": "a9b3d840b541943c02f972e8a2cb14bd98b8bbfee3be8fa197aefdb5bfbc5b8d",
+    "stored_vertices": 2016,
+    "unique_vertices": 328,
+    "triangles": 672,
+    "bbox_min": [
+      -2.0,
+      -1.0,
+      -0.20000000298023224
+    ],
+    "bbox_max": [
+      2.0,
+      1.0,
+      0.20000000298023224
+    ],
+    "dimensions": [
+      4.0,
+      2.0,
+      0.4000000059604645
+    ],
+    "signed_volume": 2.575711006659457,
+    "watertight_after_welding": true,
+    "consistent_winding_after_welding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": -8
+  }
+}

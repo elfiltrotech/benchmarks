@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtro Digital — Pruebas técnicas reproducibles</title>
+  <meta name="description" content="Pruebas técnicas reproducibles de Filtro Digital (@elfiltrotech). Ocho benchmarks verificados en Linux x86_64, con scripts, medianas y SHA-256.">
+  <link rel="icon" href="assets/filtro-digital-watermark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#pruebas">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/filtro-digital-watermark.png" alt="Filtro Digital" width="168" height="36">
+      </a>
+      <nav>
+        <a href="#pruebas">Pruebas</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="https://github.com/elfiltrotech/benchmarks">GitHub</a>
+        <a href="https://x.com/elfiltrotech">X</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <p class="eyebrow">Filtro Digital · @elfiltrotech</p>
+      <h1>Pruebas técnicas reproducibles</h1>
+      <p class="lead">Ocho mediciones ejecutadas en Linux x86_64. Cada ficha enlaza el informe, los scripts, las tablas y las imágenes usadas para auditar el resultado.</p>
+      <div class="badges">
+        <span>8 pruebas verificadas</span>
+        <span>Entorno Linux x86_64 reproducible</span>
+        <span>Scripts + SHA-256</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#pruebas">Ver las pruebas</a>
+        <a class="btn" href="https://x.com/elfiltrotech">Seguir en X</a>
+        <a class="btn" href="https://github.com/elfiltrotech/benchmarks">Abrir el repositorio</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="pruebas">
+      <div class="section-head">
+        <h2>Índice de pruebas</h2>
+        <p>Filtra por categoría o busca por herramienta, hallazgo o limitación.</p>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="pills" role="tablist" aria-label="Categorías"></div>
+        <label class="search">
+          <span class="sr">Buscar</span>
+          <input id="search" type="search" placeholder="Buscar una prueba…" autocomplete="off">
+        </label>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="wrap method" id="metodologia">
+      <h2>Metodología y transparencia</h2>
+      <div class="method-grid">
+        <article>
+          <h3>Entorno</h3>
+          <p>Debian GNU/Linux 13, kernel 6.12.115, Intel Xeon 8 vCPU, 15 GiB de RAM, solo CPU. Es el entorno Linux x86_64 de pruebas de Filtro Digital.</p>
+        </article>
+        <article>
+          <h3>Medianas</h3>
+          <p>Los tiempos publicados son medianas de varias corridas, con calentamientos y rangos mínimo–máximo. Una sola ejecución no se presenta como resultado.</p>
+        </article>
+        <article>
+          <h3>SHA-256</h3>
+          <p>Binarios, datasets, modelos y archivos publicados tienen hash. Cada carpeta incluye <code>SHA256SUMS</code> para comprobar que el informe no cambió.</p>
+        </article>
+        <article>
+          <h3>Cargas sintéticas y reales</h3>
+          <p>Un incidente simulado o un log generado se etiqueta como sintético. Una grabación de FLEURS o un error real de TypeScript se etiqueta como real.</p>
+        </article>
+        <article>
+          <h3>Independencia</h3>
+          <p>Si una cifra viral no se reproduce, el informe publica la medición obtenida. Las pruebas de tokens miden tamaño de contexto; no miden la factura de un modelo.</p>
+        </article>
+        <article>
+          <h3>Cómo auditar</h3>
+          <p>Lee el README de la carpeta, contrasta <code>results/summary.json</code> y ejecuta <code>sha256sum -c SHA256SUMS</code>. Las imágenes de consola son recreaciones de salidas reales.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Filtro Digital · <a href="https://x.com/elfiltrotech">@elfiltrotech</a> · <a href="https://github.com/elfiltrotech/benchmarks">github.com/elfiltrotech/benchmarks</a></p>
+  </footer>
+
+  <dialog id="detail" class="modal">
+    <form method="dialog" class="modal-close-row">
+      <button class="icon-btn" value="close" aria-label="Cerrar">Cerrar</button>
+    </form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <dialog id="lightbox" class="lightbox">
+    <button class="icon-btn lightbox-close" type="button" aria-label="Cerrar imagen">Cerrar</button>
+    <img id="lightbox-img" alt="" hidden>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

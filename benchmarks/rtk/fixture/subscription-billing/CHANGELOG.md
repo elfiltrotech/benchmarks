@@ -1,0 +1,32 @@
+# CHANGELOG.md
+- Add customer records
+- Add currency conversion helpers
+- Document local development setup
+- Add coupon validation
+- Handle payment webhooks
+- Add invoice notification templates
+- Record audit events for issued invoices
+- Add monthly revenue reporting
+- Retry failed payments with backoff
+- Add Docker configuration
+- Add continuous integration workflow
+- Validate seat counts before checkout
+- Reject unknown subscription plans
+- Document deployment process
+- Add seed data for development
+- Round invoice taxes to nearest cent
+- Improve error messages for discounts
+- Add team plan to pricing documentation
+- Separate invoice calculation from delivery
+- Add regression tests for free subscriptions
+- Update changelog for release 0.7
+- Make audit records easier to search
+- Document webhook retry behavior
+- Add monthly renewal workflow
+- Refactor customer lookup helpers
+- Update deployment notes
+- Add tests for tax calculation
+- Prepare release 0.8
+- Change discount calculation
+- Add checkout tests for discounted subscriptions
+- Document known billing limitations

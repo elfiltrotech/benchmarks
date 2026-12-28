@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/backlog-bench/rtk/fixture/subscription-billing
+configfile: pyproject.toml
+testpaths: tests
+collected 14 items
+
+tests/test_checkout.py .FF                                               [ 21%]
+tests/test_pricing.py ...........                                        [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_discounted_checkout ___________________________
+
+    def test_discounted_checkout():
+        print("checkout request: customer=cus_042 plan=team seats=2 discount=25")
+        invoice = checkout({
+            "customer": "cus_042",
+            "plan": "team",
+            "seats": 2,
+            "discount": 25,
+            "tax_bp": 1000,
+        })
+>       assert invoice == {
+            "customer": "cus_042",
+            "currency": "USD",
+            "subtotal_cents": 10000,
+            "discounted_cents": 7500,
+            "total_cents": 8250,
+            "status": "issued",
+        }
+E       AssertionError: assert {'customer': ...s': 9750, ...} == {'customer': ...s': 7500, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'total_cents': 10725} != {'total_cents': 8250}
+E         {'discounted_cents': 9750} != {'discounted_cents': 7500}
+E         Use -v to get more diff
+
+tests/test_checkout.py:17: AssertionError
+----------------------------- Captured stdout call -----------------------------
+checkout request: customer=cus_042 plan=team seats=2 discount=25
+________________________ test_renewal_requires_customer ________________________
+
+    def test_renewal_requires_customer():
+>       monthly_renewal([
+            {"customer": "cus_001", "plan": "free"},
+            {"plan": "pro", "seats": 1},
+        ])
+
+tests/test_checkout.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+billing/service.py:15: in monthly_renewal
+    return [checkout(request) for request in requests]
+            ^^^^^^^^^^^^^^^^^
+billing/service.py:12: in checkout
+    return finalize_invoice(subscription)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+billing/invoices.py:17: in finalize_invoice
+    invoice = calculate_invoice(subscription)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subscription = {'plan': 'pro', 'seats': 1, 'discount': 0, 'tax_bp': 0}
+
+    def calculate_invoice(subscription):
+        subtotal = base_price(subscription["plan"], subscription["seats"])
+        discounted = apply_discount(subtotal, subscription.get("discount", 0))
+        total = add_tax(discounted, subscription.get("tax_bp", 0))
+        return {
+>           "customer": subscription["customer"],
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+            "currency": "USD",
+            "subtotal_cents": subtotal,
+            "discounted_cents": discounted,
+            "total_cents": total,
+            "status": "draft",
+        }
+E       KeyError: 'customer'
+
+billing/invoices.py:8: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_checkout.py::test_discounted_checkout - AssertionError: ass...
+FAILED tests/test_checkout.py::test_renewal_requires_customer - KeyError: 'cu...
+========================= 2 failed, 12 passed in 0.03s =========================

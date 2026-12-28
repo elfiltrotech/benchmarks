@@ -1,0 +1,17 @@
+[
+  {
+    "command": "./bin/rtk --version && python3 scripts/show_summary.py",
+    "exit_code": 0,
+    "output": "rtk 1.4.0\ncommand          raw    rtk   reduction     raw ms     rtk ms   delta ms\ngit status       191     82     -57.07%       1.65       7.74      +6.10\ngit log -20     1459    536     -63.26%       1.70       5.91      +4.21\nls -la           557    177     -68.22%       2.17       7.16      +5.00\npytest           843    199     -76.39%     215.01     210.92      -4.09\nTOTAL           3050    994     -67.41%\n"
+  },
+  {
+    "command": "sed -n '34,41p;50p;52p;55p;58p;78,80p' results/outputs/pytest.raw.txt",
+    "exit_code": 0,
+    "output": "E         Differing items:\nE         {'discounted_cents': 9750} != {'discounted_cents': 7500}\nE         {'total_cents': 10725} != {'total_cents': 8250}\nE         Use -v to get more diff\n\ntests/test_checkout.py:17: AssertionError\n----------------------------- Captured stdout call -----------------------------\ncheckout request: customer=cus_042 plan=team seats=2 discount=25\ntests/test_checkout.py:27: \nbilling/service.py:15: in monthly_renewal\nbilling/service.py:12: in checkout\nbilling/invoices.py:17: in finalize_invoice\nE       KeyError: 'customer'\n\nbilling/invoices.py:8: KeyError\n"
+  },
+  {
+    "command": "cat results/outputs/pytest.rtk.txt",
+    "exit_code": 0,
+    "output": "Pytest: 12 passed, 2 failed in 0.03s\n\nFailures:\n1. [FAIL] test_discounted_checkout\n     tests/test_checkout.py:17: in test_discounted_checkout\n     E   AssertionError: assert {'customer': ...s': 9750, ...} == {'customer': ...s': 7500, ...}\n     E     Omitting 4 identical items, use -vv to show\n     … +2 more E lines\n     E     {'total_cents': 10725} != {'total_cents': 8250}\n     E     Use -v to get more diff\n\n2. [FAIL] test_renewal_requires_customer\n     tests/test_checkout.py:27: in test_renewal_requires_customer\n     billing/invoices.py:8: in calculate_invoice\n     E   KeyError: 'customer'\n[full output: rtk recall 2334763706b7d11a]\n"
+  }
+]

@@ -1,0 +1,49 @@
+exit 0 · 446606 B
+-12-28T14:02:19.823Z WARN  [test] slow fixture cleanup for users_308: 373 ms
+2026-12-28T14:02:19.860Z INFO  [test] orders handles invalid input and returns expected error response
+2026-12-28T14:02:19.897Z DEBUG [worker-5] teardown auth fixture 213; retry count=0
+2026-12-28T14:02:19.934Z DEBUG [worker-0] teardown orders fixture 288; retry count=0
+2026-12-28T14:02:19.971Z INFO  [test] auth handles invalid input and returns expected error response
+2026-12-28T14:02:20.008Z DEBUG [test] setup database fixture billing_661 transaction=tx-39743
+2026-12-28T14:02:20.045Z WARN  [test] slow fixture cleanup for auth_210: 368 ms
+2026-12-28T14:02:20.082Z DEBUG [worker-5] teardown notifications fixture 77; retry count=0
+2026-12-28T14:02:20.119Z DEBUG [test] setup database fixture shipping_787 transaction=tx-38016
+2026-12-28T14:02:20.156Z INFO  [test] shipping handles invalid input and returns expected error response
+2026-12-28T14:02:20.193Z WARN  [test] slow fixture cleanup for users_80: 495 ms
+2026-12-28T14:02:20.230Z INFO  [test] shipping case 598: assertions passed in 650 ms
+2026-12-28T14:02:20.267Z INFO  [test] orders case 205: assertions passed in 36 ms
+2026-12-28T14:02:20.304Z DEBUG [http] GET /api/users/735 status=200 duration=944ms
+2026-12-28T14:02:20.341Z DEBUG [worker-3] teardown users fixture 371; retry count=0
+2026-12-28T14:02:20.378Z INFO  [test] users handles invalid input and returns expected error response
+2026-12-28T14:02:20.415Z DEBUG [http] GET /api/payments/770 status=200 duration=355ms
+2026-12-28T14:02:20.452Z WARN  [test] slow fixture cleanup for orders_8: 868 ms
+2026-12-28T14:02:20.489Z DEBUG [test] setup database fixture users_755 transaction=tx-49855
+2026-12-28T14:02:20.526Z INFO  [test] auth handles invalid input and returns expected error response
+2026-12-28T14:02:20.563Z INFO  [test] inventory case 335: assertions passed in 213 ms
+2026-12-28T14:02:20.600Z INFO  [test] search case 300: assertions passed in 524 ms
+2026-12-28T14:02:20.637Z INFO  [test] billing handles invalid input and returns expected error response
+2026-12-28T14:02:20.674Z DEBUG [worker-2] teardown inventory fixture 290; retry count=0
+2026-12-28T14:02:20.711Z DEBUG [worker-7] teardown inventory fixture 199; retry count=0
+2026-12-28T14:02:20.748Z DEBUG [worker-3] teardown payments fixture 803; retry count=0
+2026-12-28T14:02:20.785Z PASS  tests/billing/billing-139.test.ts (333 ms)
+2026-12-28T14:02:20.822Z DEBUG [http] GET /api/catalog/591 status=200 duration=348ms
+2026-12-28T14:02:20.859Z DEBUG [http] GET /api/orders/464 status=200 duration=931ms
+2026-12-28T14:02:20.896Z INFO  [test] notifications handles invalid input and returns expected error response
+2026-12-28T14:02:20.933Z DEBUG [worker-6] teardown payments fixture 22; retry count=0
+2026-12-28T14:02:20.970Z WARN  [test] slow fixture cleanup for auth_185: 808 ms
+2026-12-28T14:02:21.007Z DEBUG [http] GET /api/billing/203 status=200 duration=306ms
+2026-12-28T14:02:21.044Z DEBUG [worker-7] teardown payments fixture 847; retry count=0
+2026-12-28T14:02:21.081Z DEBUG [test] setup database fixture search_269 transaction=tx-31857
+2026-12-28T14:02:21.118Z INFO  [test] running tests.test_inventory
+FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_inventory.py", line 7, in test_reserve_stock_decrements_exact_quantity
+    self.assertEqual(remaining, 7, "stock reservation must subtract only the requested quantity")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity
+2026-12-28T14:02:21.414Z INFO  [test] inventory worker finished; remaining workers continue
+2026-12-28T14:02:21.451Z INFO  [test] notifications case 664: assertions passed in 392 ms
+2026-12-28T14:02:21.488Z DEBUG [http] GET /api/auth/320 status=200 duration=392ms
+2026-12-28T14:02:21.525Z INFO  [test] notific
+ctx_search({queries:["find compiler errors and failed tests"], source:"ctx_execute:cat \"$CTX_FILE\""})

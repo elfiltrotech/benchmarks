@@ -1,0 +1,2 @@
+{"service":"auth","errors":"95"}
+{"service":"inventory","errors":"97"}

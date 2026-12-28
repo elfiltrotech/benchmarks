@@ -1,0 +1,3251 @@
+{
+  "started_at": "2026-12-28T11:40:57.449889-05:00",
+  "finished_at": "2026-12-28T11:42:17.711895-05:00",
+  "config": {
+    "threads": 4,
+    "repeats": 3,
+    "language": "es",
+    "offline_network_namespace": true,
+    "tinyasr": {
+      "beam": 4,
+      "mode": "full-context file transcription",
+      "context_biasing": false
+    },
+    "faster_whisper": {
+      "compute_type": "int8",
+      "device": "cpu",
+      "beam_size": 5,
+      "vad_filter": false,
+      "initial_prompt": null
+    },
+    "normalization": "NFKC, lowercase, Unicode punctuation and symbols replaced by spaces; Spanish accents preserved; no number rewriting.",
+    "aggregation": "Median of repetitions per clip; corpus WER = total word errors / total reference words.",
+    "wall_time": "Entire fresh process, including startup, model loading and transcription.",
+    "units": "MB = 1,000,000 bytes; MiB = 1,048,576 bytes.",
+    "primary_accuracy": "all_runs: pooled WER over all repetitions, because some Whisper transcripts varied between runs. Legacy wer/overall/groups fields describe the first repetition."
+  },
+  "clips": [
+    {
+      "id": "01_clean",
+      "category": "clean",
+      "file": "audio/01_clean.wav",
+      "reference": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+      "duration_s": 15.288,
+      "sha256": "3f4e6ebee6b0253cec4e63e83647cb55e30671a9f4534aa175c86d4987259229"
+    },
+    {
+      "id": "02_human",
+      "category": "human",
+      "file": "audio/02_human.wav",
+      "reference": "Milenios atrás, un hombre llamado Aristarco comentó que el Sistema Solar giraba en torno al Sol.",
+      "duration_s": 8.4,
+      "sha256": "850c3a6378b51d7e3b39369c7e12df78114168a57747711ebad21001cff511fe"
+    },
+    {
+      "id": "03_technical",
+      "category": "technical",
+      "file": "audio/03_technical.wav",
+      "reference": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con OpenTelemetry revisamos las métricas, y usamos ripgrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión; antes de instalarlo, verifica el hash SHA-256.",
+      "duration_s": 19.08,
+      "sha256": "64b5c8f4bf04ab3d5dd96893c1efe1bccb9d48873b0151a6c2a77ed299e2ee7c"
+    },
+    {
+      "id": "04_clean_noisy",
+      "category": "noisy",
+      "file": "audio/04_clean_noisy.wav",
+      "reference": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+      "duration_s": 15.288,
+      "sha256": "9179f44e67c3919e719f7b253f02314da5f029bff5b6727939fddba179d110b9"
+    },
+    {
+      "id": "05_technical_noisy",
+      "category": "technical_noisy",
+      "file": "audio/05_technical_noisy.wav",
+      "reference": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con OpenTelemetry revisamos las métricas, y usamos ripgrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión; antes de instalarlo, verifica el hash SHA-256.",
+      "duration_s": 19.08,
+      "sha256": "429b25e5c5ec2d20f176ab7599d4a14ae057d5855f416221562464141de5c217"
+    }
+  ],
+  "models": {
+    "tinyasr": {
+      "files": [
+        {
+          "file": "models/en-es-it-pt.tzf",
+          "bytes": 36923569,
+          "mb": 36.923569,
+          "mib": 35.213059425354004,
+          "sha256": "93d31b5893148bc52012611ad0075fd84d1b51eee5b32bac8fca39fa1c8afdf3"
+        },
+        {
+          "file": "models/silero_vad.onnx",
+          "bytes": 2204103,
+          "mb": 2.204103,
+          "mib": 2.101996421813965,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+        }
+      ],
+      "disk_bytes": 39127672,
+      "disk_mb": 39.127672,
+      "download_files": [
+        {
+          "file": "models/en-es-it-pt.tzf.gz",
+          "bytes": 32201841,
+          "mb": 32.201841,
+          "mib": 30.710068702697754,
+          "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20"
+        },
+        {
+          "file": "models/silero_vad.onnx.gz",
+          "bytes": 1936861,
+          "mb": 1.936861,
+          "mib": 1.8471345901489258,
+          "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+        }
+      ],
+      "download_bytes": 34138702,
+      "download_mb": 34.138702,
+      "clips": {
+        "01_clean": {
+          "category": "clean",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wall_s": 0.3911953300048481,
+          "load_s": 0.210358,
+          "transcribe_s": 0.171663,
+          "rtf_wall": 0.025588391549244378,
+          "rtf_transcribe": 0.011228610675039247,
+          "peak_rss_mib": 71.1796875,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.3911953300048481,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.205009,
+              "transcribe_s": 0.177999,
+              "peak_rss_kib": 72888,
+              "user_s": 0.61,
+              "sys_s": 0.05,
+              "peak_rss_mib": 71.1796875,
+              "rtf_wall": 0.025588391549244378,
+              "rtf_transcribe": 0.011643053375196232,
+              "loadavg_before": [
+                0.76416015625,
+                0.46826171875,
+                0.29443359375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__01_clean__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.39593106800020905,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.216546,
+              "transcribe_s": 0.171663,
+              "peak_rss_kib": 72328,
+              "user_s": 0.57,
+              "sys_s": 0.09,
+              "peak_rss_mib": 70.6328125,
+              "rtf_wall": 0.025898159863959252,
+              "rtf_transcribe": 0.011228610675039247,
+              "loadavg_before": [
+                1.8310546875,
+                0.75390625,
+                0.396484375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__01_clean__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.38759705900156405,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.210358,
+              "transcribe_s": 0.170454,
+              "peak_rss_kib": 74140,
+              "user_s": 0.56,
+              "sys_s": 0.08,
+              "peak_rss_mib": 72.40234375,
+              "rtf_wall": 0.025353025837360287,
+              "rtf_transcribe": 0.011149529042386185,
+              "loadavg_before": [
+                2.54541015625,
+                0.982421875,
+                0.47998046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__01_clean__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 0,
+            "reference_words": 126,
+            "wer": 0.0,
+            "char_errors": 0,
+            "reference_chars": 693,
+            "cer": 0.0
+          }
+        },
+        "02_human": {
+          "category": "human",
+          "transcript": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 16,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wall_s": 0.29316261999338167,
+          "load_s": 0.214561,
+          "transcribe_s": 0.074959,
+          "rtf_wall": 0.03490031190397401,
+          "rtf_transcribe": 0.008923690476190476,
+          "peak_rss_mib": 68.3515625,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.3086833999986993,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.225717,
+              "transcribe_s": 0.07512,
+              "peak_rss_kib": 70152,
+              "user_s": 0.38,
+              "sys_s": 0.05,
+              "peak_rss_mib": 68.5078125,
+              "rtf_wall": 0.036748023809368965,
+              "rtf_transcribe": 0.008942857142857143,
+              "loadavg_before": [
+                0.783203125,
+                0.4775390625,
+                0.29833984375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__02_human__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.29316261999338167,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.214561,
+              "transcribe_s": 0.072113,
+              "peak_rss_kib": 69992,
+              "user_s": 0.34,
+              "sys_s": 0.06,
+              "peak_rss_mib": 68.3515625,
+              "rtf_wall": 0.03490031190397401,
+              "rtf_transcribe": 0.008584880952380951,
+              "loadavg_before": [
+                1.8310546875,
+                0.75390625,
+                0.396484375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__02_human__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.2883560469999793,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.206614,
+              "transcribe_s": 0.074959,
+              "peak_rss_kib": 69988,
+              "user_s": 0.35,
+              "sys_s": 0.05,
+              "peak_rss_mib": 68.34765625,
+              "rtf_wall": 0.03432810083333087,
+              "rtf_transcribe": 0.008923690476190476,
+              "loadavg_before": [
+                2.42138671875,
+                0.98291015625,
+                0.48291015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__02_human__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 0,
+            "reference_words": 48,
+            "wer": 0.0,
+            "char_errors": 0,
+            "reference_chars": 282,
+            "cer": 0.0
+          }
+        },
+        "03_technical": {
+          "category": "technical",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con OpenTelemetry revisamos las métricas y usamos recrept para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hash SAR 256.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 4,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 1,
+            "reference_length": 41,
+            "rate": 0.0975609756097561
+          },
+          "cer": 0.03007518796992481,
+          "wer_per_repeat": [
+            0.0975609756097561,
+            0.0975609756097561,
+            0.0975609756097561
+          ],
+          "wall_s": 0.4320849919968168,
+          "load_s": 0.220012,
+          "transcribe_s": 0.20493,
+          "rtf_wall": 0.022645963941132958,
+          "rtf_transcribe": 0.010740566037735851,
+          "peak_rss_mib": 75.765625,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": false,
+            "OpenTelemetry": true,
+            "ripgrep": false,
+            "WebAssembly": true,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.4320849919968168,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con OpenTelemetry revisamos las métricas y usamos recrept para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hash SAR 256.",
+              "load_s": 0.220012,
+              "transcribe_s": 0.20493,
+              "peak_rss_kib": 78764,
+              "user_s": 0.69,
+              "sys_s": 0.06,
+              "peak_rss_mib": 76.91796875,
+              "rtf_wall": 0.022645963941132958,
+              "rtf_transcribe": 0.010740566037735851,
+              "loadavg_before": [
+                0.80078125,
+                0.486328125,
+                0.30224609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__03_technical__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.5465330939987325,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con OpenTelemetry revisamos las métricas y usamos recrept para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hash SAR 256.",
+              "load_s": 0.322921,
+              "transcribe_s": 0.214763,
+              "peak_rss_kib": 77152,
+              "user_s": 0.81,
+              "sys_s": 0.07,
+              "peak_rss_mib": 75.34375,
+              "rtf_wall": 0.028644292138298354,
+              "rtf_transcribe": 0.01125592243186583,
+              "loadavg_before": [
+                2.00439453125,
+                0.828125,
+                0.4248046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__03_technical__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.4085089309955947,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con OpenTelemetry revisamos las métricas y usamos recrept para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hash SAR 256.",
+              "load_s": 0.201237,
+              "transcribe_s": 0.200762,
+              "peak_rss_kib": 77584,
+              "user_s": 0.63,
+              "sys_s": 0.11,
+              "peak_rss_mib": 75.765625,
+              "rtf_wall": 0.021410321331006014,
+              "rtf_transcribe": 0.010522117400419287,
+              "loadavg_before": [
+                2.66455078125,
+                1.08251953125,
+                0.52099609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__03_technical__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 12,
+            "reference_words": 123,
+            "wer": 0.0975609756097561,
+            "char_errors": 24,
+            "reference_chars": 798,
+            "cer": 0.03007518796992481
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": true,
+              "ripgrep": false,
+              "WebAssembly": true,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": true,
+              "ripgrep": false,
+              "WebAssembly": true,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": true,
+              "ripgrep": false,
+              "WebAssembly": true,
+              "SHA-256": false
+            }
+          ]
+        },
+        "04_clean_noisy": {
+          "category": "noisy",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el partido. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.023809523809523808
+          },
+          "cer": 0.017316017316017316,
+          "wer_per_repeat": [
+            0.023809523809523808,
+            0.023809523809523808,
+            0.023809523809523808
+          ],
+          "wall_s": 0.39185557499877177,
+          "load_s": 0.209154,
+          "transcribe_s": 0.174144,
+          "rtf_wall": 0.025631578689087636,
+          "rtf_transcribe": 0.011390894819466247,
+          "peak_rss_mib": 71.12109375,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.3827581770019606,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el partido. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.200286,
+              "transcribe_s": 0.174144,
+              "peak_rss_kib": 72828,
+              "user_s": 0.59,
+              "sys_s": 0.06,
+              "peak_rss_mib": 71.12109375,
+              "rtf_wall": 0.02503651079290689,
+              "rtf_transcribe": 0.011390894819466247,
+              "loadavg_before": [
+                1.05712890625,
+                0.544921875,
+                0.322265625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__04_clean_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.39185557499877177,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el partido. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.209154,
+              "transcribe_s": 0.174125,
+              "peak_rss_kib": 71844,
+              "user_s": 0.59,
+              "sys_s": 0.06,
+              "peak_rss_mib": 70.16015625,
+              "rtf_wall": 0.025631578689087636,
+              "rtf_transcribe": 0.011389652014652014,
+              "loadavg_before": [
+                2.24462890625,
+                0.8974609375,
+                0.44970703125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__04_clean_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.3988279289987986,
+              "text": "Mañana por la tarde vamos a reunirnos en la Biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el partido. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.2095,
+              "transcribe_s": 0.182438,
+              "peak_rss_kib": 73192,
+              "user_s": 0.61,
+              "sys_s": 0.07,
+              "peak_rss_mib": 71.4765625,
+              "rtf_wall": 0.02608764580054936,
+              "rtf_transcribe": 0.011933411826268968,
+              "loadavg_before": [
+                2.85205078125,
+                1.14794921875,
+                0.54541015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__04_clean_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 3,
+            "reference_words": 126,
+            "wer": 0.023809523809523808,
+            "char_errors": 12,
+            "reference_chars": 693,
+            "cer": 0.017316017316017316
+          }
+        },
+        "05_technical_noisy": {
+          "category": "technical_noisy",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetrius revisamos las métricas y usamos Recret para buscar errores en los registros. El módulo de WebAsembly funciona sin conexión. Antes de instalarlo, verifica el hash Sab 256.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 7,
+            "substitutions": 5,
+            "deletions": 0,
+            "insertions": 2,
+            "reference_length": 41,
+            "rate": 0.17073170731707318
+          },
+          "cer": 0.04887218045112782,
+          "wer_per_repeat": [
+            0.17073170731707318,
+            0.17073170731707318,
+            0.17073170731707318
+          ],
+          "wall_s": 0.44154350199823966,
+          "load_s": 0.205592,
+          "transcribe_s": 0.22784,
+          "rtf_wall": 0.023141692976846946,
+          "rtf_transcribe": 0.011941299790356394,
+          "peak_rss_mib": 74.8984375,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": false,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.4200485649998882,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetrius revisamos las métricas y usamos Recret para buscar errores en los registros. El módulo de WebAsembly funciona sin conexión. Antes de instalarlo, verifica el hash Sab 256.",
+              "load_s": 0.199181,
+              "transcribe_s": 0.213956,
+              "peak_rss_kib": 77176,
+              "user_s": 0.66,
+              "sys_s": 0.1,
+              "peak_rss_mib": 75.3671875,
+              "rtf_wall": 0.022015123951776114,
+              "rtf_transcribe": 0.011213626834381553,
+              "loadavg_before": [
+                1.29296875,
+                0.6025390625,
+                0.34228515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__05_technical_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.4527955119992839,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetrius revisamos las métricas y usamos Recret para buscar errores en los registros. El módulo de WebAsembly funciona sin conexión. Antes de instalarlo, verifica el hash Sab 256.",
+              "load_s": 0.218228,
+              "transcribe_s": 0.22784,
+              "peak_rss_kib": 76696,
+              "user_s": 0.69,
+              "sys_s": 0.11,
+              "peak_rss_mib": 74.8984375,
+              "rtf_wall": 0.02373142096432306,
+              "rtf_transcribe": 0.011941299790356394,
+              "loadavg_before": [
+                2.54541015625,
+                0.982421875,
+                0.47998046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__05_technical_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.44154350199823966,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetrius revisamos las métricas y usamos Recret para buscar errores en los registros. El módulo de WebAsembly funciona sin conexión. Antes de instalarlo, verifica el hash Sab 256.",
+              "load_s": 0.205592,
+              "transcribe_s": 0.228816,
+              "peak_rss_kib": 76584,
+              "user_s": 0.72,
+              "sys_s": 0.06,
+              "peak_rss_mib": 74.7890625,
+              "rtf_wall": 0.023141692976846946,
+              "rtf_transcribe": 0.01199245283018868,
+              "loadavg_before": [
+                3.5048828125,
+                1.3115234375,
+                0.60205078125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/tinyasr__05_technical_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/bin/tinyasr-bench-runner",
+                "/workspace/tinyasr-spanish-bench/models/en-es-it-pt.tzf",
+                "/workspace/tinyasr-spanish-bench/models/silero_vad.onnx",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 21,
+            "reference_words": 123,
+            "wer": 0.17073170731707318,
+            "char_errors": 39,
+            "reference_chars": 798,
+            "cer": 0.04887218045112782
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        }
+      },
+      "overall": {
+        "errors": 12,
+        "reference_words": 182,
+        "wer": 0.06593406593406594,
+        "audio_duration_s": 77.136,
+        "wall_s": 1.949842018992058,
+        "transcribe_s": 0.853536,
+        "rtf_wall": 0.025277976807094718,
+        "rtf_transcribe": 0.011065339141257001,
+        "peak_rss_mib": 76.91796875,
+        "median_peak_rss_mib": 71.4765625,
+        "realtime_speed_wall": 39.56012807636298,
+        "realtime_speed_transcribe": 90.37228658193679
+      },
+      "groups": {
+        "all_clean": {
+          "errors": 4,
+          "reference_words": 99,
+          "wer": 0.04040404040404041
+        },
+        "all_noisy": {
+          "errors": 8,
+          "reference_words": 83,
+          "wer": 0.0963855421686747
+        }
+      },
+      "all_runs": {
+        "overall": {
+          "errors": 36,
+          "reference_words": 546,
+          "wer": 0.06593406593406594,
+          "char_errors": 75,
+          "reference_chars": 3264,
+          "cer": 0.02297794117647059
+        },
+        "all_clean": {
+          "errors": 12,
+          "reference_words": 297,
+          "wer": 0.04040404040404041,
+          "char_errors": 24,
+          "reference_chars": 1773,
+          "cer": 0.01353637901861252
+        },
+        "all_noisy": {
+          "errors": 24,
+          "reference_words": 249,
+          "wer": 0.0963855421686747,
+          "char_errors": 51,
+          "reference_chars": 1491,
+          "cer": 0.03420523138832998
+        },
+        "per_repeat": [
+          {
+            "repeat": 1,
+            "errors": 12,
+            "reference_words": 182,
+            "wer": 0.06593406593406594
+          },
+          {
+            "repeat": 2,
+            "errors": 12,
+            "reference_words": 182,
+            "wer": 0.06593406593406594
+          },
+          {
+            "repeat": 3,
+            "errors": 12,
+            "reference_words": 182,
+            "wer": 0.06593406593406594
+          }
+        ]
+      }
+    },
+    "whisper-tiny": {
+      "files": [
+        {
+          "file": "models/whisper-tiny/config.json",
+          "bytes": 2249,
+          "mb": 0.002249,
+          "mib": 0.0021448135375976562,
+          "sha256": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8"
+        },
+        {
+          "file": "models/whisper-tiny/model.bin",
+          "bytes": 75538270,
+          "mb": 75.53827,
+          "mib": 72.03890800476074,
+          "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+        },
+        {
+          "file": "models/whisper-tiny/tokenizer.json",
+          "bytes": 2203239,
+          "mb": 2.203239,
+          "mib": 2.10117244720459,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "file": "models/whisper-tiny/vocabulary.txt",
+          "bytes": 459861,
+          "mb": 0.459861,
+          "mib": 0.43855762481689453,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ],
+      "disk_bytes": 78203619,
+      "disk_mb": 78.203619,
+      "download_bytes": 78203619,
+      "download_mb": 78.203619,
+      "clips": {
+        "01_clean": {
+          "category": "clean",
+          "transcript": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.023809523809523808,
+            0.0
+          ],
+          "wall_s": 0.850842758998624,
+          "load_s": 0.23248242000408936,
+          "transcribe_s": 0.3934062080006697,
+          "rtf_wall": 0.055654288265216116,
+          "rtf_transcribe": 0.025733006802764895,
+          "peak_rss_mib": 251.12109375,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.850842758998624,
+              "text": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.28505340500123566,
+              "transcribe_s": 0.34789368699421175,
+              "peak_rss_kib": 257016,
+              "user_s": 2.26,
+              "sys_s": 0.41,
+              "peak_rss_mib": 250.9921875,
+              "rtf_wall": 0.055654288265216116,
+              "rtf_transcribe": 0.022755997317779417,
+              "loadavg_before": [
+                0.76416015625,
+                0.46826171875,
+                0.29443359375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__01_clean__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.8432709219996468,
+              "text": "mañana por la tarde vamos a reunir en la biblioteca del barrio. Recuerda llevar. tu cuaderno y una botella de agua porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.23161039399565198,
+              "transcribe_s": 0.3934062080006697,
+              "peak_rss_kib": 257248,
+              "user_s": 2.38,
+              "sys_s": 0.34,
+              "peak_rss_mib": 251.21875,
+              "rtf_wall": 0.05515900850337826,
+              "rtf_transcribe": 0.025733006802764895,
+              "loadavg_before": [
+                1.64208984375,
+                0.69873046875,
+                0.376953125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__01_clean__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.8646206870034803,
+              "text": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.23248242000408936,
+              "transcribe_s": 0.40042093499505427,
+              "peak_rss_kib": 257148,
+              "user_s": 2.37,
+              "sys_s": 0.35,
+              "peak_rss_mib": 251.12109375,
+              "rtf_wall": 0.056555513278615924,
+              "rtf_transcribe": 0.026191845564825633,
+              "loadavg_before": [
+                2.42138671875,
+                0.98291015625,
+                0.48291015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__01_clean__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 1,
+            "reference_words": 126,
+            "wer": 0.007936507936507936,
+            "char_errors": 3,
+            "reference_chars": 693,
+            "cer": 0.004329004329004329
+          }
+        },
+        "02_human": {
+          "category": "human",
+          "transcript": "Millenios atrás, un hombre llamado Aristarko, comentó que el sistema solar",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 7,
+            "substitutions": 2,
+            "deletions": 5,
+            "insertions": 0,
+            "reference_length": 16,
+            "rate": 0.4375
+          },
+          "cer": 0.26595744680851063,
+          "wer_per_repeat": [
+            0.4375,
+            0.125,
+            0.4375
+          ],
+          "wall_s": 0.9029112779971911,
+          "load_s": 0.2344786519970512,
+          "transcribe_s": 0.4550643199982005,
+          "rtf_wall": 0.10748943785680845,
+          "rtf_transcribe": 0.05417432380930958,
+          "peak_rss_mib": 253.61328125,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.9029112779971911,
+              "text": "Millenios atrás, un hombre llamado Aristarko, comentó que el sistema solar",
+              "load_s": 0.2344786519970512,
+              "transcribe_s": 0.4550643199982005,
+              "peak_rss_kib": 259748,
+              "user_s": 2.51,
+              "sys_s": 0.52,
+              "peak_rss_mib": 253.66015625,
+              "rtf_wall": 0.10748943785680845,
+              "rtf_transcribe": 0.05417432380930958,
+              "loadavg_before": [
+                0.783203125,
+                0.4775390625,
+                0.29833984375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__02_human__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.7423127969959751,
+              "text": "Millenios atrás, un hombre llamado Aristarko, comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.22363231200142764,
+              "transcribe_s": 0.2988427629970829,
+              "peak_rss_kib": 256072,
+              "user_s": 2.0,
+              "sys_s": 0.37,
+              "peak_rss_mib": 250.0703125,
+              "rtf_wall": 0.08837057107094941,
+              "rtf_transcribe": 0.03557651940441463,
+              "loadavg_before": [
+                1.8310546875,
+                0.75390625,
+                0.396484375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__02_human__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.9957769790053135,
+              "text": "Millenios atrás, un hombre llamado Aristarko, comentó que el sistema solar",
+              "load_s": 0.25159826199524105,
+              "transcribe_s": 0.48364352300268365,
+              "peak_rss_kib": 259700,
+              "user_s": 2.6,
+              "sys_s": 0.55,
+              "peak_rss_mib": 253.61328125,
+              "rtf_wall": 0.11854487845301351,
+              "rtf_transcribe": 0.05757660988127186,
+              "loadavg_before": [
+                2.42138671875,
+                0.98291015625,
+                0.48291015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__02_human__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 16,
+            "reference_words": 48,
+            "wer": 0.3333333333333333,
+            "char_errors": 52,
+            "reference_chars": 282,
+            "cer": 0.18439716312056736
+          }
+        },
+        "03_technical": {
+          "category": "technical",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos riquec para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 7,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 1,
+            "reference_length": 41,
+            "rate": 0.17073170731707318
+          },
+          "cer": 0.045112781954887216,
+          "wer_per_repeat": [
+            0.17073170731707318,
+            0.17073170731707318,
+            0.17073170731707318
+          ],
+          "wall_s": 0.8379887939954642,
+          "load_s": 0.22587646600004518,
+          "transcribe_s": 0.3818780349974986,
+          "rtf_wall": 0.04391974811296983,
+          "rtf_transcribe": 0.02001457206485842,
+          "peak_rss_mib": 256.6796875,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": true,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.7845655439959955,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos riquec para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.",
+              "load_s": 0.22587646600004518,
+              "transcribe_s": 0.3362006620009197,
+              "peak_rss_kib": 262596,
+              "user_s": 2.24,
+              "sys_s": 0.3,
+              "peak_rss_mib": 256.44140625,
+              "rtf_wall": 0.041119787421173774,
+              "rtf_transcribe": 0.017620579769440238,
+              "loadavg_before": [
+                0.80078125,
+                0.486328125,
+                0.30224609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__03_technical__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.8379887939954642,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos riquec para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.",
+              "load_s": 0.2318433280015597,
+              "transcribe_s": 0.3818780349974986,
+              "peak_rss_kib": 263104,
+              "user_s": 2.36,
+              "sys_s": 0.34,
+              "peak_rss_mib": 256.9375,
+              "rtf_wall": 0.04391974811296983,
+              "rtf_transcribe": 0.02001457206485842,
+              "loadavg_before": [
+                2.0048828125,
+                0.80810546875,
+                0.416015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__03_technical__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.8474557619992993,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos recre para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.",
+              "load_s": 0.2203929870011052,
+              "transcribe_s": 0.40625843300222186,
+              "peak_rss_kib": 262840,
+              "user_s": 2.37,
+              "sys_s": 0.39,
+              "peak_rss_mib": 256.6796875,
+              "rtf_wall": 0.04441592044021485,
+              "rtf_transcribe": 0.02129237070242253,
+              "loadavg_before": [
+                2.66455078125,
+                1.08251953125,
+                0.52099609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__03_technical__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 21,
+            "reference_words": 123,
+            "wer": 0.17073170731707318,
+            "char_errors": 36,
+            "reference_chars": 798,
+            "cer": 0.045112781954887216
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        },
+        "04_clean_noisy": {
+          "category": "noisy",
+          "transcript": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerdo llevar tu cuaderno y una botella de agua porque después caminaremos hasta el barrio. Si empieza a llover, podamos tomar un café y esperar a que déce de llover.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.09523809523809523
+          },
+          "cer": 0.03463203463203463,
+          "wer_per_repeat": [
+            0.09523809523809523,
+            0.09523809523809523,
+            0.11904761904761904
+          ],
+          "wall_s": 0.8189620630000718,
+          "load_s": 0.238645859004464,
+          "transcribe_s": 0.3531529399988358,
+          "rtf_wall": 0.05356894708268392,
+          "rtf_transcribe": 0.023100009157433005,
+          "peak_rss_mib": 251.25390625,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.8991027290030615,
+              "text": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerdo llevar tu cuaderno y una botella de agua porque después caminaremos hasta el barrio. Si empieza a llover, podamos tomar un café y esperar a que déce de llover.",
+              "load_s": 0.23415264699724503,
+              "transcribe_s": 0.393495874996006,
+              "peak_rss_kib": 257236,
+              "user_s": 2.43,
+              "sys_s": 0.38,
+              "peak_rss_mib": 251.20703125,
+              "rtf_wall": 0.058811010531335785,
+              "rtf_transcribe": 0.025738871990842883,
+              "loadavg_before": [
+                1.05712890625,
+                0.544921875,
+                0.322265625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__04_clean_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.8189620630000718,
+              "text": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerdo llevar tu cuaderno y una botella de agua porque después caminaremos hasta el barrio. Si empieza a llover, podamos tomar un café y esperar a que déce de llover.",
+              "load_s": 0.238645859004464,
+              "transcribe_s": 0.3531529399988358,
+              "peak_rss_kib": 257284,
+              "user_s": 2.28,
+              "sys_s": 0.36,
+              "peak_rss_mib": 251.25390625,
+              "rtf_wall": 0.05356894708268392,
+              "rtf_transcribe": 0.023100009157433005,
+              "loadavg_before": [
+                2.00439453125,
+                0.828125,
+                0.4248046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__04_clean_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 0.7839593520038761,
+              "text": "mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerdo llevar tu cuaderno y una botella de agua porque después caminaremos hasta el barrio. Si empieza a llover, podamos tomar un café y esperar a que déjede llover.",
+              "load_s": 0.24942400000145426,
+              "transcribe_s": 0.3255010509965359,
+              "peak_rss_kib": 257296,
+              "user_s": 2.12,
+              "sys_s": 0.42,
+              "peak_rss_mib": 251.265625,
+              "rtf_wall": 0.05127939246493172,
+              "rtf_transcribe": 0.021291277537711664,
+              "loadavg_before": [
+                2.85205078125,
+                1.14794921875,
+                0.54541015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__04_clean_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 13,
+            "reference_words": 126,
+            "wer": 0.10317460317460317,
+            "char_errors": 24,
+            "reference_chars": 693,
+            "cer": 0.03463203463203463
+          }
+        },
+        "05_technical_noisy": {
+          "category": "technical_noisy",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en post 3S cuelos. Conocente el enéctrico y revisamos las métricas, y usamos rifrez para buscar errores en los registros. El módulo de vueras en disfinción a sin conexión, antes de instalarlo, verifica el castal, 250 y 6.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 16,
+            "substitutions": 9,
+            "deletions": 0,
+            "insertions": 7,
+            "reference_length": 41,
+            "rate": 0.3902439024390244
+          },
+          "cer": 0.16917293233082706,
+          "wer_per_repeat": [
+            0.3902439024390244,
+            0.3902439024390244,
+            1.0
+          ],
+          "wall_s": 0.8843319669977063,
+          "load_s": 0.22170303600432817,
+          "transcribe_s": 0.43960196999978507,
+          "rtf_wall": 0.04634863558688189,
+          "rtf_transcribe": 0.023039935534579933,
+          "peak_rss_mib": 256.90234375,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": false,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.8843319669977063,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en post 3S cuelos. Conocente el enéctrico y revisamos las métricas, y usamos rifrez para buscar errores en los registros. El módulo de vueras en disfinción a sin conexión, antes de instalarlo, verifica el castal, 250 y 6.",
+              "load_s": 0.21736643600161187,
+              "transcribe_s": 0.43960196999978507,
+              "peak_rss_kib": 263068,
+              "user_s": 2.56,
+              "sys_s": 0.34,
+              "peak_rss_mib": 256.90234375,
+              "rtf_wall": 0.04634863558688189,
+              "rtf_transcribe": 0.023039935534579933,
+              "loadavg_before": [
+                1.349609375,
+                0.6259765625,
+                0.3515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__05_technical_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.8094188710019807,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en post 3S cuelos. Conocente el enéctrico y revisamos las métricas, y usamos rifrez para buscar errores en los registros. El módulo de vueras en disfinción a sin conexión, antes de instalarlo, verifica el castal, 250 y 6.",
+              "load_s": 0.22170303600432817,
+              "transcribe_s": 0.37433856400457444,
+              "peak_rss_kib": 262904,
+              "user_s": 2.33,
+              "sys_s": 0.35,
+              "peak_rss_mib": 256.7421875,
+              "rtf_wall": 0.04242237269402415,
+              "rtf_transcribe": 0.019619421593531156,
+              "loadavg_before": [
+                2.24462890625,
+                0.8974609375,
+                0.44970703125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__05_technical_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 3.3922774980019312,
+              "text": "S",
+              "load_s": 0.2320852639968507,
+              "transcribe_s": 2.9527115560049424,
+              "peak_rss_kib": 295440,
+              "user_s": 11.76,
+              "sys_s": 0.52,
+              "peak_rss_mib": 288.515625,
+              "rtf_wall": 0.17779232169821443,
+              "rtf_transcribe": 0.15475427442373912,
+              "loadavg_before": [
+                3.5048828125,
+                1.3115234375,
+                0.60205078125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-tiny__05_technical_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "tiny",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 73,
+            "reference_words": 123,
+            "wer": 0.5934959349593496,
+            "char_errors": 355,
+            "reference_chars": 798,
+            "cer": 0.4448621553884712
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": false,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        }
+      },
+      "overall": {
+        "errors": 34,
+        "reference_words": 182,
+        "wer": 0.18681318681318682,
+        "audio_duration_s": 77.136,
+        "wall_s": 4.2950368609890575,
+        "transcribe_s": 2.0231034729949897,
+        "rtf_wall": 0.055681353207180276,
+        "rtf_transcribe": 0.0262277467459421,
+        "peak_rss_mib": 288.515625,
+        "median_peak_rss_mib": 253.61328125,
+        "realtime_speed_wall": 17.959333644051004,
+        "realtime_speed_transcribe": 38.12756046817929
+      },
+      "groups": {
+        "all_clean": {
+          "errors": 14,
+          "reference_words": 99,
+          "wer": 0.1414141414141414
+        },
+        "all_noisy": {
+          "errors": 20,
+          "reference_words": 83,
+          "wer": 0.24096385542168675
+        }
+      },
+      "all_runs": {
+        "overall": {
+          "errors": 124,
+          "reference_words": 546,
+          "wer": 0.2271062271062271,
+          "char_errors": 470,
+          "reference_chars": 3264,
+          "cer": 0.14399509803921567
+        },
+        "all_clean": {
+          "errors": 38,
+          "reference_words": 297,
+          "wer": 0.12794612794612795,
+          "char_errors": 91,
+          "reference_chars": 1773,
+          "cer": 0.05132543711223914
+        },
+        "all_noisy": {
+          "errors": 86,
+          "reference_words": 249,
+          "wer": 0.3453815261044177,
+          "char_errors": 379,
+          "reference_chars": 1491,
+          "cer": 0.25419181757209924
+        },
+        "per_repeat": [
+          {
+            "repeat": 1,
+            "errors": 34,
+            "reference_words": 182,
+            "wer": 0.18681318681318682
+          },
+          {
+            "repeat": 2,
+            "errors": 30,
+            "reference_words": 182,
+            "wer": 0.16483516483516483
+          },
+          {
+            "repeat": 3,
+            "errors": 60,
+            "reference_words": 182,
+            "wer": 0.32967032967032966
+          }
+        ]
+      }
+    },
+    "whisper-base": {
+      "files": [
+        {
+          "file": "models/whisper-base/config.json",
+          "bytes": 2309,
+          "mb": 0.002309,
+          "mib": 0.0022020339965820312,
+          "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a"
+        },
+        {
+          "file": "models/whisper-base/model.bin",
+          "bytes": 145217532,
+          "mb": 145.217532,
+          "mib": 138.49023056030273,
+          "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+        },
+        {
+          "file": "models/whisper-base/tokenizer.json",
+          "bytes": 2203239,
+          "mb": 2.203239,
+          "mib": 2.10117244720459,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "file": "models/whisper-base/vocabulary.txt",
+          "bytes": 459861,
+          "mb": 0.459861,
+          "mib": 0.43855762481689453,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ],
+      "disk_bytes": 147882941,
+      "disk_mb": 147.882941,
+      "download_bytes": 147882941,
+      "download_mb": 147.882941,
+      "clips": {
+        "01_clean": {
+          "category": "clean",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.0,
+            0.047619047619047616
+          ],
+          "wall_s": 1.1543056920054369,
+          "load_s": 0.3394578410006943,
+          "transcribe_s": 0.5944986410031561,
+          "rtf_wall": 0.07550403532217667,
+          "rtf_transcribe": 0.038886619636522506,
+          "peak_rss_mib": 341.640625,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 1.2240984550007852,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.3966785209995578,
+              "transcribe_s": 0.6095968949957751,
+              "peak_rss_kib": 349840,
+              "user_s": 3.28,
+              "sys_s": 0.76,
+              "peak_rss_mib": 341.640625,
+              "rtf_wall": 0.080069234366875,
+              "rtf_transcribe": 0.03987420820223542,
+              "loadavg_before": [
+                0.783203125,
+                0.4775390625,
+                0.29833984375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__01_clean__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1.1543056920054369,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.33299622099730186,
+              "transcribe_s": 0.5940578400040977,
+              "peak_rss_kib": 349692,
+              "user_s": 3.15,
+              "sys_s": 0.72,
+              "peak_rss_mib": 341.49609375,
+              "rtf_wall": 0.07550403532217667,
+              "rtf_transcribe": 0.0388577864994831,
+              "loadavg_before": [
+                1.64208984375,
+                0.69873046875,
+                0.376953125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__01_clean__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1.1473928180057555,
+              "text": "Mañana por la tarde vamos a reunir la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.3394578410006943,
+              "transcribe_s": 0.5944986410031561,
+              "peak_rss_kib": 349952,
+              "user_s": 3.18,
+              "sys_s": 0.69,
+              "peak_rss_mib": 341.75,
+              "rtf_wall": 0.07505185884391388,
+              "rtf_transcribe": 0.038886619636522506,
+              "loadavg_before": [
+                2.54541015625,
+                0.982421875,
+                0.47998046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__01_clean__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 2,
+            "reference_words": 126,
+            "wer": 0.015873015873015872,
+            "char_errors": 6,
+            "reference_chars": 693,
+            "cer": 0.008658008658008658
+          }
+        },
+        "02_human": {
+          "category": "human",
+          "transcript": "Milenios atrás, un hombre llamado Aristarcho, comentó que el sistema solar gira a mentor al sol.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 16,
+            "rate": 0.25
+          },
+          "cer": 0.06382978723404255,
+          "wer_per_repeat": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "wall_s": 0.9852183949988103,
+          "load_s": 0.32730179999634856,
+          "transcribe_s": 0.4305727230021148,
+          "rtf_wall": 0.11728790416652503,
+          "rtf_transcribe": 0.05125865750025176,
+          "peak_rss_mib": 341.19921875,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 0.9852183949988103,
+              "text": "Milenios atrás, un hombre llamado Aristarcho, comentó que el sistema solar gira a mentor al sol.",
+              "load_s": 0.32730179999634856,
+              "transcribe_s": 0.4305727230021148,
+              "peak_rss_kib": 349388,
+              "user_s": 2.59,
+              "sys_s": 0.65,
+              "peak_rss_mib": 341.19921875,
+              "rtf_wall": 0.11728790416652503,
+              "rtf_transcribe": 0.05125865750025176,
+              "loadavg_before": [
+                0.80078125,
+                0.486328125,
+                0.30224609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__02_human__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 0.9388542320011766,
+              "text": "Milenios atrás, un hombre llamado Aristarcho, comentó que el sistema solar gira mentor al sol.",
+              "load_s": 0.3227588570007356,
+              "transcribe_s": 0.40184032500110334,
+              "peak_rss_kib": 349404,
+              "user_s": 2.47,
+              "sys_s": 0.65,
+              "peak_rss_mib": 341.21484375,
+              "rtf_wall": 0.11176836095252102,
+              "rtf_transcribe": 0.04783813392870278,
+              "loadavg_before": [
+                1.8310546875,
+                0.75390625,
+                0.396484375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__02_human__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1.0793041650031228,
+              "text": "Milenios atrás, un hombre llamado Aristarcho, comentó que el sistema solar gira a mentor al sol.",
+              "load_s": 0.3849276539986022,
+              "transcribe_s": 0.4689629210042767,
+              "peak_rss_kib": 349248,
+              "user_s": 2.82,
+              "sys_s": 0.71,
+              "peak_rss_mib": 341.0625,
+              "rtf_wall": 0.12848859107180033,
+              "rtf_transcribe": 0.0558289191671758,
+              "loadavg_before": [
+                2.42138671875,
+                0.98291015625,
+                0.48291015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__02_human__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 12,
+            "reference_words": 48,
+            "wer": 0.25,
+            "char_errors": 19,
+            "reference_chars": 282,
+            "cer": 0.0673758865248227
+          }
+        },
+        "03_technical": {
+          "category": "technical",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos Recrep para buscar errores en los registros. El módulo de hueva assembly funciona sin conexión, antes de instalarlo, verifica el Hashtag 256.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 7,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 2,
+            "reference_length": 41,
+            "rate": 0.17073170731707318
+          },
+          "cer": 0.04887218045112782,
+          "wer_per_repeat": [
+            0.17073170731707318,
+            0.17073170731707318,
+            0.17073170731707318
+          ],
+          "wall_s": 1.1672925949969795,
+          "load_s": 0.34199216900015017,
+          "transcribe_s": 0.6048566050012596,
+          "rtf_wall": 0.061178857180135195,
+          "rtf_transcribe": 0.03170107992669076,
+          "peak_rss_mib": 341.1796875,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": true,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 1.1057883450048394,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos Recrep para buscar errores en los registros. El módulo de hueva assembly funciona sin conexión, antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.320929507004621,
+              "transcribe_s": 0.5609150539967231,
+              "peak_rss_kib": 349016,
+              "user_s": 3.08,
+              "sys_s": 0.67,
+              "peak_rss_mib": 340.8359375,
+              "rtf_wall": 0.05795536399396433,
+              "rtf_transcribe": 0.02939806362666264,
+              "loadavg_before": [
+                1.05712890625,
+                0.544921875,
+                0.322265625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__03_technical__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1.1672925949969795,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con open telemetric las métricas, y usamos Recrep para buscar errores en los registros. El módulo de hueva assembly funciona sin conexión, antes de instalarlo, verifica el Hust-San 256.",
+              "load_s": 0.34199216900015017,
+              "transcribe_s": 0.6048566050012596,
+              "peak_rss_kib": 349368,
+              "user_s": 3.24,
+              "sys_s": 0.7,
+              "peak_rss_mib": 341.1796875,
+              "rtf_wall": 0.061178857180135195,
+              "rtf_transcribe": 0.03170107992669076,
+              "loadavg_before": [
+                2.0048828125,
+                0.80810546875,
+                0.416015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__03_technical__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1.3342755449994002,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos rickrp para buscar errores en los registros. El módulo de huevas empli funciona sin conexión, antes de instalarlo, verifica el hashtag 256.",
+              "load_s": 0.38145687399810413,
+              "transcribe_s": 0.6499742640007753,
+              "peak_rss_kib": 349388,
+              "user_s": 3.48,
+              "sys_s": 0.74,
+              "peak_rss_mib": 341.19921875,
+              "rtf_wall": 0.06993058411946543,
+              "rtf_transcribe": 0.03406573710695888,
+              "loadavg_before": [
+                2.5478515625,
+                1.033203125,
+                0.501953125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__03_technical__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 21,
+            "reference_words": 123,
+            "wer": 0.17073170731707318,
+            "char_errors": 50,
+            "reference_chars": 798,
+            "cer": 0.06265664160401002
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        },
+        "04_clean_noisy": {
+          "category": "noisy",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parte. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.023809523809523808
+          },
+          "cer": 0.008658008658008658,
+          "wer_per_repeat": [
+            0.023809523809523808,
+            0.023809523809523808,
+            0.047619047619047616
+          ],
+          "wall_s": 1.2776993649968063,
+          "load_s": 0.411803000002692,
+          "transcribe_s": 0.5942946350041893,
+          "rtf_wall": 0.08357531168215634,
+          "rtf_transcribe": 0.03887327544506733,
+          "peak_rss_mib": 341.65234375,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 1.520120720997511,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parte. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.4929255389943137,
+              "transcribe_s": 0.6280094879984972,
+              "peak_rss_kib": 349852,
+              "user_s": 3.57,
+              "sys_s": 0.87,
+              "peak_rss_mib": 341.65234375,
+              "rtf_wall": 0.09943228159324378,
+              "rtf_transcribe": 0.04107859026677768,
+              "loadavg_before": [
+                1.29296875,
+                0.6025390625,
+                0.34228515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__04_clean_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1.1076881990011316,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parte. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.3329962650022935,
+              "transcribe_s": 0.5584815179972793,
+              "peak_rss_kib": 349932,
+              "user_s": 3.11,
+              "sys_s": 0.64,
+              "peak_rss_mib": 341.73046875,
+              "rtf_wall": 0.0724547487572692,
+              "rtf_transcribe": 0.03653071153828358,
+              "loadavg_before": [
+                2.00439453125,
+                0.828125,
+                0.4248046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__04_clean_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1.2776993649968063,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barri. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parte. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.411803000002692,
+              "transcribe_s": 0.5942946350041893,
+              "peak_rss_kib": 349816,
+              "user_s": 3.31,
+              "sys_s": 0.79,
+              "peak_rss_mib": 341.6171875,
+              "rtf_wall": 0.08357531168215634,
+              "rtf_transcribe": 0.03887327544506733,
+              "loadavg_before": [
+                2.66455078125,
+                1.08251953125,
+                0.52099609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__04_clean_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 4,
+            "reference_words": 126,
+            "wer": 0.031746031746031744,
+            "char_errors": 7,
+            "reference_chars": 693,
+            "cer": 0.010101010101010102
+          }
+        },
+        "05_technical_noisy": {
+          "category": "technical_noisy",
+          "transcript": "Hoy desplegamos la videoconfernete si guardamos los datos en posse de ese cuello. Conozco el fenómeno y revisamos las métricas y usamos retreat para buscar errores en los registros. El módulo de goras en distinción a sin conexión, antes de instalarlo, verifica el hashtag 256.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 19,
+            "substitutions": 9,
+            "deletions": 3,
+            "insertions": 7,
+            "reference_length": 41,
+            "rate": 0.4634146341463415
+          },
+          "cer": 0.24436090225563908,
+          "wer_per_repeat": [
+            0.4634146341463415,
+            0.21951219512195122,
+            0.21951219512195122
+          ],
+          "wall_s": 1.2420815100049367,
+          "load_s": 0.37203375300305197,
+          "transcribe_s": 0.6228180559992325,
+          "rtf_wall": 0.06509861163547886,
+          "rtf_transcribe": 0.03264245576515894,
+          "peak_rss_mib": 341.4140625,
+          "technical_terms": {
+            "Kubernetes": false,
+            "PostgreSQL": false,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 1.3132752159945085,
+              "text": "Hoy desplegamos la videoconfernete si guardamos los datos en posse de ese cuello. Conozco el fenómeno y revisamos las métricas y usamos retreat para buscar errores en los registros. El módulo de goras en distinción a sin conexión, antes de instalarlo, verifica el hashtag 256.",
+              "load_s": 0.37203375300305197,
+              "transcribe_s": 0.7235669250003411,
+              "peak_rss_kib": 349608,
+              "user_s": 3.7,
+              "sys_s": 0.66,
+              "peak_rss_mib": 341.4140625,
+              "rtf_wall": 0.06882993794520485,
+              "rtf_transcribe": 0.03792279481133864,
+              "loadavg_before": [
+                1.349609375,
+                0.6259765625,
+                0.3515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__05_technical_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 1.1280142839968903,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos retreat para buscar errores en los registros. El módulo de buenas empli función a sin conexión, antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.34037899899703916,
+              "transcribe_s": 0.5732146250011283,
+              "peak_rss_kib": 349812,
+              "user_s": 3.14,
+              "sys_s": 0.67,
+              "peak_rss_mib": 341.61328125,
+              "rtf_wall": 0.059120245492499494,
+              "rtf_transcribe": 0.030042695230667105,
+              "loadavg_before": [
+                2.24462890625,
+                0.8974609375,
+                0.44970703125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__05_technical_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 1.2420815100049367,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con Open Telemetry revisamos las métricas y usamos retreat para buscar errores en los registros. El módulo de buenas empli función a sin conexión, antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.3814942319950205,
+              "transcribe_s": 0.6228180559992325,
+              "peak_rss_kib": 349440,
+              "user_s": 3.45,
+              "sys_s": 0.69,
+              "peak_rss_mib": 341.25,
+              "rtf_wall": 0.06509861163547886,
+              "rtf_transcribe": 0.03264245576515894,
+              "loadavg_before": [
+                2.85205078125,
+                1.14794921875,
+                0.54541015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-base__05_technical_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "base",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 37,
+            "reference_words": 123,
+            "wer": 0.3008130081300813,
+            "char_errors": 101,
+            "reference_chars": 798,
+            "cer": 0.12656641604010024
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": false,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": true,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        }
+      },
+      "overall": {
+        "errors": 31,
+        "reference_words": 182,
+        "wer": 0.17032967032967034,
+        "audio_duration_s": 77.136,
+        "wall_s": 5.8265975570029696,
+        "transcribe_s": 2.8470406600099523,
+        "rtf_wall": 0.07553668270331583,
+        "rtf_transcribe": 0.03690936346206638,
+        "peak_rss_mib": 341.75,
+        "median_peak_rss_mib": 341.4140625,
+        "realtime_speed_wall": 13.23860095799657,
+        "realtime_speed_transcribe": 27.093395989550203
+      },
+      "groups": {
+        "all_clean": {
+          "errors": 11,
+          "reference_words": 99,
+          "wer": 0.1111111111111111
+        },
+        "all_noisy": {
+          "errors": 20,
+          "reference_words": 83,
+          "wer": 0.24096385542168675
+        }
+      },
+      "all_runs": {
+        "overall": {
+          "errors": 76,
+          "reference_words": 546,
+          "wer": 0.1391941391941392,
+          "char_errors": 183,
+          "reference_chars": 3264,
+          "cer": 0.05606617647058824
+        },
+        "all_clean": {
+          "errors": 35,
+          "reference_words": 297,
+          "wer": 0.11784511784511785,
+          "char_errors": 75,
+          "reference_chars": 1773,
+          "cer": 0.04230118443316413
+        },
+        "all_noisy": {
+          "errors": 41,
+          "reference_words": 249,
+          "wer": 0.1646586345381526,
+          "char_errors": 108,
+          "reference_chars": 1491,
+          "cer": 0.07243460764587525
+        },
+        "per_repeat": [
+          {
+            "repeat": 1,
+            "errors": 31,
+            "reference_words": 182,
+            "wer": 0.17032967032967034
+          },
+          {
+            "repeat": 2,
+            "errors": 21,
+            "reference_words": 182,
+            "wer": 0.11538461538461539
+          },
+          {
+            "repeat": 3,
+            "errors": 24,
+            "reference_words": 182,
+            "wer": 0.13186813186813187
+          }
+        ]
+      }
+    },
+    "whisper-small": {
+      "files": [
+        {
+          "file": "models/whisper-small/config.json",
+          "bytes": 2370,
+          "mb": 0.00237,
+          "mib": 0.0022602081298828125,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+        },
+        {
+          "file": "models/whisper-small/model.bin",
+          "bytes": 483546902,
+          "mb": 483.546902,
+          "mib": 461.14626121520996,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+        },
+        {
+          "file": "models/whisper-small/tokenizer.json",
+          "bytes": 2203239,
+          "mb": 2.203239,
+          "mib": 2.10117244720459,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "file": "models/whisper-small/vocabulary.txt",
+          "bytes": 459861,
+          "mb": 0.459861,
+          "mib": 0.43855762481689453,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ],
+      "disk_bytes": 486212372,
+      "disk_mb": 486.212372,
+      "download_bytes": 486212372,
+      "download_mb": 486.212372,
+      "clips": {
+        "01_clean": {
+          "category": "clean",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.047619047619047616,
+            0.0
+          ],
+          "wall_s": 2.686685498993029,
+          "load_s": 0.9608097189993714,
+          "transcribe_s": 1.495042458998796,
+          "rtf_wall": 0.17573819328839801,
+          "rtf_transcribe": 0.09779189292247488,
+          "peak_rss_mib": 729.1953125,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 2.8407095360016683,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 1.0957823950011516,
+              "transcribe_s": 1.525829876998614,
+              "peak_rss_kib": 746588,
+              "user_s": 7.38,
+              "sys_s": 1.76,
+              "peak_rss_mib": 729.08984375,
+              "rtf_wall": 0.18581302564113478,
+              "rtf_transcribe": 0.09980572193868485,
+              "loadavg_before": [
+                0.783203125,
+                0.4775390625,
+                0.29833984375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__01_clean__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 2.6344296669994947,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. A llover podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.9608097189993714,
+              "transcribe_s": 1.4308977529944968,
+              "peak_rss_kib": 746696,
+              "user_s": 7.17,
+              "sys_s": 1.52,
+              "peak_rss_mib": 729.1953125,
+              "rtf_wall": 0.17232009857401195,
+              "rtf_transcribe": 0.0935961376893313,
+              "loadavg_before": [
+                1.64208984375,
+                0.69873046875,
+                0.376953125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__01_clean__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 2.686685498993029,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.9353366540017305,
+              "transcribe_s": 1.495042458998796,
+              "peak_rss_kib": 746736,
+              "user_s": 7.45,
+              "sys_s": 1.47,
+              "peak_rss_mib": 729.234375,
+              "rtf_wall": 0.17573819328839801,
+              "rtf_transcribe": 0.09779189292247488,
+              "loadavg_before": [
+                2.54541015625,
+                0.982421875,
+                0.47998046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__01_clean__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/01_clean.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 2,
+            "reference_words": 126,
+            "wer": 0.015873015873015872,
+            "char_errors": 11,
+            "reference_chars": 693,
+            "cer": 0.015873015873015872
+          }
+        },
+        "02_human": {
+          "category": "human",
+          "transcript": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 16,
+            "rate": 0.0
+          },
+          "cer": 0.0,
+          "wer_per_repeat": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wall_s": 2.2905506570023135,
+          "load_s": 0.9561408480003593,
+          "transcribe_s": 1.1874247430023388,
+          "rtf_wall": 0.27268460202408495,
+          "rtf_transcribe": 0.14136008845265938,
+          "peak_rss_mib": 728.64453125,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 2.233852379999007,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.9612086999986786,
+              "transcribe_s": 1.0457809009967605,
+              "peak_rss_kib": 746048,
+              "user_s": 5.61,
+              "sys_s": 1.49,
+              "peak_rss_mib": 728.5625,
+              "rtf_wall": 0.2659348071427389,
+              "rtf_transcribe": 0.12449772630913815,
+              "loadavg_before": [
+                0.80078125,
+                0.486328125,
+                0.30224609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__02_human__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 2.2905506570023135,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.8284348759989371,
+              "transcribe_s": 1.21615430899692,
+              "peak_rss_kib": 746308,
+              "user_s": 6.09,
+              "sys_s": 1.49,
+              "peak_rss_mib": 728.81640625,
+              "rtf_wall": 0.27268460202408495,
+              "rtf_transcribe": 0.1447802748805857,
+              "loadavg_before": [
+                1.8310546875,
+                0.75390625,
+                0.396484375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__02_human__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 2.3990533180040075,
+              "text": "Milenios atrás, un hombre llamado Aristarco comentó que el sistema solar giraba en torno al sol.",
+              "load_s": 0.9561408480003593,
+              "transcribe_s": 1.1874247430023388,
+              "peak_rss_kib": 746132,
+              "user_s": 6.11,
+              "sys_s": 1.66,
+              "peak_rss_mib": 728.64453125,
+              "rtf_wall": 0.28560158547666753,
+              "rtf_transcribe": 0.14136008845265938,
+              "loadavg_before": [
+                2.42138671875,
+                0.98291015625,
+                0.48291015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__02_human__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/02_human.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 0,
+            "reference_words": 48,
+            "wer": 0.0,
+            "char_errors": 0,
+            "reference_chars": 282,
+            "cer": 0.0
+          }
+        },
+        "03_technical": {
+          "category": "technical",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos RigGrep para buscar errores en los registros. El módulo de web assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 9,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 3,
+            "reference_length": 41,
+            "rate": 0.21951219512195122
+          },
+          "cer": 0.03383458646616541,
+          "wer_per_repeat": [
+            0.21951219512195122,
+            0.17073170731707318,
+            0.17073170731707318
+          ],
+          "wall_s": 3.009123089002969,
+          "load_s": 0.8974540550043457,
+          "transcribe_s": 1.8252690009976504,
+          "rtf_wall": 0.15771085372132965,
+          "rtf_transcribe": 0.09566399376297959,
+          "peak_rss_mib": 728.9609375,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": false,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 3.1093511180006317,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos RigGrep para buscar errores en los registros. El módulo de web assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 1.1299514359998284,
+              "transcribe_s": 1.7441080179996789,
+              "peak_rss_kib": 746572,
+              "user_s": 8.75,
+              "sys_s": 1.54,
+              "peak_rss_mib": 729.07421875,
+              "rtf_wall": 0.1629638950734084,
+              "rtf_transcribe": 0.09141027348006703,
+              "loadavg_before": [
+                1.05712890625,
+                0.544921875,
+                0.322265625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__03_technical__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 3.009123089002969,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos RigGrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.887895022999146,
+              "transcribe_s": 1.8754433210051502,
+              "peak_rss_kib": 746456,
+              "user_s": 8.77,
+              "sys_s": 1.53,
+              "peak_rss_mib": 728.9609375,
+              "rtf_wall": 0.15771085372132965,
+              "rtf_transcribe": 0.09829367510509174,
+              "loadavg_before": [
+                2.0048828125,
+                0.80810546875,
+                0.416015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__03_technical__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 2.9678234349994455,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos RigGrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.8974540550043457,
+              "transcribe_s": 1.8252690009976504,
+              "peak_rss_kib": 746160,
+              "user_s": 8.52,
+              "sys_s": 1.46,
+              "peak_rss_mib": 728.671875,
+              "rtf_wall": 0.1555463016247089,
+              "rtf_transcribe": 0.09566399376297959,
+              "loadavg_before": [
+                2.5478515625,
+                1.033203125,
+                0.501953125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__03_technical__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/03_technical.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 23,
+            "reference_words": 123,
+            "wer": 0.18699186991869918,
+            "char_errors": 25,
+            "reference_chars": 798,
+            "cer": 0.03132832080200501
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": true,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": true,
+              "SHA-256": false
+            }
+          ]
+        },
+        "04_clean_noisy": {
+          "category": "noisy",
+          "transcript": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parto. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+          "all_repeats_identical": true,
+          "wer": {
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "reference_length": 42,
+            "rate": 0.023809523809523808
+          },
+          "cer": 0.012987012987012988,
+          "wer_per_repeat": [
+            0.023809523809523808,
+            0.023809523809523808,
+            0.023809523809523808
+          ],
+          "wall_s": 2.7987992920025135,
+          "load_s": 0.9219730010008789,
+          "transcribe_s": 1.6266157799982466,
+          "rtf_wall": 0.18307164390387975,
+          "rtf_transcribe": 0.10639820643630603,
+          "peak_rss_mib": 729.19140625,
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 2.889191889000358,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parto. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 1.0201680710015353,
+              "transcribe_s": 1.6266157799982466,
+              "peak_rss_kib": 746836,
+              "user_s": 7.58,
+              "sys_s": 1.79,
+              "peak_rss_mib": 729.33203125,
+              "rtf_wall": 0.18898429415229973,
+              "rtf_transcribe": 0.10639820643630603,
+              "loadavg_before": [
+                1.29296875,
+                0.6025390625,
+                0.34228515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__04_clean_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 2.7987992920025135,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parto. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.8376840799974161,
+              "transcribe_s": 1.7158336730062729,
+              "peak_rss_kib": 746576,
+              "user_s": 8.08,
+              "sys_s": 1.47,
+              "peak_rss_mib": 729.078125,
+              "rtf_wall": 0.18307164390387975,
+              "rtf_transcribe": 0.1122340183808394,
+              "loadavg_before": [
+                2.00439453125,
+                0.828125,
+                0.4248046875
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__04_clean_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 2.654894010993303,
+              "text": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parto. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+              "load_s": 0.9219730010008789,
+              "transcribe_s": 1.4771793510008138,
+              "peak_rss_kib": 746692,
+              "user_s": 7.41,
+              "sys_s": 1.49,
+              "peak_rss_mib": 729.19140625,
+              "rtf_wall": 0.1736586872706242,
+              "rtf_transcribe": 0.09662345310052418,
+              "loadavg_before": [
+                2.66455078125,
+                1.08251953125,
+                0.52099609375
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__04_clean_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/04_clean_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 3,
+            "reference_words": 126,
+            "wer": 0.023809523809523808,
+            "char_errors": 9,
+            "reference_chars": 693,
+            "cer": 0.012987012987012988
+          }
+        },
+        "05_technical_noisy": {
+          "category": "technical_noisy",
+          "transcript": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posteriori SQL. Con Open Telemetry revisamos las métricas y usamos Retreat para buscar errores en los registros. El módulo de Word Assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+          "all_repeats_identical": false,
+          "wer": {
+            "errors": 9,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 3,
+            "reference_length": 41,
+            "rate": 0.21951219512195122
+          },
+          "cer": 0.07518796992481203,
+          "wer_per_repeat": [
+            0.21951219512195122,
+            0.21951219512195122,
+            0.2926829268292683
+          ],
+          "wall_s": 2.891854298999533,
+          "load_s": 1.007305790000828,
+          "transcribe_s": 1.6652475650043925,
+          "rtf_wall": 0.151564690723246,
+          "rtf_transcribe": 0.08727712604844826,
+          "peak_rss_mib": 728.94921875,
+          "technical_terms": {
+            "Kubernetes": true,
+            "PostgreSQL": false,
+            "OpenTelemetry": false,
+            "ripgrep": false,
+            "WebAssembly": false,
+            "SHA-256": false
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "wall_s": 3.1222227079997538,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posteriori SQL. Con Open Telemetry revisamos las métricas y usamos Retreat para buscar errores en los registros. El módulo de Word Assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 1.007305790000828,
+              "transcribe_s": 1.8899044499994488,
+              "peak_rss_kib": 746660,
+              "user_s": 8.49,
+              "sys_s": 1.86,
+              "peak_rss_mib": 729.16015625,
+              "rtf_wall": 0.1636385067085825,
+              "rtf_transcribe": 0.09905159591192081,
+              "loadavg_before": [
+                1.349609375,
+                0.6259765625,
+                0.3515625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__05_technical_noisy__run1.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 2,
+              "wall_s": 2.891854298999533,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetry revisamos las métricas y usamos Retreat para buscar errores en los registros. El módulo de Word Assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 1.0256219319999218,
+              "transcribe_s": 1.6413073540024925,
+              "peak_rss_kib": 746444,
+              "user_s": 7.7,
+              "sys_s": 1.82,
+              "peak_rss_mib": 728.94921875,
+              "rtf_wall": 0.151564690723246,
+              "rtf_transcribe": 0.08602239800851638,
+              "loadavg_before": [
+                2.24462890625,
+                0.8974609375,
+                0.44970703125
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__05_technical_noisy__run2.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            },
+            {
+              "repeat": 3,
+              "wall_s": 2.7733682909965864,
+              "text": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postre SQL. Con Open Telemetry revisamos las métricas y usamos repredes errores en los repredes. El módulo de web assembly funciona sin conexión. Antes de instalarlo, verifica el Hashtag 256.",
+              "load_s": 0.8658660079963738,
+              "transcribe_s": 1.6652475650043925,
+              "peak_rss_kib": 746228,
+              "user_s": 8.02,
+              "sys_s": 1.38,
+              "peak_rss_mib": 728.73828125,
+              "rtf_wall": 0.1453547322325255,
+              "rtf_transcribe": 0.08727712604844826,
+              "loadavg_before": [
+                2.85205078125,
+                1.14794921875,
+                0.54541015625
+              ],
+              "command": [
+                "/usr/bin/time",
+                "-v",
+                "-o",
+                "/workspace/tinyasr-spanish-bench/results/raw/whisper-small__05_technical_noisy__run3.time.txt",
+                "/workspace/tinyasr-spanish-bench/.venv/bin/python",
+                "/workspace/tinyasr-spanish-bench/scripts/whisper_run.py",
+                "small",
+                "/workspace/tinyasr-spanish-bench/audio/05_technical_noisy.wav",
+                "4"
+              ]
+            }
+          ],
+          "all_runs": {
+            "errors": 30,
+            "reference_words": 123,
+            "wer": 0.24390243902439024,
+            "char_errors": 64,
+            "reference_chars": 798,
+            "cer": 0.08020050125313283
+          },
+          "technical_terms_per_run": [
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            },
+            {
+              "Kubernetes": true,
+              "PostgreSQL": false,
+              "OpenTelemetry": false,
+              "ripgrep": false,
+              "WebAssembly": false,
+              "SHA-256": false
+            }
+          ]
+        }
+      },
+      "overall": {
+        "errors": 19,
+        "reference_words": 182,
+        "wer": 0.1043956043956044,
+        "audio_duration_s": 77.136,
+        "wall_s": 13.677012836000358,
+        "transcribe_s": 7.799599548001424,
+        "rtf_wall": 0.17731037175897582,
+        "rtf_transcribe": 0.10111490805851256,
+        "peak_rss_mib": 729.33203125,
+        "median_peak_rss_mib": 729.07421875,
+        "realtime_speed_wall": 5.6398280037410045,
+        "realtime_speed_transcribe": 9.889738508403985
+      },
+      "groups": {
+        "all_clean": {
+          "errors": 9,
+          "reference_words": 99,
+          "wer": 0.09090909090909091
+        },
+        "all_noisy": {
+          "errors": 10,
+          "reference_words": 83,
+          "wer": 0.12048192771084337
+        }
+      },
+      "all_runs": {
+        "overall": {
+          "errors": 58,
+          "reference_words": 546,
+          "wer": 0.10622710622710622,
+          "char_errors": 109,
+          "reference_chars": 3264,
+          "cer": 0.033394607843137254
+        },
+        "all_clean": {
+          "errors": 25,
+          "reference_words": 297,
+          "wer": 0.08417508417508418,
+          "char_errors": 36,
+          "reference_chars": 1773,
+          "cer": 0.02030456852791878
+        },
+        "all_noisy": {
+          "errors": 33,
+          "reference_words": 249,
+          "wer": 0.13253012048192772,
+          "char_errors": 73,
+          "reference_chars": 1491,
+          "cer": 0.04896042924211938
+        },
+        "per_repeat": [
+          {
+            "repeat": 1,
+            "errors": 19,
+            "reference_words": 182,
+            "wer": 0.1043956043956044
+          },
+          {
+            "repeat": 2,
+            "errors": 19,
+            "reference_words": 182,
+            "wer": 0.1043956043956044
+          },
+          {
+            "repeat": 3,
+            "errors": 20,
+            "reference_words": 182,
+            "wer": 0.10989010989010989
+          }
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "main_post": {
+      "url": "https://x.com/alvarombt/status/2137294007839396209",
+      "created_at": "2026-12-27T21:06:15.000Z",
+      "text": "Telegram ha liberado TinyASR, su modelo open-source de voz a texto en Rust\n\n~34 MB por pack, 75 idiomas y corre 100% offline en móvil, Mac o navegador (WebAssembly)\n\nEn sus pruebas mejora la media de Whisper Large v3 pesando casi 100 veces menos\n\nOs dejo los enlaces abajo :) https://t.co/9bBoupniE3"
+    },
+    "links_reply": {
+      "url": "https://x.com/alvarombt/status/2137294063183581490",
+      "links": [
+        "https://github.com/dkaraush/tinyasr",
+        "https://huggingface.co/TelegramMessenger/TinyASR",
+        "https://dkaraush.github.io/tinyasr/web/"
+      ]
+    },
+    "code": {
+      "repo": "https://github.com/dkaraush/tinyasr",
+      "version": "0.1.0",
+      "api_version": 10,
+      "commit": "39021c5372df3d311c9968583c60331e03ab097b"
+    },
+    "weights": {
+      "repo": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "revision": "7a22af6ecb5b28aab96afb92be6b528b079a4d7d",
+      "file": "models/en-es-it-pt.tzf.gz"
+    }
+  }
+}

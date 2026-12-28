@@ -1,0 +1,17 @@
+1372-2026-12-28T14:00:50.727Z DEBUG [deps] resolved package @fixture/users-utils@1.6.0
+1373-2026-12-28T14:00:50.764Z INFO  [build] running TypeScript type check
+1374:src/billing.ts(5,61): error TS2322: Type 'string' is not assignable to type 'number'.
+1375-2026-12-28T14:00:50.838Z INFO  [build] type check finished; continuing other CI jobs
+1376-2026-12-28T14:00:50.875Z INFO  [build] compiling src/catalog/catalog-52.ts (6 ms)
+--
+3814-2026-12-28T14:02:21.081Z DEBUG [test] setup database fixture search_269 transaction=tx-31857
+3815-2026-12-28T14:02:21.118Z INFO  [test] running tests.test_inventory
+3816:FAIL: test_reserve_stock_decrements_exact_quantity (tests.test_inventory.InventoryTests.test_reserve_stock_decrements_exact_quantity)
+3817-----------------------------------------------------------------------
+3818-Traceback (most recent call last):
+--
+3820-    self.assertEqual(remaining, 7, "stock reservation must subtract only the requested quantity")
+3821-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3822:AssertionError: 6 != 7 : stock reservation must subtract only the requested quantity
+3823-2026-12-28T14:02:21.414Z INFO  [test] inventory worker finished; remaining workers continue
+3824-2026-12-28T14:02:21.451Z INFO  [test] notifications case 664: assertions passed in 392 ms

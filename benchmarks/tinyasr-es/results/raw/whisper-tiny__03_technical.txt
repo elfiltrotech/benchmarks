@@ -1,0 +1,1 @@
+Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en postgreSQL. Con Open Telemetry revisamos las métricas, y usamos riquec para buscar errores en los registros. El Modulo de WebAsemble funciona sin conexión, antes de instalarlo, verifica el hashtag 256.

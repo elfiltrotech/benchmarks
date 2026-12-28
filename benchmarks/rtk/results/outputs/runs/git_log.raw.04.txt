@@ -1,0 +1,133 @@
+commit a01698ddbd4f80a70e7449ec31563f9072fe2348
+Author: Luis Pérez <luis@example.com>
+Date:   Mon Dec 21 09:00:00 2026 +0000
+
+    Document known billing limitations
+
+commit 21302d3427b98e830d32d64a227bfd5ca45b3e36
+Author: Ana Torres <ana@example.com>
+Date:   Sun Dec 20 09:00:00 2026 +0000
+
+    Add checkout tests for discounted subscriptions
+    
+    Context: add checkout tests for discounted subscriptions. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit 1b9c2a0af69a9d0b98b56a1f150fb8550551c9d3
+Author: Marta Ruiz <marta@example.com>
+Date:   Sat Dec 19 09:00:00 2026 +0000
+
+    Change discount calculation
+
+commit 57c6f4af3bd5bedb66c8e35c12886893de759f31
+Author: Luis Pérez <luis@example.com>
+Date:   Fri Dec 18 09:00:00 2026 +0000
+
+    Prepare release 0.8
+
+commit a752d0aa72c14a8a0c103b02a7b51a21c1697a6d
+Author: Ana Torres <ana@example.com>
+Date:   Thu Dec 17 09:00:00 2026 +0000
+
+    Add tests for tax calculation
+    
+    Context: add tests for tax calculation. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit 51dc51a63de796527b24c0056cb902f9ceeda884
+Author: Marta Ruiz <marta@example.com>
+Date:   Wed Dec 16 09:00:00 2026 +0000
+
+    Update deployment notes
+
+commit bf650a68fd698e86ff26eb47b7be57d74523efe0
+Author: Luis Pérez <luis@example.com>
+Date:   Tue Dec 15 09:00:00 2026 +0000
+
+    Refactor customer lookup helpers
+
+commit 078e42e5bb28e237aa60eb0838b1142d5274cacf
+Author: Ana Torres <ana@example.com>
+Date:   Mon Dec 14 09:00:00 2026 +0000
+
+    Add monthly renewal workflow
+    
+    Context: add monthly renewal workflow. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit 199799281d97542ce22827282d698f9b8e7928e6
+Author: Marta Ruiz <marta@example.com>
+Date:   Sun Dec 13 09:00:00 2026 +0000
+
+    Document webhook retry behavior
+
+commit 97ddea7c3f0241f5b4ff65fda04e44c138fc213d
+Author: Luis Pérez <luis@example.com>
+Date:   Sat Dec 12 09:00:00 2026 +0000
+
+    Make audit records easier to search
+
+commit 39ef702fc31f35cd3788ed86d40a58d5984f1b32
+Author: Ana Torres <ana@example.com>
+Date:   Fri Dec 11 09:00:00 2026 +0000
+
+    Update changelog for release 0.7
+    
+    Context: update changelog for release 0.7. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit 10e95d95a40b542fa76e53e2d436bb94abfabba3
+Author: Marta Ruiz <marta@example.com>
+Date:   Thu Dec 10 09:00:00 2026 +0000
+
+    Add regression tests for free subscriptions
+
+commit b9557e519d83e80e2ed0f9a0b9af11a6e469f5b8
+Author: Luis Pérez <luis@example.com>
+Date:   Wed Dec 9 09:00:00 2026 +0000
+
+    Separate invoice calculation from delivery
+
+commit 91eff038a693ed175996b21ed2908ca95564c45c
+Author: Ana Torres <ana@example.com>
+Date:   Tue Dec 8 09:00:00 2026 +0000
+
+    Add team plan to pricing documentation
+    
+    Context: add team plan to pricing documentation. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit eb0e5a23d1cbbe36c18c222380565aaac294cdab
+Author: Marta Ruiz <marta@example.com>
+Date:   Mon Dec 7 09:00:00 2026 +0000
+
+    Improve error messages for discounts
+
+commit 90a9fc8fd0397807970aeff9ffc6ad57a2cf101c
+Author: Luis Pérez <luis@example.com>
+Date:   Sun Dec 6 09:00:00 2026 +0000
+
+    Round invoice taxes to nearest cent
+
+commit 3b11f0a218fdca844a347d74fddde2496d3b3ef7
+Author: Ana Torres <ana@example.com>
+Date:   Sat Dec 5 09:00:00 2026 +0000
+
+    Add seed data for development
+    
+    Context: add seed data for development. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.
+
+commit 67dddb84f139ddbe5260fe7196c1bf7e64feec12
+Author: Marta Ruiz <marta@example.com>
+Date:   Fri Dec 4 09:00:00 2026 +0000
+
+    Document deployment process
+
+commit 073dbdaa1110e206178f0f52b9e1c36173ba46da
+Author: Luis Pérez <luis@example.com>
+Date:   Thu Dec 3 09:00:00 2026 +0000
+
+    Reject unknown subscription plans
+
+commit ce8071795d7c7de8370ee48f0def257e08254dca
+Author: Ana Torres <ana@example.com>
+Date:   Wed Dec 2 09:00:00 2026 +0000
+
+    Validate seat counts before checkout
+    
+    Context: validate seat counts before checkout. This change is part of the ongoing maintenance of the subscription billing service and was reviewed with the team.

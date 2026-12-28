@@ -1,0 +1,1301 @@
+{
+  "benchmark": "blood-vs-rust",
+  "date": "2026-12-27",
+  "timezone": "America/New_York",
+  "search": {
+    "pattern": "ERROR.*timeout=[0-9]{3,4}",
+    "runs": 9,
+    "warmup": 2,
+    "data": {
+      "small_1kb.log": {
+        "bytes": 1001,
+        "lines": 9,
+        "sha256": "79e08da694fc0dbbd79828ec58cd2035f70e6ef18579584ff00b53e7884ff437"
+      },
+      "log_50mb.log": {
+        "bytes": 49999922,
+        "lines": 447603,
+        "sha256": "5748f24db2158a905e4e16a0c0f03f9ee97788c7f0e6de88192ae97ff002b1ac"
+      },
+      "log_500mb.log": {
+        "bytes": 499999971,
+        "lines": 4475996,
+        "sha256": "b6d19dffded0733d0040c3181846e2b2d24a47e91ed9c764535dc36e34d8d5e1"
+      }
+    },
+    "tests": {
+      "startup": {
+        "target": "small_1kb.log",
+        "threads": "default",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/small_1kb.log"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/small_1kb.log"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/small_1kb.log"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 1,
+            "sha256_sorted": "d166602007394ac049d2f866df6ef33f4441a2f4985e94e32a72095cec7bd036"
+          },
+          "rg16": {
+            "lines": 1,
+            "sha256_sorted": "d166602007394ac049d2f866df6ef33f4441a2f4985e94e32a72095cec7bd036"
+          },
+          "rg14": {
+            "lines": 1,
+            "sha256_sorted": "d166602007394ac049d2f866df6ef33f4441a2f4985e94e32a72095cec7bd036"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 1.2174220028100535,
+            "min_ms": 1.1181849986314774,
+            "max_ms": 1.6588860016781837,
+            "mean_ms": 1.2574203339883954,
+            "runs_ms": [
+              1.6588860016781837,
+              1.3272430005599745,
+              1.2336220024735667,
+              1.2174220028100535,
+              1.1200869994354434,
+              1.3174359992262907,
+              1.1181849986314774,
+              1.1716830013028812,
+              1.1522189997776877
+            ]
+          },
+          "rg16": {
+            "median_ms": 2.0063990014023148,
+            "min_ms": 1.9032730015169363,
+            "max_ms": 2.2517729994433466,
+            "mean_ms": 2.030511777573136,
+            "runs_ms": [
+              2.0339410002634395,
+              2.2517729994433466,
+              1.9481839990476146,
+              1.9032730015169363,
+              2.031104999332456,
+              2.005434998864075,
+              2.00532300004852,
+              2.0063990014023148,
+              2.089172998239519
+            ]
+          },
+          "rg14": {
+            "median_ms": 2.0598670016624965,
+            "min_ms": 2.018217997829197,
+            "max_ms": 2.2274870025285054,
+            "mean_ms": 2.090058777765888,
+            "runs_ms": [
+              2.103244998579612,
+              2.149182000721339,
+              2.2274870025285054,
+              2.1220080016064458,
+              2.041938998445403,
+              2.0598670016624965,
+              2.018217997829197,
+              2.054017997579649,
+              2.034565000940347
+            ]
+          }
+        }
+      },
+      "50mb_1t": {
+        "target": "log_50mb.log",
+        "threads": "1",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg16": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg14": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 14.019832000485621,
+            "min_ms": 13.287190999108134,
+            "max_ms": 14.65205199929187,
+            "mean_ms": 13.918131999364252,
+            "runs_ms": [
+              14.65205199929187,
+              14.123488999757683,
+              14.242625999031588,
+              14.019832000485621,
+              13.87131999945268,
+              13.349160999496235,
+              13.506875999155454,
+              14.210640998499002,
+              13.287190999108134
+            ]
+          },
+          "rg16": {
+            "median_ms": 11.391894000553293,
+            "min_ms": 10.900651999691036,
+            "max_ms": 19.020509000256425,
+            "mean_ms": 12.231632444228227,
+            "runs_ms": [
+              11.953146000450943,
+              11.771936999139143,
+              19.020509000256425,
+              11.740494999685325,
+              11.391894000553293,
+              11.183390000951476,
+              10.978200996760279,
+              10.900651999691036,
+              11.144468000566121
+            ]
+          },
+          "rg14": {
+            "median_ms": 11.495529997773701,
+            "min_ms": 10.71366700125509,
+            "max_ms": 12.425671000528382,
+            "mean_ms": 11.470404444682774,
+            "runs_ms": [
+              12.425671000528382,
+              11.77415900019696,
+              11.621253001067089,
+              11.495529997773701,
+              11.526407000928884,
+              11.075133999838727,
+              10.71366700125509,
+              11.377939001249615,
+              11.223879999306519
+            ]
+          }
+        }
+      },
+      "50mb_default": {
+        "target": "log_50mb.log",
+        "threads": "default",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_50mb.log"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg16": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg14": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 5.713182003091788,
+            "min_ms": 5.572333997406531,
+            "max_ms": 6.688173998554703,
+            "mean_ms": 5.887836666160082,
+            "runs_ms": [
+              5.949214999418473,
+              6.253773000935325,
+              5.659153997839894,
+              6.688173998554703,
+              5.667970999638783,
+              5.682147999323206,
+              5.572333997406531,
+              5.713182003091788,
+              5.804578999232035
+            ]
+          },
+          "rg16": {
+            "median_ms": 10.81466100004036,
+            "min_ms": 10.61299299908569,
+            "max_ms": 12.28854800137924,
+            "mean_ms": 11.147298999680466,
+            "runs_ms": [
+              10.61299299908569,
+              11.14096499804873,
+              12.270898998394841,
+              10.795119000249542,
+              12.28854800137924,
+              11.142871997435577,
+              10.628076001012232,
+              10.63155800147797,
+              10.81466100004036
+            ]
+          },
+          "rg14": {
+            "median_ms": 10.870375001104549,
+            "min_ms": 10.522675998799969,
+            "max_ms": 13.378424999245908,
+            "mean_ms": 11.301924445029321,
+            "runs_ms": [
+              10.522675998799969,
+              10.870375001104549,
+              13.378424999245908,
+              13.062592999631306,
+              10.527188002015464,
+              10.971106003125897,
+              10.999785001331475,
+              10.549361999437679,
+              10.835810000571655
+            ]
+          }
+        }
+      },
+      "500mb_1t": {
+        "target": "log_500mb.log",
+        "threads": "1",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg16": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg14": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 135.49861700084875,
+            "min_ms": 133.0148810011451,
+            "max_ms": 147.1628770013922,
+            "mean_ms": 136.4340820000507,
+            "runs_ms": [
+              135.98182699934114,
+              133.0148810011451,
+              147.1628770013922,
+              135.70269200135954,
+              135.66985999932513,
+              135.49861700084875,
+              135.02089399844408,
+              135.27622099718428,
+              134.57886900141602
+            ]
+          },
+          "rg16": {
+            "median_ms": 116.69045700182323,
+            "min_ms": 115.49436700079241,
+            "max_ms": 126.29095399825019,
+            "mean_ms": 118.53820355544384,
+            "runs_ms": [
+              115.66060400218703,
+              119.88500999723328,
+              121.16864099880331,
+              115.49436700079241,
+              116.42156599918962,
+              119.5886839996092,
+              115.6435490011063,
+              126.29095399825019,
+              116.69045700182323
+            ]
+          },
+          "rg14": {
+            "median_ms": 115.97517799964407,
+            "min_ms": 113.7854820008215,
+            "max_ms": 117.19214700133307,
+            "mean_ms": 115.6073011111908,
+            "runs_ms": [
+              113.7854820008215,
+              114.9194149984396,
+              115.97517799964407,
+              116.05040300128167,
+              117.19214700133307,
+              116.3525239971932,
+              114.36129000139772,
+              116.33953999989899,
+              115.48973100070725
+            ]
+          }
+        }
+      },
+      "500mb_default": {
+        "target": "log_500mb.log",
+        "threads": "default",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/log_500mb.log"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg16": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg14": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 51.705265999771655,
+            "min_ms": 46.158402001310606,
+            "max_ms": 59.87708500106237,
+            "mean_ms": 52.05616711100447,
+            "runs_ms": [
+              47.371316999488045,
+              46.43157099781092,
+              46.158402001310606,
+              51.277718997880584,
+              56.94089999815333,
+              56.07464100103243,
+              52.66860300253029,
+              51.705265999771655,
+              59.87708500106237
+            ]
+          },
+          "rg16": {
+            "median_ms": 115.0860650013783,
+            "min_ms": 113.14104400298675,
+            "max_ms": 148.25030499923741,
+            "mean_ms": 119.60462366712616,
+            "runs_ms": [
+              114.44635899897548,
+              115.09591099820682,
+              125.96718600252643,
+              148.25030499923741,
+              115.0860650013783,
+              115.22386700016796,
+              113.14104400298675,
+              114.24246300157392,
+              114.98841299908236
+            ]
+          },
+          "rg14": {
+            "median_ms": 115.47630799759645,
+            "min_ms": 113.17190699992352,
+            "max_ms": 117.30267700113473,
+            "mean_ms": 115.39729222204187,
+            "runs_ms": [
+              117.30267700113473,
+              115.47630799759645,
+              116.64622299940675,
+              115.75958899993566,
+              116.79641999944579,
+              113.17190699992352,
+              113.64597200008575,
+              114.92660500152851,
+              114.84992899931967
+            ]
+          }
+        }
+      },
+      "dir_50mb_1t": {
+        "target": "dir_50mb",
+        "threads": "1",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg16": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg14": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 12.734743999317288,
+            "min_ms": 12.345623999863164,
+            "max_ms": 14.338796001538867,
+            "mean_ms": 12.95134299976376,
+            "runs_ms": [
+              14.338796001538867,
+              13.434544998744968,
+              13.124594999680994,
+              12.734743999317288,
+              12.577383997268043,
+              12.612660000741016,
+              12.345623999863164,
+              12.902726000902476,
+              12.49101299981703
+            ]
+          },
+          "rg16": {
+            "median_ms": 14.247964001697255,
+            "min_ms": 12.51078499990399,
+            "max_ms": 19.357209999725455,
+            "mean_ms": 14.32827322262003,
+            "runs_ms": [
+              15.698510000220267,
+              12.897167001938215,
+              14.439220001804642,
+              14.459876998444088,
+              14.247964001697255,
+              19.357209999725455,
+              12.51078499990399,
+              12.740039001073455,
+              12.6036869987729
+            ]
+          },
+          "rg14": {
+            "median_ms": 13.306668002769584,
+            "min_ms": 12.65524100017501,
+            "max_ms": 14.916896998329321,
+            "mean_ms": 13.414473444653494,
+            "runs_ms": [
+              14.108724000834627,
+              14.342944999953033,
+              14.916896998329321,
+              13.306668002769584,
+              12.732473998767091,
+              12.65524100017501,
+              12.674526999035152,
+              13.3082070024102,
+              12.684577999607427
+            ]
+          }
+        }
+      },
+      "dir_50mb_default": {
+        "target": "dir_50mb",
+        "threads": "default",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_50mb"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg16": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          },
+          "rg14": {
+            "lines": 4476,
+            "sha256_sorted": "6226fc3afd79cfd1a022128baadd769aa5c3a8149a8b7c68d4326e45d8565f87"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 11.875968000822468,
+            "min_ms": 11.607717999140732,
+            "max_ms": 12.64799300042796,
+            "mean_ms": 11.933611999767082,
+            "runs_ms": [
+              12.64799300042796,
+              11.875968000822468,
+              11.607717999140732,
+              11.820543000794714,
+              11.658636998618022,
+              12.007907000224805,
+              11.883438000950264,
+              12.084575999324443,
+              11.815727997600334
+            ]
+          },
+          "rg16": {
+            "median_ms": 6.220999999641208,
+            "min_ms": 6.0719169996446,
+            "max_ms": 6.620533000386786,
+            "mean_ms": 6.296695666808066,
+            "runs_ms": [
+              6.620533000386786,
+              6.171875000291038,
+              6.220999999641208,
+              6.0719169996446,
+              6.141644000308588,
+              6.376553999871248,
+              6.457169001805596,
+              6.154599999717902,
+              6.454968999605626
+            ]
+          },
+          "rg14": {
+            "median_ms": 6.470469001214951,
+            "min_ms": 6.055621997802518,
+            "max_ms": 6.726299001456937,
+            "mean_ms": 6.382958334143041,
+            "runs_ms": [
+              6.239874001039425,
+              6.726299001456937,
+              6.144154001958668,
+              6.514607001008699,
+              6.470469001214951,
+              6.5571010018175,
+              6.055621997802518,
+              6.500907002191525,
+              6.237591998797143
+            ]
+          }
+        }
+      },
+      "dir_500mb_1t": {
+        "target": "dir_500mb",
+        "threads": "1",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "-j",
+            "1",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg16": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg14": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 130.64435200067237,
+            "min_ms": 128.80705799761927,
+            "max_ms": 137.63142300012987,
+            "mean_ms": 131.91681599993092,
+            "runs_ms": [
+              130.64435200067237,
+              130.51636499949382,
+              130.7350690003659,
+              128.80705799761927,
+              130.52419100131374,
+              131.96911200066097,
+              137.38119800109416,
+              129.04257599802804,
+              137.63142300012987
+            ]
+          },
+          "rg16": {
+            "median_ms": 123.64617899947916,
+            "min_ms": 122.39215500085265,
+            "max_ms": 133.71900800120784,
+            "mean_ms": 124.66314722243825,
+            "runs_ms": [
+              123.93268699815962,
+              123.64617899947916,
+              123.09553299928666,
+              122.39215500085265,
+              133.71900800120784,
+              124.3961140025931,
+              122.77135700060171,
+              125.05189100193093,
+              122.96340099783265
+            ]
+          },
+          "rg14": {
+            "median_ms": 127.04579199998989,
+            "min_ms": 122.78598800185136,
+            "max_ms": 129.98266399881686,
+            "mean_ms": 126.59250855601083,
+            "runs_ms": [
+              127.04579199998989,
+              128.4268150011485,
+              128.08127000243985,
+              129.98266399881686,
+              127.78904800143209,
+              126.5778400011186,
+              122.78598800185136,
+              123.73060399841052,
+              124.91255599888973
+            ]
+          }
+        }
+      },
+      "dir_500mb_default": {
+        "target": "dir_500mb",
+        "threads": "default",
+        "commands": {
+          "bgrep": [
+            "/workspace/blood-vs-rust-bench/tools/bin/bgrep",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ],
+          "rg16": [
+            "/workspace/blood-vs-rust-bench/tools/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ],
+          "rg14": [
+            "/usr/bin/rg",
+            "--no-config",
+            "--color=never",
+            "--no-filename",
+            "--no-line-number",
+            "ERROR.*timeout=[0-9]{3,4}",
+            "/workspace/blood-vs-rust-bench/data/dir_500mb"
+          ]
+        },
+        "parity_ok": true,
+        "parity": {
+          "bgrep": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg16": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          },
+          "rg14": {
+            "lines": 44760,
+            "sha256_sorted": "e61b4d078d3543ec204685f5931afc81273a0c7b225dc58bd438924ba93c6dd9"
+          }
+        },
+        "results": {
+          "bgrep": {
+            "median_ms": 84.75580199956312,
+            "min_ms": 83.62955499978852,
+            "max_ms": 91.94361999834655,
+            "mean_ms": 85.723445666291,
+            "runs_ms": [
+              83.62955499978852,
+              85.81143799892743,
+              84.22162599890726,
+              87.8454129997408,
+              83.87979799954337,
+              91.94361999834655,
+              85.71673100232147,
+              84.75580199956312,
+              83.70702799948049
+            ]
+          },
+          "rg16": {
+            "median_ms": 24.93531500294921,
+            "min_ms": 23.065944002155447,
+            "max_ms": 25.91025700166938,
+            "mean_ms": 24.757695223444088,
+            "runs_ms": [
+              23.065944002155447,
+              25.91025700166938,
+              24.326319002284436,
+              25.477823997789528,
+              25.04052600124851,
+              24.93531500294921,
+              24.822675000905292,
+              25.14379100102815,
+              24.096606000966858
+            ]
+          },
+          "rg14": {
+            "median_ms": 23.81992799928412,
+            "min_ms": 22.664457999781007,
+            "max_ms": 25.964308002585312,
+            "mean_ms": 24.220450778456225,
+            "runs_ms": [
+              22.664457999781007,
+              23.81992799928412,
+              23.550696001620963,
+              24.786311001662398,
+              23.749882999254623,
+              25.964308002585312,
+              23.314673999266233,
+              25.9245480010577,
+              24.209251001593657
+            ]
+          }
+        }
+      }
+    },
+    "load_start": [
+      0.58984375,
+      0.3603515625,
+      0.22509765625
+    ],
+    "load_end": [
+      0.68115234375,
+      0.392578125,
+      0.23828125
+    ]
+  },
+  "compile": {
+    "functions": 2500,
+    "modules": 10,
+    "line_counts": {
+      "blood": {
+        "blood_app": 50088,
+        "rust_app": 50077
+      },
+      "rust": {
+        "blood_app": 50088,
+        "rust_app": 50077
+      },
+      "rust_incremental": {
+        "blood_app": 50088,
+        "rust_app": 50077
+      }
+    },
+    "runs": 5,
+    "load_start": [
+      0.576171875,
+      0.37890625,
+      0.2353515625
+    ],
+    "commands": {
+      "blood": {
+        "check": [
+          "/home/box/.blood/bin/blood",
+          "check"
+        ],
+        "build": [
+          "/home/box/.blood/bin/blood",
+          "build",
+          "--release",
+          "-o",
+          "/workspace/blood-vs-rust-bench/compiler-cache/blood-app"
+        ]
+      },
+      "rust": {
+        "check": [
+          "/home/box/.cargo/bin/cargo",
+          "check",
+          "--offline"
+        ],
+        "build": [
+          "/home/box/.cargo/bin/cargo",
+          "build",
+          "--release",
+          "--offline"
+        ]
+      },
+      "rust_incremental": {
+        "check": [
+          "/home/box/.cargo/bin/cargo",
+          "check",
+          "--offline"
+        ],
+        "build": [
+          "/home/box/.cargo/bin/cargo",
+          "build",
+          "--release",
+          "--offline"
+        ]
+      }
+    },
+    "verification": [
+      {
+        "run": 1,
+        "check_edited_outputs": {
+          "blood": "11892525725819929571",
+          "rust": "11892525725819929571"
+        },
+        "ok": true
+      },
+      {
+        "run": 1,
+        "cold_outputs": {
+          "blood": "11771663911923826252",
+          "rust": "11771663911923826252",
+          "rust_incremental": "11771663911923826252"
+        },
+        "edited_outputs": {
+          "blood": "11892525725819929571",
+          "rust": "11892525725819929571",
+          "rust_incremental": "11892525725819929571"
+        },
+        "ok": true
+      },
+      {
+        "run": 2,
+        "check_edited_outputs": {
+          "blood": "9682359205607045300",
+          "rust": "9682359205607045300"
+        },
+        "ok": true
+      },
+      {
+        "run": 2,
+        "cold_outputs": {
+          "blood": "11771663911923826252",
+          "rust_incremental": "11771663911923826252",
+          "rust": "11771663911923826252"
+        },
+        "edited_outputs": {
+          "blood": "9682359205607045300",
+          "rust_incremental": "9682359205607045300",
+          "rust": "9682359205607045300"
+        },
+        "ok": true
+      },
+      {
+        "run": 3,
+        "check_edited_outputs": {
+          "blood": "9234267389105286989",
+          "rust": "9234267389105286989"
+        },
+        "ok": true
+      },
+      {
+        "run": 3,
+        "cold_outputs": {
+          "rust_incremental": "11771663911923826252",
+          "blood": "11771663911923826252",
+          "rust": "11771663911923826252"
+        },
+        "edited_outputs": {
+          "rust_incremental": "9234267389105286989",
+          "blood": "9234267389105286989",
+          "rust": "9234267389105286989"
+        },
+        "ok": true
+      },
+      {
+        "run": 4,
+        "check_edited_outputs": {
+          "blood": "14209086832018630509",
+          "rust": "14209086832018630509"
+        },
+        "ok": true
+      },
+      {
+        "run": 4,
+        "cold_outputs": {
+          "rust_incremental": "11771663911923826252",
+          "rust": "11771663911923826252",
+          "blood": "11771663911923826252"
+        },
+        "edited_outputs": {
+          "rust_incremental": "14209086832018630509",
+          "rust": "14209086832018630509",
+          "blood": "14209086832018630509"
+        },
+        "ok": true
+      },
+      {
+        "run": 5,
+        "check_edited_outputs": {
+          "blood": "12735171913841624452",
+          "rust": "12735171913841624452"
+        },
+        "ok": true
+      },
+      {
+        "run": 5,
+        "cold_outputs": {
+          "rust": "11771663911923826252",
+          "rust_incremental": "11771663911923826252",
+          "blood": "11771663911923826252"
+        },
+        "edited_outputs": {
+          "rust": "12735171913841624452",
+          "rust_incremental": "12735171913841624452",
+          "blood": "12735171913841624452"
+        },
+        "ok": true
+      }
+    ],
+    "results": {
+      "cold_check": {
+        "blood": {
+          "median_ms": 623.791465000977,
+          "min_ms": 600.0707279999915,
+          "max_ms": 859.0581639982702,
+          "mean_ms": 664.3726853995759,
+          "runs_ms": [
+            859.0581639982702,
+            600.0707279999915,
+            612.1864409979025,
+            623.791465000977,
+            626.756629000738
+          ]
+        },
+        "rust": {
+          "median_ms": 1055.7625529982033,
+          "min_ms": 1022.847009000543,
+          "max_ms": 1098.4413099977246,
+          "mean_ms": 1058.0961363993993,
+          "runs_ms": [
+            1098.4413099977246,
+            1086.567793998256,
+            1026.8620160022692,
+            1022.847009000543,
+            1055.7625529982033
+          ]
+        }
+      },
+      "warm_check": {
+        "blood": {
+          "median_ms": 52.4346610000066,
+          "min_ms": 50.9445110001252,
+          "max_ms": 57.04685199816595,
+          "mean_ms": 52.86959119912353,
+          "runs_ms": [
+            50.9445110001252,
+            52.4346610000066,
+            57.04685199816595,
+            52.83336799766403,
+            51.08856399965589
+          ]
+        },
+        "rust": {
+          "median_ms": 327.82007500281907,
+          "min_ms": 309.5156660019711,
+          "max_ms": 480.4070469981525,
+          "mean_ms": 363.7857254012488,
+          "runs_ms": [
+            480.4070469981525,
+            374.13392000235035,
+            327.82007500281907,
+            309.5156660019711,
+            327.0519190009509
+          ]
+        }
+      },
+      "cold_release": {
+        "blood": {
+          "median_ms": 2820.118936000654,
+          "min_ms": 2717.141465000168,
+          "max_ms": 3178.613543997926,
+          "mean_ms": 2862.318464200507,
+          "runs_ms": [
+            2767.662297002971,
+            2717.141465000168,
+            2820.118936000654,
+            3178.613543997926,
+            2828.0560790008167
+          ]
+        },
+        "rust": {
+          "median_ms": 2150.1623690019187,
+          "min_ms": 2117.2542319982313,
+          "max_ms": 2201.587293002376,
+          "mean_ms": 2153.075960800197,
+          "runs_ms": [
+            2136.350100998243,
+            2150.1623690019187,
+            2201.587293002376,
+            2117.2542319982313,
+            2160.025809000217
+          ]
+        },
+        "rust_incremental": {
+          "median_ms": 2296.8047659996955,
+          "min_ms": 2278.3903759991517,
+          "max_ms": 2409.6102000003157,
+          "mean_ms": 2318.730328599486,
+          "runs_ms": [
+            2326.439645999926,
+            2409.6102000003157,
+            2296.8047659996955,
+            2278.3903759991517,
+            2282.40665499834
+          ]
+        }
+      },
+      "warm_release": {
+        "blood": {
+          "median_ms": 1002.7393700001994,
+          "min_ms": 981.8400650001422,
+          "max_ms": 1062.071650998405,
+          "mean_ms": 1013.9669545998913,
+          "runs_ms": [
+            1002.7393700001994,
+            981.8400650001422,
+            1062.071650998405,
+            992.8446390003955,
+            1030.3390480003145
+          ]
+        },
+        "rust": {
+          "median_ms": 2137.1504359995015,
+          "min_ms": 2095.861384001182,
+          "max_ms": 2186.215488000016,
+          "mean_ms": 2141.0306345998833,
+          "runs_ms": [
+            2170.5941670006723,
+            2186.215488000016,
+            2095.861384001182,
+            2115.3316979980445,
+            2137.1504359995015
+          ]
+        },
+        "rust_incremental": {
+          "median_ms": 861.0069170026691,
+          "min_ms": 838.6746629985282,
+          "max_ms": 862.9658440004278,
+          "mean_ms": 854.8031901998911,
+          "runs_ms": [
+            838.6746629985282,
+            861.0069170026691,
+            862.9658440004278,
+            849.7563149976486,
+            861.6122120001819
+          ]
+        }
+      }
+    },
+    "load_end": [
+      3.41162109375,
+      1.38818359375,
+      0.6123046875
+    ]
+  },
+  "source_files": [
+    "results/search.json",
+    "results/compile.json",
+    "results/summary.md",
+    "results/environment.txt"
+  ],
+  "note": "Este summary.json se consolidó a partir de search.json y compile.json. No introduce mediciones nuevas."
+}

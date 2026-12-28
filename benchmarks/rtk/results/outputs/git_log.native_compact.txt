@@ -1,0 +1,20 @@
+a01698d Document known billing limitations
+21302d3 Add checkout tests for discounted subscriptions
+1b9c2a0 Change discount calculation
+57c6f4a Prepare release 0.8
+a752d0a Add tests for tax calculation
+51dc51a Update deployment notes
+bf650a6 Refactor customer lookup helpers
+078e42e Add monthly renewal workflow
+1997992 Document webhook retry behavior
+97ddea7 Make audit records easier to search
+39ef702 Update changelog for release 0.7
+10e95d9 Add regression tests for free subscriptions
+b9557e5 Separate invoice calculation from delivery
+91eff03 Add team plan to pricing documentation
+eb0e5a2 Improve error messages for discounts
+90a9fc8 Round invoice taxes to nearest cent
+3b11f0a Add seed data for development
+67dddb8 Document deployment process
+073dbda Reject unknown subscription plans
+ce80717 Validate seat counts before checkout

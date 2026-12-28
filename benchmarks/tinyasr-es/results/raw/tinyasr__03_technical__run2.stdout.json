@@ -1,0 +1,1 @@
+{"text":"Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con OpenTelemetry revisamos las métricas y usamos recrept para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión. Antes de instalarlo, verifica el Hash SAR 256.","load_s":0.322921,"transcribe_s":0.214763}

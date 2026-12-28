@@ -1,0 +1,1 @@
+{"text":"Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en posgre SQL. Con Open Telemetrius revisamos las métricas y usamos Recret para buscar errores en los registros. El módulo de WebAsembly funciona sin conexión. Antes de instalarlo, verifica el hash Sab 256.","load_s":0.205592,"transcribe_s":0.228816}

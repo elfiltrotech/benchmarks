@@ -1,0 +1,155 @@
+{
+  "clips": [
+    {
+      "id": "01_clean",
+      "category": "clean",
+      "file": "audio/01_clean.wav",
+      "reference": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+      "source_file": "audio/sources/01_clean.mp3",
+      "source_sha256": "44cf70543b13c2e6484cbc472b50ad3f34407b88e1c6902a7e540b716209c0f6",
+      "source": {
+        "type": "synthetic neural TTS",
+        "engine": "edge-tts (Microsoft Edge online TTS)",
+        "voice": "es-MX-DaliaNeural",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz"
+      },
+      "duration_s": 15.288,
+      "sample_rate": 16000,
+      "channels": 1,
+      "format": "PCM signed 16-bit little-endian WAV",
+      "sha256": "3f4e6ebee6b0253cec4e63e83647cb55e30671a9f4534aa175c86d4987259229",
+      "peak": 0.61591
+    },
+    {
+      "id": "02_human",
+      "category": "human",
+      "file": "audio/02_human.wav",
+      "reference": "Milenios atrás, un hombre llamado Aristarco comentó que el Sistema Solar giraba en torno al Sol.",
+      "source_file": "audio/sources/fleurs-original.wav",
+      "source_sha256": "98e75b0d98f8b5b6885d32c0ffaf444eb1d026aabcbf6ab3ffad23bd6eef66aa",
+      "source": {
+        "type": "human speech",
+        "dataset": "google/fleurs",
+        "config": "es_419",
+        "split": "dev",
+        "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "archive_url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/es_419/audio/dev.tar.gz",
+        "file": "10027710469591428283.wav",
+        "license": "CC BY 4.0",
+        "sentence_id": "1615",
+        "raw_transcription": "Milenios atrás, un hombre llamado Aristarco comentó que el Sistema Solar giraba en torno al Sol.",
+        "normalized_transcription": "milenios atrás un hombre llamado aristarco comentó que el sistema solar giraba en torno al sol",
+        "gender": "MALE",
+        "selection": "First archive entry lasting 8–16 seconds, chosen before running any ASR."
+      },
+      "duration_s": 8.4,
+      "sample_rate": 16000,
+      "channels": 1,
+      "format": "PCM signed 16-bit little-endian WAV",
+      "sha256": "850c3a6378b51d7e3b39369c7e12df78114168a57747711ebad21001cff511fe",
+      "peak": 0.97528
+    },
+    {
+      "id": "03_technical",
+      "category": "technical",
+      "file": "audio/03_technical.wav",
+      "reference": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con OpenTelemetry revisamos las métricas, y usamos ripgrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión; antes de instalarlo, verifica el hash SHA-256.",
+      "source_file": "audio/sources/03_technical.mp3",
+      "source_sha256": "1b0187d42fd2e7d9cecf073393dae235dff2636c5e232eaffaa053ff78489aa6",
+      "source": {
+        "type": "synthetic neural TTS",
+        "engine": "edge-tts (Microsoft Edge online TTS)",
+        "voice": "es-ES-AlvaroNeural",
+        "rate": "+0%",
+        "volume": "+0%",
+        "pitch": "+0Hz"
+      },
+      "duration_s": 19.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "format": "PCM signed 16-bit little-endian WAV",
+      "sha256": "64b5c8f4bf04ab3d5dd96893c1efe1bccb9d48873b0151a6c2a77ed299e2ee7c",
+      "peak": 0.60947
+    },
+    {
+      "id": "04_clean_noisy",
+      "category": "noisy",
+      "file": "audio/04_clean_noisy.wav",
+      "reference": "Mañana por la tarde vamos a reunirnos en la biblioteca del barrio. Recuerda llevar tu cuaderno y una botella de agua, porque después caminaremos hasta el parque. Si empieza a llover, podemos tomar un café y esperar a que deje de llover.",
+      "source": {
+        "type": "mixed audio",
+        "base_clip": "01_clean",
+        "target_snr_db": 5.0,
+        "measured_snr_db": 5.0,
+        "snr_definition": "RMS over the entire clip, including pauses",
+        "gain": 0.5138714444090403,
+        "noise": [
+          {
+            "category": "rain",
+            "file": "audio/sources/1-17367-A-10.wav",
+            "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-17367-A-10.wav",
+            "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+            "dataset": "ESC-50",
+            "license": "CC BY-NC 3.0"
+          },
+          {
+            "category": "keyboard_typing",
+            "file": "audio/sources/1-137-A-32.wav",
+            "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-137-A-32.wav",
+            "sha256": "d68e4716f74f073be8f78f5fe8e45daf7c09b0ec0575b21f57989d803536abb3",
+            "dataset": "ESC-50",
+            "license": "CC BY-NC 3.0"
+          }
+        ],
+        "noise_mix": "Equal RMS rain and keyboard typing; each 5-second recording looped with ffmpeg."
+      },
+      "duration_s": 15.288,
+      "sample_rate": 16000,
+      "channels": 1,
+      "format": "PCM signed 16-bit little-endian WAV",
+      "sha256": "9179f44e67c3919e719f7b253f02314da5f029bff5b6727939fddba179d110b9",
+      "peak": 0.98001
+    },
+    {
+      "id": "05_technical_noisy",
+      "category": "technical_noisy",
+      "file": "audio/05_technical_noisy.wav",
+      "reference": "Hoy desplegamos la aplicación en Kubernetes y guardamos los datos en PostgreSQL. Con OpenTelemetry revisamos las métricas, y usamos ripgrep para buscar errores en los registros. El módulo de WebAssembly funciona sin conexión; antes de instalarlo, verifica el hash SHA-256.",
+      "source": {
+        "type": "mixed audio",
+        "base_clip": "03_technical",
+        "target_snr_db": 5.0,
+        "measured_snr_db": 5.0,
+        "snr_definition": "RMS over the entire clip, including pauses",
+        "gain": 0.6798341335043664,
+        "noise": [
+          {
+            "category": "rain",
+            "file": "audio/sources/1-17367-A-10.wav",
+            "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-17367-A-10.wav",
+            "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+            "dataset": "ESC-50",
+            "license": "CC BY-NC 3.0"
+          },
+          {
+            "category": "keyboard_typing",
+            "file": "audio/sources/1-137-A-32.wav",
+            "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-137-A-32.wav",
+            "sha256": "d68e4716f74f073be8f78f5fe8e45daf7c09b0ec0575b21f57989d803536abb3",
+            "dataset": "ESC-50",
+            "license": "CC BY-NC 3.0"
+          }
+        ],
+        "noise_mix": "Equal RMS rain and keyboard typing; each 5-second recording looped with ffmpeg."
+      },
+      "duration_s": 19.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "format": "PCM signed 16-bit little-endian WAV",
+      "sha256": "429b25e5c5ec2d20f176ab7599d4a14ae057d5855f416221562464141de5c217",
+      "peak": 0.98001
+    }
+  ]
+}
